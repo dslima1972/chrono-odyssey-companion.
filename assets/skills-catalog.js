@@ -41,6 +41,19 @@ function renderCards(){
  if(visibleSkills.some(s=>String(s.id)===String(selectedId))){renderDetail(allSkills.find(s=>String(s.id)===String(selectedId)));}
  else if(visibleSkills.length){selectedId=visibleSkills[0].id;renderDetail(visibleSkills[0]);}
  else {$("skills-detail").innerHTML='<div class="empty"><div><div class="ornament">⌕</div><strong>Nenhum resultado</strong><span>Altere os filtros para encontrar habilidades.</span></div></div>';}
+ mountSkillsDetail();
+}
+function mountSkillsDetail(){
+ const layout=document.querySelector("#skills-view .layout"),cards=$("skills-cards"),detail=$("skills-detail");
+ if(!layout||!cards||!detail)return;
+ if(window.matchMedia("(max-width:760px)").matches){
+  const entry=Array.from(cards.querySelectorAll(".catalog-item-entry")).find(el=>el.querySelector(".skill-card")?.dataset.id===String(selectedId));
+  if(entry)entry.appendChild(detail);else layout.appendChild(detail);
+  detail.classList.add("skill-detail-inline");detail.hidden=false;detail.style.display="block";
+ }else{
+  detail.classList.remove("skill-detail-inline");detail.hidden=false;detail.style.display="";
+  layout.appendChild(detail);
+ }
 }
 function renderDetail(skill){
  if(!skill)return;
