@@ -1477,10 +1477,194 @@
       "4": "Ao acertar 3 ataques básicos, reduz a recarga de todas as habilidades de cajado em 1,6 s.",
       "5": "Ao acertar 3 ataques básicos, reduz a recarga de todas as habilidades de cajado em 1,8 s."
     },
+    "416501": {
+      "1": "Aumenta o Ataque em quando a Mana está abaixo de 30%. O efeito é cancelado assim que a Mana ultrapassa 30%.",
+      "2": "Aumenta o Ataque em quando a Mana está abaixo de 30%. O efeito é cancelado assim que a Mana ultrapassa 30%.",
+      "3": "Aumenta o Ataque em quando a Mana está abaixo de 30%. O efeito é cancelado assim que a Mana ultrapassa 30%.",
+      "4": "Aumenta o Ataque em quando a Mana está abaixo de 30%. O efeito é cancelado assim que a Mana ultrapassa 30%.",
+      "5": "Aumenta o Ataque em quando a Mana está abaixo de 30%. O efeito é cancelado assim que a Mana ultrapassa 30%."
+    },
+    "416601": {
+      "1": "Reduz o ganho de Ameaça enquanto [Canhão de Vidro] estiver ativo.",
+      "2": "Reduz o ganho de Ameaça enquanto [Canhão de Vidro] estiver ativo.",
+      "3": "Reduz o ganho de Ameaça enquanto [Canhão de Vidro] estiver ativo.",
+      "4": "Reduz o ganho de Ameaça enquanto [Canhão de Vidro] estiver ativo.",
+      "5": "Reduz o ganho de Ameaça enquanto [Canhão de Vidro] estiver ativo."
+    },
+    "416701": {
+      "1": "Ao trocar para o cajado, aumenta a Mana Máxima em 50% por 15 s e recupera 50 de Mana."
+    },
+    "416801": {
+      "1": "As habilidades de Fogo causam dano adicional quando usadas no modo [Canhão de Vidro]."
+    },
+    "416901": {
+      "1": "As habilidades de Gelo causam dano adicional quando usadas no modo [Canhão de Vidro]."
+    },
     "420301": "Concede [Mística] se todos os ataques acertarem como acertos críticos. Mística: aumenta o Intelecto em 1,0%. Usar Mystic Power recupera 5 de Mana. Dura 12 s e acumula até 5 vezes.",
     "421101": "Lança uma flecha arcana contra um inimigo distante, causando dano.",
+    "421102": {
+      "1": "Reduz o custo de Mana de Flecha Arcana.",
+      "2": "Reduz o custo de Mana de Flecha Arcana.",
+      "3": "Reduz o custo de Mana de Flecha Arcana.",
+      "4": "Reduz o custo de Mana de Flecha Arcana.",
+      "5": "Reduz o custo de Mana de Flecha Arcana."
+    },
+    "421103": {
+      "1": "Causa dano adicional a inimigos [Atordoados].",
+      "2": "Causa dano adicional a inimigos [Atordoados].",
+      "3": "Causa dano adicional a inimigos [Atordoados].",
+      "4": "Causa dano adicional a inimigos [Atordoados].",
+      "5": "Causa dano adicional a inimigos [Atordoados]."
+    },
     "421201": "Projeta um feixe em linha reta, atingindo até 8 vezes. Cada acerto consome 5 de Mana e causa dano.",
+    "421202": {
+      "1": "Inimigos atingidos por Raio Arcano são presos por [Grilhões Arcanos], que reduzem sua Velocidade de Movimento em . Este efeito acumula até 9 vezes.",
+      "2": "Inimigos atingidos por Raio Arcano são presos por [Grilhões Arcanos], que reduzem sua Velocidade de Movimento em . Este efeito acumula até 9 vezes.",
+      "3": "Inimigos atingidos por Raio Arcano são presos por [Grilhões Arcanos], que reduzem sua Velocidade de Movimento em . Este efeito acumula até 9 vezes.",
+      "4": "Inimigos atingidos por Raio Arcano são presos por [Grilhões Arcanos], que reduzem sua Velocidade de Movimento em . Este efeito acumula até 9 vezes.",
+      "5": "Inimigos atingidos por Raio Arcano são presos por [Grilhões Arcanos], que reduzem sua Velocidade de Movimento em . Este efeito acumula até 9 vezes."
+    },
+    "421203": {
+      "1": "Reduz o custo de Mana de Raio Arcano.",
+      "2": "Reduz o custo de Mana de Raio Arcano.",
+      "3": "Reduz o custo de Mana de Raio Arcano.",
+      "4": "Reduz o custo de Mana de Raio Arcano.",
+      "5": "Reduz o custo de Mana de Raio Arcano."
+    },
     "421301": "Recupera HP equivalente a de Cura por segundo durante 15 s. Cada acerto de ataque básico recupera Mana; esse efeito de recuperação de Mana é ativado uma vez a cada 3 s.",
+    "421302": {
+      "1": "Recupera 5 de Mana por segundo.",
+      "2": "Recupera 5 de Mana por segundo.",
+      "3": "Recupera 5 de Mana por segundo.",
+      "4": "Recupera 5 de Mana por segundo.",
+      "5": "Recupera 5 de Mana por segundo."
+    },
+    "421303": {
+      "1": "Aumenta o Ataque em 10,0% por 15 s.",
+      "2": "Aumenta o Ataque em 10,0% por 15 s.",
+      "3": "Aumenta o Ataque em 10,0% por 15 s.",
+      "4": "Aumenta o Ataque em 10,0% por 15 s.",
+      "5": "Aumenta o Ataque em 10,0% por 15 s."
+    },
+    "421401": {
+      "1": "Cria um círculo de escuridão na área selecionada que dura 10 s. O círculo causa dano por segundo aos inimigos dentro dele e reduz sua Defesa Mágica em 10,0%. Este efeito acumula até 5 vezes.",
+      "2": "Cria um círculo de escuridão na área selecionada que dura 10 s. O círculo causa dano por segundo aos inimigos dentro dele e reduz sua Defesa Mágica em 10,0%. Este efeito acumula até 5 vezes.",
+      "3": "Cria um círculo de escuridão na área selecionada que dura 10 s. O círculo causa dano por segundo aos inimigos dentro dele e reduz sua Defesa Mágica em 10,0%. Este efeito acumula até 5 vezes.",
+      "4": "Cria um círculo de escuridão na área selecionada que dura 10 s. O círculo causa dano por segundo aos inimigos dentro dele e reduz sua Defesa Mágica em 10,0%. Este efeito acumula até 5 vezes.",
+      "5": "Cria um círculo de escuridão na área selecionada que dura 10 s. O círculo causa dano por segundo aos inimigos dentro dele e reduz sua Defesa Mágica em 10,0%. Este efeito acumula até 5 vezes."
+    },
+    "421402": {
+      "1": "Inimigos dentro do círculo de escuridão são presos por [Grilhões Arcanos], que reduzem a Velocidade de Movimento em 8%. Este efeito acumula até 9 vezes.",
+      "2": "Inimigos dentro do círculo de escuridão são presos por [Grilhões Arcanos], que reduzem a Velocidade de Movimento em 8%. Este efeito acumula até 9 vezes.",
+      "3": "Inimigos dentro do círculo de escuridão são presos por [Grilhões Arcanos], que reduzem a Velocidade de Movimento em 8%. Este efeito acumula até 9 vezes.",
+      "4": "Inimigos dentro do círculo de escuridão são presos por [Grilhões Arcanos], que reduzem a Velocidade de Movimento em 8%. Este efeito acumula até 9 vezes.",
+      "5": "Inimigos dentro do círculo de escuridão são presos por [Grilhões Arcanos], que reduzem a Velocidade de Movimento em 8%. Este efeito acumula até 9 vezes."
+    },
+    "421403": {
+      "1": "Reduz a recarga de Círculo da Escuridão.",
+      "2": "Reduz a recarga de Círculo da Escuridão.",
+      "3": "Reduz a recarga de Círculo da Escuridão.",
+      "4": "Reduz a recarga de Círculo da Escuridão.",
+      "5": "Reduz a recarga de Círculo da Escuridão."
+    },
+    "421501": {
+      "1": "Conjura uma tempestade arcana na área selecionada, causando dano. Além disso, causa até 187,5% de dano com base na quantidade de Mana que você possui.",
+      "2": "Conjura uma tempestade arcana na área selecionada, causando dano. Além disso, causa até 187,5% de dano com base na quantidade de Mana que você possui.",
+      "3": "Conjura uma tempestade arcana na área selecionada, causando dano. Além disso, causa até 187,5% de dano com base na quantidade de Mana que você possui.",
+      "4": "Conjura uma tempestade arcana na área selecionada, causando dano. Além disso, causa até 187,5% de dano com base na quantidade de Mana que você possui.",
+      "5": "Conjura uma tempestade arcana na área selecionada, causando dano. Além disso, causa até 187,5% de dano com base na quantidade de Mana que você possui."
+    },
+    "421502": {
+      "1": "Inflige [Atordoamento] por 2 s quando a Mana está em 70% ou mais.",
+      "2": "Inflige [Atordoamento] por 2 s quando a Mana está em 70% ou mais.",
+      "3": "Inflige [Atordoamento] por 2 s quando a Mana está em 70% ou mais.",
+      "4": "Inflige [Atordoamento] por 2 s quando a Mana está em 70% ou mais.",
+      "5": "Inflige [Atordoamento] por 2 s quando a Mana está em 70% ou mais."
+    },
+    "421503": {
+      "1": "Derrotar um inimigo com Tempestade Arcana restaura CP para você e os aliados próximos.",
+      "2": "Derrotar um inimigo com Tempestade Arcana restaura CP para você e os aliados próximos.",
+      "3": "Derrotar um inimigo com Tempestade Arcana restaura CP para você e os aliados próximos.",
+      "4": "Derrotar um inimigo com Tempestade Arcana restaura CP para você e os aliados próximos.",
+      "5": "Derrotar um inimigo com Tempestade Arcana restaura CP para você e os aliados próximos."
+    },
+    "421601": {
+      "1": "Atrai os inimigos para o centro da área designada, causando um total de dano.",
+      "2": "Atrai os inimigos para o centro da área designada, causando um total de dano.",
+      "3": "Atrai os inimigos para o centro da área designada, causando um total de dano.",
+      "4": "Atrai os inimigos para o centro da área designada, causando um total de dano.",
+      "5": "Atrai os inimigos para o centro da área designada, causando um total de dano."
+    },
+    "421602": {
+      "1": "O golpe final de Poço Gravitacional inflige [Atordoamento] por 2 s.",
+      "2": "O golpe final de Poço Gravitacional inflige [Atordoamento] por 2 s.",
+      "3": "O golpe final de Poço Gravitacional inflige [Atordoamento] por 2 s.",
+      "4": "O golpe final de Poço Gravitacional inflige [Atordoamento] por 2 s.",
+      "5": "O golpe final de Poço Gravitacional inflige [Atordoamento] por 2 s."
+    },
+    "421603": {
+      "1": "O golpe final de Poço Gravitacional causa dano adicional para cada acúmulo de [Grilhões Arcanos].",
+      "2": "O golpe final de Poço Gravitacional causa dano adicional para cada acúmulo de [Grilhões Arcanos].",
+      "3": "O golpe final de Poço Gravitacional causa dano adicional para cada acúmulo de [Grilhões Arcanos].",
+      "4": "O golpe final de Poço Gravitacional causa dano adicional para cada acúmulo de [Grilhões Arcanos].",
+      "5": "O golpe final de Poço Gravitacional causa dano adicional para cada acúmulo de [Grilhões Arcanos]."
+    },
+    "421701": {
+      "1": "Concentra energia arcana, causando dano aos inimigos e infligindo [Repulsão]. Em seguida, provoca uma explosão que inflige [Derrubada].",
+      "2": "Concentra energia arcana, causando dano aos inimigos e infligindo [Repulsão]. Em seguida, provoca uma explosão que inflige [Derrubada].",
+      "3": "Concentra energia arcana, causando dano aos inimigos e infligindo [Repulsão]. Em seguida, provoca uma explosão que inflige [Derrubada].",
+      "4": "Concentra energia arcana, causando dano aos inimigos e infligindo [Repulsão]. Em seguida, provoca uma explosão que inflige [Derrubada].",
+      "5": "Concentra energia arcana, causando dano aos inimigos e infligindo [Repulsão]. Em seguida, provoca uma explosão que inflige [Derrubada]."
+    },
+    "421702": {
+      "1": "Ao acertar Explosão Arcana, reduz a recarga de todas as habilidades em 3 s. Este efeito pode ser ativado a cada 10 s.",
+      "2": "Ao acertar Explosão Arcana, reduz a recarga de todas as habilidades em 3 s. Este efeito pode ser ativado a cada 10 s.",
+      "3": "Ao acertar Explosão Arcana, reduz a recarga de todas as habilidades em 3 s. Este efeito pode ser ativado a cada 10 s.",
+      "4": "Ao acertar Explosão Arcana, reduz a recarga de todas as habilidades em 3 s. Este efeito pode ser ativado a cada 10 s.",
+      "5": "Ao acertar Explosão Arcana, reduz a recarga de todas as habilidades em 3 s. Este efeito pode ser ativado a cada 10 s."
+    },
+    "421703": {
+      "1": "Reduz a recarga de Explosão Arcana.",
+      "2": "Reduz a recarga de Explosão Arcana.",
+      "3": "Reduz a recarga de Explosão Arcana.",
+      "4": "Reduz a recarga de Explosão Arcana.",
+      "5": "Reduz a recarga de Explosão Arcana."
+    },
+    "421801": {
+      "1": "Causa dano aos inimigos próximos e inflige [Atordoamento] por 2 s.",
+      "2": "Causa dano aos inimigos próximos e inflige [Atordoamento] por 2 s.",
+      "3": "Causa dano aos inimigos próximos e inflige [Atordoamento] por 2 s.",
+      "4": "Causa dano aos inimigos próximos e inflige [Atordoamento] por 2 s.",
+      "5": "Causa dano aos inimigos próximos e inflige [Atordoamento] por 2 s."
+    },
+    "421802": {
+      "1": "Após usar Projétil Sombrio, a próxima esquiva não consome Vigor.",
+      "2": "Após usar Projétil Sombrio, a próxima esquiva não consome Vigor.",
+      "3": "Após usar Projétil Sombrio, a próxima esquiva não consome Vigor.",
+      "4": "Após usar Projétil Sombrio, a próxima esquiva não consome Vigor.",
+      "5": "Após usar Projétil Sombrio, a próxima esquiva não consome Vigor."
+    },
+    "421803": {
+      "1": "Causar dano a um inimigo reduz a recarga de Projétil Sombrio em 1 s. Este efeito pode ser ativado uma vez por segundo.",
+      "2": "Causar dano a um inimigo reduz a recarga de Projétil Sombrio em 1 s. Este efeito pode ser ativado uma vez por segundo.",
+      "3": "Causar dano a um inimigo reduz a recarga de Projétil Sombrio em 1 s. Este efeito pode ser ativado uma vez por segundo.",
+      "4": "Causar dano a um inimigo reduz a recarga de Projétil Sombrio em 1 s. Este efeito pode ser ativado uma vez por segundo.",
+      "5": "Causar dano a um inimigo reduz a recarga de Projétil Sombrio em 1 s. Este efeito pode ser ativado uma vez por segundo."
+    },
+    "426101": {
+      "1": "O golpe final do seu ataque básico reduz a Velocidade de Movimento em por 5 s.",
+      "2": "O golpe final do seu ataque básico reduz a Velocidade de Movimento em por 5 s.",
+      "3": "O golpe final do seu ataque básico reduz a Velocidade de Movimento em por 5 s.",
+      "4": "O golpe final do seu ataque básico reduz a Velocidade de Movimento em por 5 s.",
+      "5": "O golpe final do seu ataque básico reduz a Velocidade de Movimento em por 5 s."
+    },
+    "426201": {
+      "1": "Aumenta o Ataque em quando a Mana está acima de 70%.",
+      "2": "Aumenta o Ataque em quando a Mana está acima de 70%.",
+      "3": "Aumenta o Ataque em quando a Mana está acima de 70%.",
+      "4": "Aumenta o Ataque em quando a Mana está acima de 70%.",
+      "5": "Aumenta o Ataque em quando a Mana está acima de 70%."
+    },
     "426301": {
       "1": "Os ataques básicos causam dano adicional.",
       "2": "Os ataques básicos causam dano adicional.",
@@ -1488,10 +1672,201 @@
       "4": "Os ataques básicos causam dano adicional.",
       "5": "Os ataques básicos causam dano adicional."
     },
+    "426401": {
+      "1": "Após usar uma habilidade, aumenta a Velocidade de Movimento em por 10 s.",
+      "2": "Após usar uma habilidade, aumenta a Velocidade de Movimento em por 10 s.",
+      "3": "Após usar uma habilidade, aumenta a Velocidade de Movimento em por 10 s.",
+      "4": "Após usar uma habilidade, aumenta a Velocidade de Movimento em por 10 s.",
+      "5": "Após usar uma habilidade, aumenta a Velocidade de Movimento em por 10 s."
+    },
+    "426501": {
+      "1": "Reduz a Resistência a Crítico dos inimigos presos por [Grilhões Arcanos] em por 3 s. Este efeito acumula até 9 vezes.",
+      "2": "Reduz a Resistência a Crítico dos inimigos presos por [Grilhões Arcanos] em por 3 s. Este efeito acumula até 9 vezes.",
+      "3": "Reduz a Resistência a Crítico dos inimigos presos por [Grilhões Arcanos] em por 3 s. Este efeito acumula até 9 vezes.",
+      "4": "Reduz a Resistência a Crítico dos inimigos presos por [Grilhões Arcanos] em por 3 s. Este efeito acumula até 9 vezes.",
+      "5": "Reduz a Resistência a Crítico dos inimigos presos por [Grilhões Arcanos] em por 3 s. Este efeito acumula até 9 vezes."
+    },
+    "426601": {
+      "1": "Após usar uma habilidade, o dano das habilidades aumenta em por 10 s.",
+      "2": "Após usar uma habilidade, o dano das habilidades aumenta em por 10 s.",
+      "3": "Após usar uma habilidade, o dano das habilidades aumenta em por 10 s.",
+      "4": "Após usar uma habilidade, o dano das habilidades aumenta em por 10 s.",
+      "5": "Após usar uma habilidade, o dano das habilidades aumenta em por 10 s."
+    },
+    "426701": {
+      "1": "Ao trocar para a esfera de mana, reduz a recarga de todas as habilidades da esfera de mana em 5 s."
+    },
+    "426801": {
+      "1": "Reduz a recarga de Poder Místico."
+    },
+    "426901": {
+      "1": "Usar Poder Místico também aumenta a Taxa de Crítico em para cada acúmulo de [Mística]."
+    },
     "430301": "Cria brevemente uma barreira mágica com durabilidade equivalente a 500% do seu Intelecto.",
     "431101": "Causa dano a um inimigo e reduz sua Defesa Mágica em por acúmulo. Acumula até 3 vezes.",
+    "431102": {
+      "1": "Reduz o custo de Mana.",
+      "2": "Reduz o custo de Mana.",
+      "3": "Reduz o custo de Mana.",
+      "4": "Reduz o custo de Mana.",
+      "5": "Reduz o custo de Mana."
+    },
+    "431103": {
+      "1": "Causa 38,0% de dano adicional quando acerta como Golpe Crítico.",
+      "2": "Causa 38,0% de dano adicional quando acerta como Golpe Crítico.",
+      "3": "Causa 38,0% de dano adicional quando acerta como Golpe Crítico.",
+      "4": "Causa 38,0% de dano adicional quando acerta como Golpe Crítico.",
+      "5": "Causa 38,0% de dano adicional quando acerta como Golpe Crítico."
+    },
     "431201": "Causa dano a um inimigo e reduz sua Cura Recebida em 15% por acúmulo. Acumula até 3 vezes.",
+    "431202": {
+      "1": "Reduz o custo de Mana.",
+      "2": "Reduz o custo de Mana.",
+      "3": "Reduz o custo de Mana.",
+      "4": "Reduz o custo de Mana.",
+      "5": "Reduz o custo de Mana."
+    },
+    "431203": {
+      "1": "Remove 1 efeito positivo ao acertar Flecha Mágica.",
+      "2": "Remove 1 efeito positivo ao acertar Flecha Mágica.",
+      "3": "Remove 1 efeito positivo ao acertar Flecha Mágica.",
+      "4": "Remove 1 efeito positivo ao acertar Flecha Mágica.",
+      "5": "Remove 1 efeito positivo ao acertar Flecha Mágica."
+    },
     "431301": "Aumenta o Intelecto seu e dos aliados próximos em .",
+    "431302": {
+      "1": "Aumenta o Ataque seu e dos aliados próximos em 15,0%.",
+      "2": "Aumenta o Ataque seu e dos aliados próximos em 15,0%.",
+      "3": "Aumenta o Ataque seu e dos aliados próximos em 15,0%.",
+      "4": "Aumenta o Ataque seu e dos aliados próximos em 15,0%.",
+      "5": "Aumenta o Ataque seu e dos aliados próximos em 15,0%."
+    },
+    "431303": {
+      "1": "Aumenta o raio de Bênção da Inteligência.",
+      "2": "Aumenta o raio de Bênção da Inteligência.",
+      "3": "Aumenta o raio de Bênção da Inteligência.",
+      "4": "Aumenta o raio de Bênção da Inteligência.",
+      "5": "Aumenta o raio de Bênção da Inteligência."
+    },
+    "431401": {
+      "1": "Cura os aliados na área designada, restaurando PV equivalentes a de Cura e 2 de Vigor por segundo durante 10 s.",
+      "2": "Cura os aliados na área designada, restaurando PV equivalentes a de Cura e 2 de Vigor por segundo durante 10 s.",
+      "3": "Cura os aliados na área designada, restaurando PV equivalentes a de Cura e 2 de Vigor por segundo durante 10 s.",
+      "4": "Cura os aliados na área designada, restaurando PV equivalentes a de Cura e 2 de Vigor por segundo durante 10 s.",
+      "5": "Cura os aliados na área designada, restaurando PV equivalentes a de Cura e 2 de Vigor por segundo durante 10 s."
+    },
+    "431402": {
+      "1": "Reduz o custo de Mana de Onda Curativa.",
+      "2": "Reduz o custo de Mana de Onda Curativa.",
+      "3": "Reduz o custo de Mana de Onda Curativa.",
+      "4": "Reduz o custo de Mana de Onda Curativa.",
+      "5": "Reduz o custo de Mana de Onda Curativa."
+    },
+    "431403": {
+      "1": "Restaura instantaneamente PV adicionais equivalentes a 100,0% da Cura.",
+      "2": "Restaura instantaneamente PV adicionais equivalentes a 100,0% da Cura.",
+      "3": "Restaura instantaneamente PV adicionais equivalentes a 100,0% da Cura.",
+      "4": "Restaura instantaneamente PV adicionais equivalentes a 100,0% da Cura.",
+      "5": "Restaura instantaneamente PV adicionais equivalentes a 100,0% da Cura."
+    },
+    "431501": {
+      "1": "Invoca um raio de luz na área selecionada, causando dano a um inimigo e reduzindo sua Resistência a Crítico em .",
+      "2": "Invoca um raio de luz na área selecionada, causando dano a um inimigo e reduzindo sua Resistência a Crítico em .",
+      "3": "Invoca um raio de luz na área selecionada, causando dano a um inimigo e reduzindo sua Resistência a Crítico em .",
+      "4": "Invoca um raio de luz na área selecionada, causando dano a um inimigo e reduzindo sua Resistência a Crítico em .",
+      "5": "Invoca um raio de luz na área selecionada, causando dano a um inimigo e reduzindo sua Resistência a Crítico em ."
+    },
+    "431502": {
+      "1": "Aumenta significativamente a velocidade de invocação de Luz Espaçotemporal.",
+      "2": "Aumenta significativamente a velocidade de invocação de Luz Espaçotemporal.",
+      "3": "Aumenta significativamente a velocidade de invocação de Luz Espaçotemporal.",
+      "4": "Aumenta significativamente a velocidade de invocação de Luz Espaçotemporal.",
+      "5": "Aumenta significativamente a velocidade de invocação de Luz Espaçotemporal."
+    },
+    "431503": {
+      "1": "Reduz a recarga de Luz Espaçotemporal.",
+      "2": "Reduz a recarga de Luz Espaçotemporal.",
+      "3": "Reduz a recarga de Luz Espaçotemporal.",
+      "4": "Reduz a recarga de Luz Espaçotemporal.",
+      "5": "Reduz a recarga de Luz Espaçotemporal."
+    },
+    "431601": {
+      "1": "Restaura os PV dos aliados na área designada em uma quantidade equivalente a de Cura. Esta habilidade surte efeito após 3 s.",
+      "2": "Restaura os PV dos aliados na área designada em uma quantidade equivalente a de Cura. Esta habilidade surte efeito após 3 s.",
+      "3": "Restaura os PV dos aliados na área designada em uma quantidade equivalente a de Cura. Esta habilidade surte efeito após 3 s.",
+      "4": "Restaura os PV dos aliados na área designada em uma quantidade equivalente a de Cura. Esta habilidade surte efeito após 3 s.",
+      "5": "Restaura os PV dos aliados na área designada em uma quantidade equivalente a de Cura. Esta habilidade surte efeito após 3 s."
+    },
+    "431602": {
+      "1": "Reduz o tempo de recuperação para 2 s.",
+      "2": "Reduz o tempo de recuperação para 2 s.",
+      "3": "Reduz o tempo de recuperação para 2 s.",
+      "4": "Reduz o tempo de recuperação para 2 s.",
+      "5": "Reduz o tempo de recuperação para 2 s."
+    },
+    "431603": {
+      "1": "Restaura instantaneamente PV adicionais equivalentes a de Cura.",
+      "2": "Restaura instantaneamente PV adicionais equivalentes a de Cura.",
+      "3": "Restaura instantaneamente PV adicionais equivalentes a de Cura.",
+      "4": "Restaura instantaneamente PV adicionais equivalentes a de Cura.",
+      "5": "Restaura instantaneamente PV adicionais equivalentes a de Cura."
+    },
+    "431701": {
+      "1": "Invoca um círculo mágico que aumenta a Taxa de Crítico em 15,0% e reduz a Ameaça.",
+      "2": "Invoca um círculo mágico que aumenta a Taxa de Crítico em 15,0% e reduz a Ameaça.",
+      "3": "Invoca um círculo mágico que aumenta a Taxa de Crítico em 15,0% e reduz a Ameaça.",
+      "4": "Invoca um círculo mágico que aumenta a Taxa de Crítico em 15,0% e reduz a Ameaça.",
+      "5": "Invoca um círculo mágico que aumenta a Taxa de Crítico em 15,0% e reduz a Ameaça."
+    },
+    "431702": {
+      "1": "Aumenta a Cura em 15,0% enquanto estiver dentro do círculo.",
+      "2": "Aumenta a Cura em 15,0% enquanto estiver dentro do círculo.",
+      "3": "Aumenta a Cura em 15,0% enquanto estiver dentro do círculo.",
+      "4": "Aumenta a Cura em 15,0% enquanto estiver dentro do círculo.",
+      "5": "Aumenta a Cura em 15,0% enquanto estiver dentro do círculo."
+    },
+    "431703": {
+      "1": "Aumenta a duração de Círculo Místico em 5 s.",
+      "2": "Aumenta a duração de Círculo Místico em 5 s.",
+      "3": "Aumenta a duração de Círculo Místico em 5 s.",
+      "4": "Aumenta a duração de Círculo Místico em 5 s.",
+      "5": "Aumenta a duração de Círculo Místico em 5 s."
+    },
+    "431801": {
+      "1": "Restaura os PV dos aliados próximos em uma quantidade equivalente a de Cura. Também restaura uma quantidade adicional de Cura por segundo durante 10 s.",
+      "2": "Restaura os PV dos aliados próximos em uma quantidade equivalente a de Cura. Também restaura uma quantidade adicional de Cura por segundo durante 10 s.",
+      "3": "Restaura os PV dos aliados próximos em uma quantidade equivalente a de Cura. Também restaura uma quantidade adicional de Cura por segundo durante 10 s.",
+      "4": "Restaura os PV dos aliados próximos em uma quantidade equivalente a de Cura. Também restaura uma quantidade adicional de Cura por segundo durante 10 s.",
+      "5": "Restaura os PV dos aliados próximos em uma quantidade equivalente a de Cura. Também restaura uma quantidade adicional de Cura por segundo durante 10 s."
+    },
+    "431802": {
+      "1": "Remove um efeito negativo dos aliados dentro do Santuário a cada segundo.",
+      "2": "Remove um efeito negativo dos aliados dentro do Santuário a cada segundo.",
+      "3": "Remove um efeito negativo dos aliados dentro do Santuário a cada segundo.",
+      "4": "Remove um efeito negativo dos aliados dentro do Santuário a cada segundo.",
+      "5": "Remove um efeito negativo dos aliados dentro do Santuário a cada segundo."
+    },
+    "431803": {
+      "1": "Aumenta o raio de Santuário.",
+      "2": "Aumenta o raio de Santuário.",
+      "3": "Aumenta o raio de Santuário.",
+      "4": "Aumenta o raio de Santuário.",
+      "5": "Aumenta o raio de Santuário."
+    },
+    "436101": {
+      "1": "Ao acertar 3 ataques básicos, aumenta a Sabedoria em por 10 s.",
+      "2": "Ao acertar 3 ataques básicos, aumenta a Sabedoria em por 10 s.",
+      "3": "Ao acertar 3 ataques básicos, aumenta a Sabedoria em por 10 s.",
+      "4": "Ao acertar 3 ataques básicos, aumenta a Sabedoria em por 10 s.",
+      "5": "Ao acertar 3 ataques básicos, aumenta a Sabedoria em por 10 s."
+    },
+    "436201": {
+      "1": "Aumenta a Cura em de Intelecto.",
+      "2": "Aumenta a Cura em de Intelecto.",
+      "3": "Aumenta a Cura em de Intelecto.",
+      "4": "Aumenta a Cura em de Intelecto.",
+      "5": "Aumenta a Cura em de Intelecto."
+    },
     "436301": {
       "1": "Os ataques básicos causam dano adicional.",
       "2": "Os ataques básicos causam dano adicional.",
@@ -1499,9 +1874,48 @@
       "4": "Os ataques básicos causam dano adicional.",
       "5": "Os ataques básicos causam dano adicional."
     },
+    "436401": {
+      "1": "Ao usar uma habilidade de cura, aumenta o Intelecto em por 10 s.",
+      "2": "Ao usar uma habilidade de cura, aumenta o Intelecto em por 10 s.",
+      "3": "Ao usar uma habilidade de cura, aumenta o Intelecto em por 10 s.",
+      "4": "Ao usar uma habilidade de cura, aumenta o Intelecto em por 10 s.",
+      "5": "Ao usar uma habilidade de cura, aumenta o Intelecto em por 10 s."
+    },
+    "436501": {
+      "1": "Ao receber dano 5 vezes, recupera PV equivalentes a de Cura.",
+      "2": "Ao receber dano 5 vezes, recupera PV equivalentes a de Cura.",
+      "3": "Ao receber dano 5 vezes, recupera PV equivalentes a de Cura.",
+      "4": "Ao receber dano 5 vezes, recupera PV equivalentes a de Cura.",
+      "5": "Ao receber dano 5 vezes, recupera PV equivalentes a de Cura."
+    },
+    "436601": {
+      "1": "Ao curar um aliado com menos de 50% dos PV, aumenta a Defesa desse aliado em .",
+      "2": "Ao curar um aliado com menos de 50% dos PV, aumenta a Defesa desse aliado em .",
+      "3": "Ao curar um aliado com menos de 50% dos PV, aumenta a Defesa desse aliado em .",
+      "4": "Ao curar um aliado com menos de 50% dos PV, aumenta a Defesa desse aliado em .",
+      "5": "Ao curar um aliado com menos de 50% dos PV, aumenta a Defesa desse aliado em ."
+    },
+    "436701": {
+      "1": "Reduz a Ameaça em 50% ao trocar de arma."
+    },
+    "436801": {
+      "1": "Receber dano enquanto uma barreira estiver ativa lança um ataque contra os inimigos próximos, causando dano e reduzindo a Velocidade de Movimento deles em por 5 s."
+    },
+    "436901": {
+      "1": "Aumenta o Intelecto em 10,0% enquanto a barreira estiver ativa."
+    },
     "510401": "Consome Vigor para gerar Fúria e recuperar HP. Consome acúmulos de [Sede de Sangue] para recuperar HP adicional. A quantidade de HP recuperada varia conforme o número de acúmulos de [Sede de Sangue]. 1 acúmulo: + 2 acúmulos: + 3 acúmulos: + 4 acúmulos: + 5 acúmulos: +",
     "511001": "Executa um amplo golpe cruzado, causando um total de 191,2% de dano e concedendo [Sede de Sangue]. [Sede de Sangue]: recupera 0,5% de HP ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes.",
+    "511002": {
+      "1": "Concede [Superarmadura] ao usar Corte Abrangente."
+    },
+    "511003": {
+      "1": "Cada golpe tem 15% de chance de conceder um acúmulo adicional de [Sede de Sangue]."
+    },
     "511101": "Causa 144,0% de dano e puxa o inimigo.",
+    "511102": {
+      "1": "Reduz o custo de Fúria de Golpe Encadeado."
+    },
     "511501": "Executa um golpe com uma das mãos, causando 68,0% de dano. Usar a habilidade novamente ativa um segundo ataque, causando 102,1% de dano. Concede [Sede de Sangue] ao acertar o primeiro ataque. [Sede de Sangue]: recupera 0,5% de HP ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes.",
     "520401": "Consome Vigor para entrar em um estado de frenesi. Enquanto [Frenesi] estiver ativo, aumenta o dano em e a Velocidade de Movimento em , enquanto drena HP por segundo. Pode ser desativado pressionando o mesmo botão novamente ou será desativado automaticamente se o HP cair abaixo de 3%.",
     "521001": "Executa um golpe devastador, causando um total de dano. Enquanto [Frenesi] estiver ativo, reduz o custo de Fúria de Slaughter em , reduz o tempo de recarga em s e aumenta a velocidade de ataque.",
@@ -1526,9 +1940,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 455,
+    "translatedUniqueDescriptions": 520,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 369,
+    "translatedEntries": 435,
     "totalEntries": 612
   }
 }
