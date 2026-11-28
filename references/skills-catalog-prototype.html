@@ -49,7 +49,7 @@ function kindOf(skill){return skill.normalized&&skill.normalized.kind||"";}
 function typeOf(skill){const k=kindOf(skill);return k==="active_upgrade"?"active":k==="passive_synergy"?"passive":k;}
 function levelKeys(skill){return Object.keys(skill.descriptions||{}).map(Number).filter(Number.isFinite).sort((a,b)=>a-b);}
 function descriptionAt(skill,level){const source=skill.descriptions||{};return source[String(level)]||source[String(levelKeys(skill)[0])]||"Descrição ainda não disponível.";}
-function localizedDescription(skill,level){if(Number(level)===1&&translations[String(skill.id)])return {text:translations[String(skill.id)],language:""};return {text:descriptionAt(skill,level),language:""};}
+function localizedDescription(skill,level){const entry=translations[String(skill.id)];if(typeof entry==="string"&&Number(level)===1)return {text:entry,language:""};if(entry&&typeof entry==="object"){const keys=Object.keys(entry).map(Number).filter(Number.isFinite).sort((a,b)=>a-b);const text=entry[String(level)]||entry[String(keys[0])];if(text)return {text,language:""};}return {text:descriptionAt(skill,level),language:""};}
 function metaFor(skill){return (classNames[skill.classId]||skill.classId)+" · "+(weaponNames[skill.weaponId]||skill.weaponId);}
 function classStyle(skill){const p=palette[skill.classId]||palette.swordman;return "--class-color:"+p.hex+";--class-rgb:"+p.rgb;}
 function typeColor(typ){return typ==="active"?"#78a9c2":typ==="passive"?"#91ad78":typ==="special_action"?"#d2ad62":"var(--class-color)";}
