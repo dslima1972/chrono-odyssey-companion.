@@ -619,7 +619,11 @@
     "231502": {
       "1": "Atordoa inimigos afetados por [Marca] por 2,5 s. Este efeito é ativado uma vez a cada 8 s."
     },
+    "231503": {
+      "1": "Aumenta o dano de Swinging Slash para 368,8% ao atacar inimigos com menos de 50% de HP."
+    },
     "231601": {
+      "1": "Aumenta a Taxa de Crítico em 20,0% por 16,0 s. Além disso, atacar um inimigo durante Duel Stance tem 15% de chance de infligir [Veneno].\nTodos os efeitos de Duel Stance são cancelados ao trocar de arma.",
       "2": "Aumenta a Taxa de Crítico em 22,5% por 16,0 s. Além disso, atacar um inimigo durante Duel Stance tem 15% de chance de infligir [Veneno].\nTodos os efeitos de Duel Stance são cancelados ao trocar de arma.",
       "3": "Aumenta a Taxa de Crítico em 25,0% por 16,0 s. Além disso, atacar um inimigo durante Duel Stance tem 15% de chance de infligir [Veneno].\nTodos os efeitos de Duel Stance são cancelados ao trocar de arma."
     },
@@ -869,14 +873,303 @@
       "4": "Reduz o consumo de Vigor em 40% ao bloquear um ataque.",
       "5": "Reduz o consumo de Vigor em 50% ao bloquear um ataque."
     },
+    "316701": {
+      "1": "Ao bloquear um ataque, aumenta a Velocidade de Movimento, a Defesa Física e a Defesa Mágica em 5,0% por 5,0 s.",
+      "2": "Ao bloquear um ataque, aumenta a Velocidade de Movimento, a Defesa Física e a Defesa Mágica em 5,0% por 5,0 s.",
+      "3": "Ao bloquear um ataque, aumenta a Velocidade de Movimento, a Defesa Física e a Defesa Mágica em 5,0% por 5,0 s.",
+      "4": "Ao bloquear um ataque, aumenta a Velocidade de Movimento, a Defesa Física e a Defesa Mágica em 5,0% por 5,0 s.",
+      "5": "Ao bloquear um ataque, aumenta a Velocidade de Movimento, a Defesa Física e a Defesa Mágica em 5,0% por 5,0 s."
+    },
+    "316801": {
+      "1": "Ao receber um Acerto Crítico, reduz o dano recebido em 20,0% por s com uma chance.",
+      "2": "Ao receber um Acerto Crítico, reduz o dano recebido em 20,0% por s com uma chance.",
+      "3": "Ao receber um Acerto Crítico, reduz o dano recebido em 20,0% por s com uma chance.",
+      "4": "Ao receber um Acerto Crítico, reduz o dano recebido em 20,0% por s com uma chance.",
+      "5": "Ao receber um Acerto Crítico, reduz o dano recebido em 20,0% por s com uma chance."
+    },
+    "316901": {
+      "1": "Recupera HP quando o HP fica abaixo de 20%.",
+      "2": "Recupera HP quando o HP fica abaixo de 20%.",
+      "3": "Recupera HP quando o HP fica abaixo de 20%.",
+      "4": "Recupera HP quando o HP fica abaixo de 20%.",
+      "5": "Recupera HP quando o HP fica abaixo de 20%."
+    },
     "320401": "Executa uma poderosa estocada, causando dano aos inimigos. O ataque pode ser carregado em até 3 níveis. Com a carga máxima, cria uma [Zona de Luz], aumentando em 10,0% a Taxa de Crítico dos aliados dentro do alcance.",
     "321001": "Executa uma estocada, causando dano e aplicando acúmulos de [Debilitação] a um inimigo.\n[Debilitação]\nCada acerto remove um acúmulo de [Debilitação] e causa dano adicional equivalente a de Ataque.\nEsse efeito também se aplica a ataques que não causam [Debilitação].",
+    "321002": {
+      "1": "Aumenta o alcance de Divine Thrust.",
+      "2": "Aumenta o alcance de Divine Thrust.",
+      "3": "Aumenta o alcance de Divine Thrust.",
+      "4": "Aumenta o alcance de Divine Thrust.",
+      "5": "Aumenta o alcance de Divine Thrust."
+    },
+    "321003": {
+      "1": "Aumenta o número de acúmulos de [Debilitação] aplicados a.",
+      "2": "Aumenta o número de acúmulos de [Debilitação] aplicados a.",
+      "3": "Aumenta o número de acúmulos de [Debilitação] aplicados a.",
+      "4": "Aumenta o número de acúmulos de [Debilitação] aplicados a.",
+      "5": "Aumenta o número de acúmulos de [Debilitação] aplicados a."
+    },
     "321101": "Executa uma sequência de estocadas rápidas, causando um total de dano. Acertos críticos reduzem o tempo de recarga de Lightning Thrust em 2 s.",
+    "321102": {
+      "1": "Concede uma carga adicional a Lightning Thrust.",
+      "2": "Concede uma carga adicional a Lightning Thrust.",
+      "3": "Concede uma carga adicional a Lightning Thrust.",
+      "4": "Concede uma carga adicional a Lightning Thrust.",
+      "5": "Concede uma carga adicional a Lightning Thrust."
+    },
+    "321103": {
+      "1": "Adiciona uma terceira carga a Lightning Thrust. Atingir um inimigo [Debilitado] recupera 5 de Mana por acerto.",
+      "2": "Adiciona uma terceira carga a Lightning Thrust. Atingir um inimigo [Debilitado] recupera 5 de Mana por acerto.",
+      "3": "Adiciona uma terceira carga a Lightning Thrust. Atingir um inimigo [Debilitado] recupera 5 de Mana por acerto.",
+      "4": "Adiciona uma terceira carga a Lightning Thrust. Atingir um inimigo [Debilitado] recupera 5 de Mana por acerto.",
+      "5": "Adiciona uma terceira carga a Lightning Thrust. Atingir um inimigo [Debilitado] recupera 5 de Mana por acerto."
+    },
+    "321201": {
+      "1": "Arremessa uma lança de luz no local selecionado, causando 225,0% de dano. A lança também causa 15,0% de dano contínuo aos inimigos próximos.",
+      "2": "Arremessa uma lança de luz no local selecionado, causando 225,0% de dano. A lança também causa 15,0% de dano contínuo aos inimigos próximos.",
+      "3": "Arremessa uma lança de luz no local selecionado, causando 225,0% de dano. A lança também causa 15,0% de dano contínuo aos inimigos próximos.",
+      "4": "Arremessa uma lança de luz no local selecionado, causando 225,0% de dano. A lança também causa 15,0% de dano contínuo aos inimigos próximos.",
+      "5": "Arremessa uma lança de luz no local selecionado, causando 225,0% de dano. A lança também causa 15,0% de dano contínuo aos inimigos próximos."
+    },
+    "321202": {
+      "1": "Reativar Bolt of Retribution teletransporta você até a lança de luz, causando 110,0% de dano aos inimigos próximos. Além disso, causa dano adicional de até , conforme a distância percorrida.",
+      "2": "Reativar Bolt of Retribution teletransporta você até a lança de luz, causando 110,0% de dano aos inimigos próximos. Além disso, causa dano adicional de até , conforme a distância percorrida.",
+      "3": "Reativar Bolt of Retribution teletransporta você até a lança de luz, causando 110,0% de dano aos inimigos próximos. Além disso, causa dano adicional de até , conforme a distância percorrida.",
+      "4": "Reativar Bolt of Retribution teletransporta você até a lança de luz, causando 110,0% de dano aos inimigos próximos. Além disso, causa dano adicional de até , conforme a distância percorrida.",
+      "5": "Reativar Bolt of Retribution teletransporta você até a lança de luz, causando 110,0% de dano aos inimigos próximos. Além disso, causa dano adicional de até , conforme a distância percorrida."
+    },
+    "321203": {
+      "1": "Aumenta a área de efeito e a duração de Bolt of Retribution.",
+      "2": "Aumenta a área de efeito e a duração de Bolt of Retribution.",
+      "3": "Aumenta a área de efeito e a duração de Bolt of Retribution.",
+      "4": "Aumenta a área de efeito e a duração de Bolt of Retribution.",
+      "5": "Aumenta a área de efeito e a duração de Bolt of Retribution."
+    },
+    "321301": {
+      "1": "Aumenta o dano dos aliados próximos em por 15,0 s.",
+      "2": "Aumenta o dano dos aliados próximos em por 15,0 s.",
+      "3": "Aumenta o dano dos aliados próximos em por 15,0 s.",
+      "4": "Aumenta o dano dos aliados próximos em por 15,0 s.",
+      "5": "Aumenta o dano dos aliados próximos em por 15,0 s."
+    },
+    "321302": {
+      "1": "Recupera Vigor dos aliados próximos.",
+      "2": "Recupera Vigor dos aliados próximos.",
+      "3": "Recupera Vigor dos aliados próximos.",
+      "4": "Recupera Vigor dos aliados próximos.",
+      "5": "Recupera Vigor dos aliados próximos."
+    },
+    "321303": {
+      "1": "Reduz o tempo de recarga de Prayer of Retribution.",
+      "2": "Reduz o tempo de recarga de Prayer of Retribution.",
+      "3": "Reduz o tempo de recarga de Prayer of Retribution.",
+      "4": "Reduz o tempo de recarga de Prayer of Retribution.",
+      "5": "Reduz o tempo de recarga de Prayer of Retribution."
+    },
     "321501": "Executa uma estocada veloz, causando 62,0% de dano. Usar esta habilidade 4 vezes em rápida sucessão ativa [Investida Relâmpago].\nInvestida Relâmpago: avança uma curta distância e executa uma sequência de estocadas que causam dano.",
+    "321502": {
+      "1": "Ativa [Investida Relâmpago] após usar Rapid Thrust 3 vezes.",
+      "2": "Ativa [Investida Relâmpago] após usar Rapid Thrust 3 vezes.",
+      "3": "Ativa [Investida Relâmpago] após usar Rapid Thrust 3 vezes.",
+      "4": "Ativa [Investida Relâmpago] após usar Rapid Thrust 3 vezes.",
+      "5": "Ativa [Investida Relâmpago] após usar Rapid Thrust 3 vezes."
+    },
+    "321503": {
+      "1": "Derrotar um inimigo com [Investida Relâmpago] faz com que o próximo Rapid Thrust ative [Investida Relâmpago] instantaneamente.",
+      "2": "Derrotar um inimigo com [Investida Relâmpago] faz com que o próximo Rapid Thrust ative [Investida Relâmpago] instantaneamente.",
+      "3": "Derrotar um inimigo com [Investida Relâmpago] faz com que o próximo Rapid Thrust ative [Investida Relâmpago] instantaneamente.",
+      "4": "Derrotar um inimigo com [Investida Relâmpago] faz com que o próximo Rapid Thrust ative [Investida Relâmpago] instantaneamente.",
+      "5": "Derrotar um inimigo com [Investida Relâmpago] faz com que o próximo Rapid Thrust ative [Investida Relâmpago] instantaneamente."
+    },
+    "321601": {
+      "1": "Executa uma estocada para a frente, causando dano. Reativar a habilidade desfere um segundo golpe que inflige [Derrubada].",
+      "2": "Executa uma estocada para a frente, causando dano. Reativar a habilidade desfere um segundo golpe que inflige [Derrubada].",
+      "3": "Executa uma estocada para a frente, causando dano. Reativar a habilidade desfere um segundo golpe que inflige [Derrubada].",
+      "4": "Executa uma estocada para a frente, causando dano. Reativar a habilidade desfere um segundo golpe que inflige [Derrubada].",
+      "5": "Executa uma estocada para a frente, causando dano. Reativar a habilidade desfere um segundo golpe que inflige [Derrubada]."
+    },
+    "321602": {
+      "1": "Aumenta o dano em 50% contra inimigos com mais de 50% de HP.",
+      "2": "Aumenta o dano em 50% contra inimigos com mais de 50% de HP.",
+      "3": "Aumenta o dano em 50% contra inimigos com mais de 50% de HP.",
+      "4": "Aumenta o dano em 50% contra inimigos com mais de 50% de HP.",
+      "5": "Aumenta o dano em 50% contra inimigos com mais de 50% de HP."
+    },
+    "321603": {
+      "1": "Concentra força antes de avançar, aumentando a distância percorrida e o raio de Ascension.",
+      "2": "Concentra força antes de avançar, aumentando a distância percorrida e o raio de Ascension.",
+      "3": "Concentra força antes de avançar, aumentando a distância percorrida e o raio de Ascension.",
+      "4": "Concentra força antes de avançar, aumentando a distância percorrida e o raio de Ascension.",
+      "5": "Concentra força antes de avançar, aumentando a distância percorrida e o raio de Ascension."
+    },
+    "321701": {
+      "1": "Puxa os inimigos próximos e executa um salto devastador, causando dano e infligindo [Atordoamento] por s.",
+      "2": "Puxa os inimigos próximos e executa um salto devastador, causando dano e infligindo [Atordoamento] por s.",
+      "3": "Puxa os inimigos próximos e executa um salto devastador, causando dano e infligindo [Atordoamento] por s.",
+      "4": "Puxa os inimigos próximos e executa um salto devastador, causando dano e infligindo [Atordoamento] por s.",
+      "5": "Puxa os inimigos próximos e executa um salto devastador, causando dano e infligindo [Atordoamento] por s."
+    },
+    "321702": {
+      "1": "Aumenta em 10 o consumo de Vigor ao bloquear Punisher's Descent.",
+      "2": "Aumenta em 10 o consumo de Vigor ao bloquear Punisher's Descent.",
+      "3": "Aumenta em 10 o consumo de Vigor ao bloquear Punisher's Descent.",
+      "4": "Aumenta em 10 o consumo de Vigor ao bloquear Punisher's Descent.",
+      "5": "Aumenta em 10 o consumo de Vigor ao bloquear Punisher's Descent."
+    },
+    "321703": {
+      "1": "Aumenta o dano de Punisher's Descent em 50% contra inimigos com menos de 50% de HP.",
+      "2": "Aumenta o dano de Punisher's Descent em 50% contra inimigos com menos de 50% de HP.",
+      "3": "Aumenta o dano de Punisher's Descent em 50% contra inimigos com menos de 50% de HP.",
+      "4": "Aumenta o dano de Punisher's Descent em 50% contra inimigos com menos de 50% de HP.",
+      "5": "Aumenta o dano de Punisher's Descent em 50% contra inimigos com menos de 50% de HP."
+    },
+    "321801": {
+      "1": "Aumenta o Dano Crítico em 20,0% por s. Acertar um Acerto Crítico invoca um raio, causando 35,0% de dano adicional.",
+      "2": "Aumenta o Dano Crítico em 20,0% por s. Acertar um Acerto Crítico invoca um raio, causando 35,0% de dano adicional.",
+      "3": "Aumenta o Dano Crítico em 20,0% por s. Acertar um Acerto Crítico invoca um raio, causando 35,0% de dano adicional.",
+      "4": "Aumenta o Dano Crítico em 20,0% por s. Acertar um Acerto Crítico invoca um raio, causando 35,0% de dano adicional.",
+      "5": "Aumenta o Dano Crítico em 20,0% por s. Acertar um Acerto Crítico invoca um raio, causando 35,0% de dano adicional."
+    },
+    "321802": {
+      "1": "Aumenta a Velocidade de Movimento em 50,0% por 15,0 s.",
+      "2": "Aumenta a Velocidade de Movimento em 50,0% por 15,0 s.",
+      "3": "Aumenta a Velocidade de Movimento em 50,0% por 15,0 s.",
+      "4": "Aumenta a Velocidade de Movimento em 50,0% por 15,0 s.",
+      "5": "Aumenta a Velocidade de Movimento em 50,0% por 15,0 s."
+    },
+    "321803": {
+      "1": "Acertar um Acerto Crítico durante Lightning Surge reduz seu tempo de recarga em 3 s.",
+      "2": "Acertar um Acerto Crítico durante Lightning Surge reduz seu tempo de recarga em 3 s.",
+      "3": "Acertar um Acerto Crítico durante Lightning Surge reduz seu tempo de recarga em 3 s.",
+      "4": "Acertar um Acerto Crítico durante Lightning Surge reduz seu tempo de recarga em 3 s.",
+      "5": "Acertar um Acerto Crítico durante Lightning Surge reduz seu tempo de recarga em 3 s."
+    },
+    "326301": {
+      "1": "Ao acertar Charged Thrust, aumenta a Destreza conforme o nível de carga.<br>Nível 1: 5,0% +5<br>Nível 2: 7,5% +10<br>Nível 3: 10,0% +15",
+      "2": "Ao acertar Charged Thrust, aumenta a Destreza conforme o nível de carga.<br>Nível 1: 7,5% +6<br>Nível 2: 11,3% +12<br>Nível 3: 15,0% +18",
+      "3": "Ao acertar Charged Thrust, aumenta a Destreza conforme o nível de carga.<br>Nível 1: 10,0% +7<br>Nível 2: 15,0% +14<br>Nível 3: 20,0% +21",
+      "4": "Ao acertar Charged Thrust, aumenta a Destreza conforme o nível de carga.<br>Nível 1: 12,5% +8,0<br>Nível 2: 18,8% +16,0<br>Nível 3: 25,0% +24,0",
+      "5": "Ao acertar Charged Thrust, aumenta a Destreza conforme o nível de carga.<br>Nível 1: 15,0% +9,0<br>Nível 2: 22,5% +18,0<br>Nível 3: 30,0% +27,0"
+    },
+    "326401": {
+      "1": "Charged Thrust inflige [Atordoamento] por 2,0 s quando totalmente carregada.",
+      "2": "Charged Thrust inflige [Atordoamento] por 3,0 s quando totalmente carregada.",
+      "3": "Charged Thrust inflige [Atordoamento] por 4,0 s quando totalmente carregada.",
+      "4": "Charged Thrust inflige [Atordoamento] por 5,0 s quando totalmente carregada.",
+      "5": "Charged Thrust inflige [Atordoamento] por 6,0 s quando totalmente carregada."
+    },
+    "326501": {
+      "1": "Recupera Mana ao atacar inimigos [Atordoados] ou inimigos com Defesa Mágica reduzida.",
+      "2": "Recupera Mana ao atacar inimigos [Atordoados] ou inimigos com Defesa Mágica reduzida.",
+      "3": "Recupera Mana ao atacar inimigos [Atordoados] ou inimigos com Defesa Mágica reduzida.",
+      "4": "Recupera Mana ao atacar inimigos [Atordoados] ou inimigos com Defesa Mágica reduzida.",
+      "5": "Recupera Mana ao atacar inimigos [Atordoados] ou inimigos com Defesa Mágica reduzida."
+    },
+    "326601": {
+      "1": "Ao trocar para a alabarda, aumenta o Dano Crítico em 30,0% por 15,0 s."
+    },
+    "326701": {
+      "1": "Ataques carregados infligem [Debilitação]. O número de acúmulos de [Debilitação] aumenta conforme o nível de carga.\n- Nível 1: 5 acúmulos\n- Nível 2: 10 acúmulos\n- Nível 3: 20 acúmulos\n[Debilitação]\nCada acerto em um inimigo [Debilitado] remove um acúmulo de [Debilitação], causando dano adicional equivalente a 25% do Ataque. Este efeito também se aplica a ataques que não infligem [Debilitação]."
+    },
+    "326801": {
+      "1": "Aumenta a duração de [Zona de Luz] para 15 s."
+    },
+    "326901": {
+      "1": "Aumenta o Ataque em 15,0% quando a Mana está cheia.",
+      "2": "Aumenta o Ataque em 20,0% quando a Mana está cheia.",
+      "3": "Aumenta o Ataque em 25,0% quando a Mana está cheia.",
+      "4": "Aumenta o Ataque em 30,0% quando a Mana está cheia.",
+      "5": "Aumenta o Ataque em 35,0% quando a Mana está cheia."
+    },
+    "327001": {
+      "1": "Reduz o tempo de recarga de Punisher's Descent em 3 s ao derrotar um inimigo.",
+      "2": "Reduz o tempo de recarga de Punisher's Descent em 4 s ao derrotar um inimigo.",
+      "3": "Reduz o tempo de recarga de Punisher's Descent em 5 s ao derrotar um inimigo.",
+      "4": "Reduz o tempo de recarga de Punisher's Descent em 6 s ao derrotar um inimigo.",
+      "5": "Reduz o tempo de recarga de Punisher's Descent em 7 s ao derrotar um inimigo."
+    },
+    "327101": {
+      "1": "Concede 10% de chance de criar uma [Zona de Luz] ao derrotar um inimigo.",
+      "2": "Concede 15% de chance de criar uma [Zona de Luz] ao derrotar um inimigo.",
+      "3": "Concede 20% de chance de criar uma [Zona de Luz] ao derrotar um inimigo.",
+      "4": "Concede 25% de chance de criar uma [Zona de Luz] ao derrotar um inimigo.",
+      "5": "Concede 30% de chance de criar uma [Zona de Luz] ao derrotar um inimigo."
+    },
     "330401": "Ao bloquear um ataque, concede aos aliados próximos um escudo equivalente a de Cura por 8,0 s. Esse efeito pode ser ativado uma vez por tempo de recarga.",
     "331001": "Ativa uma aura divina que cura os aliados ao longo do tempo, restaurando 5 HP base mais uma quantidade adicional equivalente a de Cura. Apenas uma aura pode permanecer ativa por vez. Trocar de arma também desativa a aura. Dura 120 s.",
+    "331002": {
+      "1": "Concede [Glifo da Bênção], ativado ao reativar uma aura.\n\nGlifo da Bênção: restaura 20 de Vigor e cura os aliados próximos em uma quantidade equivalente a 100,0% da Cura.",
+      "2": "Concede [Glifo da Bênção], ativado ao reativar uma aura.\n\nGlifo da Bênção: restaura 20 de Vigor e cura os aliados próximos em uma quantidade equivalente a 100,0% da Cura.",
+      "3": "Concede [Glifo da Bênção], ativado ao reativar uma aura.\n\nGlifo da Bênção: restaura 20 de Vigor e cura os aliados próximos em uma quantidade equivalente a 100,0% da Cura.",
+      "4": "Concede [Glifo da Bênção], ativado ao reativar uma aura.\n\nGlifo da Bênção: restaura 20 de Vigor e cura os aliados próximos em uma quantidade equivalente a 100,0% da Cura.",
+      "5": "Concede [Glifo da Bênção], ativado ao reativar uma aura.\n\nGlifo da Bênção: restaura 20 de Vigor e cura os aliados próximos em uma quantidade equivalente a 100,0% da Cura."
+    },
+    "331003": {
+      "1": "Concede 10% de chance de remover efeitos de controle de grupo ao recuperar HP com Aura of Blessing.",
+      "2": "Concede 10% de chance de remover efeitos de controle de grupo ao recuperar HP com Aura of Blessing.",
+      "3": "Concede 10% de chance de remover efeitos de controle de grupo ao recuperar HP com Aura of Blessing.",
+      "4": "Concede 10% de chance de remover efeitos de controle de grupo ao recuperar HP com Aura of Blessing.",
+      "5": "Concede 10% de chance de remover efeitos de controle de grupo ao recuperar HP com Aura of Blessing."
+    },
     "331101": "Golpeia os inimigos com o escudo, causando um total de dano e infligindo [Repulsão].",
+    "331102": {
+      "1": "Usar Divine Shield novamente causa dano adicional aos inimigos e inflige [Atordoamento] por 3 s.",
+      "2": "Usar Divine Shield novamente causa dano adicional aos inimigos e inflige [Atordoamento] por 3 s.",
+      "3": "Usar Divine Shield novamente causa dano adicional aos inimigos e inflige [Atordoamento] por 3 s.",
+      "4": "Usar Divine Shield novamente causa dano adicional aos inimigos e inflige [Atordoamento] por 3 s.",
+      "5": "Usar Divine Shield novamente causa dano adicional aos inimigos e inflige [Atordoamento] por 3 s."
+    },
+    "331103": {
+      "1": "Reduz a Resistência a Crítico dos inimigos atingidos pelo ataque adicional em 10,0% por 7 s.",
+      "2": "Reduz a Resistência a Crítico dos inimigos atingidos pelo ataque adicional em 10,0% por 7 s.",
+      "3": "Reduz a Resistência a Crítico dos inimigos atingidos pelo ataque adicional em 10,0% por 7 s.",
+      "4": "Reduz a Resistência a Crítico dos inimigos atingidos pelo ataque adicional em 10,0% por 7 s.",
+      "5": "Reduz a Resistência a Crítico dos inimigos atingidos pelo ataque adicional em 10,0% por 7 s."
+    },
     "331201": "Aumenta o Ataque dos aliados dentro da aura em 2,0%. Esse efeito acumula até 10 vezes. Apenas uma aura pode permanecer ativa por vez. Trocar de arma também desativa a aura. Dura 120 s.",
+    "331202": {
+      "1": "Concede [Glifo do Julgamento], ativado ao reativar uma aura.\n\nGlifo do Julgamento: aumenta o Ataque dos aliados próximos em 50,0% por 15,0 s.",
+      "2": "Concede [Glifo do Julgamento], ativado ao reativar uma aura.\n\nGlifo do Julgamento: aumenta o Ataque dos aliados próximos em 50,0% por 15,0 s.",
+      "3": "Concede [Glifo do Julgamento], ativado ao reativar uma aura.\n\nGlifo do Julgamento: aumenta o Ataque dos aliados próximos em 50,0% por 15,0 s.",
+      "4": "Concede [Glifo do Julgamento], ativado ao reativar uma aura.\n\nGlifo do Julgamento: aumenta o Ataque dos aliados próximos em 50,0% por 15,0 s.",
+      "5": "Concede [Glifo do Julgamento], ativado ao reativar uma aura.\n\nGlifo do Julgamento: aumenta o Ataque dos aliados próximos em 50,0% por 15,0 s."
+    },
+    "331203": {
+      "1": "Aumenta o efeito base de Aura of Judgment em 100%.",
+      "2": "Aumenta o efeito base de Aura of Judgment em 100%.",
+      "3": "Aumenta o efeito base de Aura of Judgment em 100%.",
+      "4": "Aumenta o efeito base de Aura of Judgment em 100%.",
+      "5": "Aumenta o efeito base de Aura of Judgment em 100%."
+    },
+    "331301": {
+      "1": "Causa 12,0% de dano por segundo aos inimigos dentro da aura. Apenas uma aura pode permanecer ativa por vez.<br>Trocar de arma também desativa a aura.<br><br>Dura 120 s.",
+      "2": "Causa 12,0% de dano por segundo aos inimigos dentro da aura. Apenas uma aura pode permanecer ativa por vez.<br>Trocar de arma também desativa a aura.<br><br>Dura 120 s.",
+      "3": "Causa 12,0% de dano por segundo aos inimigos dentro da aura. Apenas uma aura pode permanecer ativa por vez.<br>Trocar de arma também desativa a aura.<br><br>Dura 120 s.",
+      "4": "Causa 12,0% de dano por segundo aos inimigos dentro da aura. Apenas uma aura pode permanecer ativa por vez.<br>Trocar de arma também desativa a aura.<br><br>Dura 120 s.",
+      "5": "Causa 12,0% de dano por segundo aos inimigos dentro da aura. Apenas uma aura pode permanecer ativa por vez.<br>Trocar de arma também desativa a aura.<br><br>Dura 120 s."
+    },
+    "331302": {
+      "1": "Concede [Glifo da Perdição], ativado ao reativar uma aura.\n\nGlifo da Perdição: concede aos aliados próximos [Malha de Espinhos] por 15,0 s.\nMalha de Espinhos: reflete 50% do dano recebido de inimigos a até 10 m, até o limite de 100% do Ataque.",
+      "2": "Concede [Glifo da Perdição], ativado ao reativar uma aura.\n\nGlifo da Perdição: concede aos aliados próximos [Malha de Espinhos] por 15,0 s.\nMalha de Espinhos: reflete 50% do dano recebido de inimigos a até 10 m, até o limite de 100% do Ataque.",
+      "3": "Concede [Glifo da Perdição], ativado ao reativar uma aura.\n\nGlifo da Perdição: concede aos aliados próximos [Malha de Espinhos] por 15,0 s.\nMalha de Espinhos: reflete 50% do dano recebido de inimigos a até 10 m, até o limite de 100% do Ataque.",
+      "4": "Concede [Glifo da Perdição], ativado ao reativar uma aura.\n\nGlifo da Perdição: concede aos aliados próximos [Malha de Espinhos] por 15,0 s.\nMalha de Espinhos: reflete 50% do dano recebido de inimigos a até 10 m, até o limite de 100% do Ataque.",
+      "5": "Concede [Glifo da Perdição], ativado ao reativar uma aura.\n\nGlifo da Perdição: concede aos aliados próximos [Malha de Espinhos] por 15,0 s.\nMalha de Espinhos: reflete 50% do dano recebido de inimigos a até 10 m, até o limite de 100% do Ataque."
+    },
+    "331303": {
+      "1": "Causa 150,0% de dano aos inimigos próximos quando [Glifo da Perdição] é ativado.",
+      "2": "Causa 150,0% de dano aos inimigos próximos quando [Glifo da Perdição] é ativado.",
+      "3": "Causa 150,0% de dano aos inimigos próximos quando [Glifo da Perdição] é ativado.",
+      "4": "Causa 150,0% de dano aos inimigos próximos quando [Glifo da Perdição] é ativado.",
+      "5": "Causa 150,0% de dano aos inimigos próximos quando [Glifo da Perdição] é ativado."
+    },
+    "331401": {
+      "1": "Invoca um clarão de luz no local selecionado, restaurando o HP dos aliados dentro do alcance em 150,0% da Cura.",
+      "2": "Invoca um clarão de luz no local selecionado, restaurando o HP dos aliados dentro do alcance em 150,0% da Cura.",
+      "3": "Invoca um clarão de luz no local selecionado, restaurando o HP dos aliados dentro do alcance em 150,0% da Cura.",
+      "4": "Invoca um clarão de luz no local selecionado, restaurando o HP dos aliados dentro do alcance em 150,0% da Cura.",
+      "5": "Invoca um clarão de luz no local selecionado, restaurando o HP dos aliados dentro do alcance em 150,0% da Cura."
+    },
     "410301": "Ao ativar [Canhão de Vidro], causa 10,0% mais dano, mas também recebe 20,0% mais dano.",
     "411101": "Lança uma lança de gelo, causando dano aos inimigos em linha reta. Há 30% de chance de infligir [Queimadura de Gelo], que reduz a Velocidade de Movimento. Acertar inimigos afetados por [Queimadura de Gelo] com Ice Spear ativa [Congelamento] com 20% de chance. Esse efeito imobiliza o alvo.",
     "411201": "Arremessa uma bola flamejante, causando dano a até 3 inimigos. A cada conjuração consecutiva, tanto o dano quanto o custo de Mana aumentam, acumulando até 8 vezes. O efeito de acúmulo é reiniciado após 4 s.",
@@ -916,9 +1209,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 325,
+    "translatedUniqueDescriptions": 390,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 278,
+    "translatedEntries": 322,
     "totalEntries": 612
   }
 }
