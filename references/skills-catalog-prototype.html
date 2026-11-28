@@ -63,7 +63,7 @@ function renderCards(){
  $("resultLabel").textContent="Exibindo "+visibleSkills.length+" de "+allSkills.filter(s=>kindOf(s)!=="active_upgrade").length+" habilidades · catálogo Questlog";
  $("cards").innerHTML=visibleSkills.length?visibleSkills.map(s=>{
   const p=palette[s.classId]||palette.swordman,typ=typeOf(s);
-  return '<button type="button" class="skill-card '+(String(s.id)===String(selectedId)?"selected":"")+'" data-id="'+escapeHtml(s.id)+'" style="--class-color:'+p.hex+';--class-rgb:'+p.rgb+'"><span class="skill-icon">'+skillImage(s)+'</span><span><span class="skill-name">'+escapeHtml(s.name)+'</span><span class="skill-meta">'+escapeHtml(metaFor(s))+'</span><span class="kind">'+escapeHtml(kindLabels[typ]||"Habilidade")+'</span></span></button>';
+  return '<button type="button" class="skill-card '+(String(s.id)===String(selectedId)?"selected":"")+'" data-id="'+escapeHtml(s.id)+'" style="--class-color:'+p.hex+';--class-rgb:'+p.rgb+'"><span class="skill-icon">'+skillImage(s)+'</span><span><span class="skill-name">'+escapeHtml(s.name)+'</span><span class="skill-meta">'+escapeHtml(metaFor(s))+'</span><span class="kind '+typeClass(typ)+'">'+escapeHtml(kindLabels[typ]||"Habilidade")+'</span></span></button>';
  }).join(""):'<div class="no-results">Nenhuma habilidade corresponde aos filtros selecionados.</div>';
  if(visibleSkills.some(s=>String(s.id)===String(selectedId))){renderDetail(allSkills.find(s=>String(s.id)===String(selectedId)));}
  else if(visibleSkills.length){selectedId=visibleSkills[0].id;renderDetail(visibleSkills[0]);}
