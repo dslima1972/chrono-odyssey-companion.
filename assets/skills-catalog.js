@@ -2,7 +2,8 @@
 (function(){
 "use strict";
 const SCRIPT_URL=document.currentScript&&document.currentScript.src;
-const APP_BASE=SCRIPT_URL?new URL("../",SCRIPT_URL):new URL("./",document.baseURI);
+const APP_LINK=document.querySelector(".brand[href]");
+const APP_BASE=APP_LINK?new URL("./",APP_LINK.href):(SCRIPT_URL?new URL("../",SCRIPT_URL):new URL("./",document.baseURI));
 const DATA_URL=new URL("data/questlog/skills/chrono-odyssey-all-skills-normalized.json",APP_BASE).href;
 const TRANSLATIONS_URL=new URL("data/questlog/skills/chrono-odyssey-skills-pt-BR.json",APP_BASE).href;
 const ASSET_BASE="https://cdn.questlog.gg/chrono-odyssey";
@@ -64,14 +65,14 @@ $("skills-cards").addEventListener("click",function(event){const card=event.targ
 ["search","classFilter","weaponFilter","typeFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderCards));
 async function init(){
  try{
-  const response=await fetch(DATA_URL);if(!response.ok)throw new Error("Falha ao carregar JSON de habilidades ("+response.status+")");
+  const response=await fetch(DATA_URL,{cache:"no-store"});if(!response.ok)throw new Error("Falha ao carregar JSON de habilidades ("+response.status+") em "+DATA_URL);
   const data=await response.json();allSkills=Array.isArray(data.skills)?data.skills:[];
   try{const tr=await fetch(TRANSLATIONS_URL);if(tr.ok){const t=await tr.json();translations=t.translations||{};}}catch(e){console.warn("Traduções não carregadas; usando texto original.",e);}
   allSkills.sort((a,b)=>{const c=(classOrder[a.classId]??99)-(classOrder[b.classId]??99);if(c)return c;const w=weaponOrder.indexOf(a.weaponId)-weaponOrder.indexOf(b.weaponId);if(w)return w;return (Number(a.skillTreeIndex)||0)-(Number(b.skillTreeIndex)||0)||(Number(a.masteryIndex)||0)-(Number(b.masteryIndex)||0);});
   selectedId=(allSkills.find(s=>kindOf(s)==="active")||allSkills[0]||{}).id||null;
   renderCards();
  }catch(error){
-  console.error(error);$("skills-count").textContent="ERRO AO CARREGAR";$("skills-resultLabel").textContent="Não foi possível abrir os arquivos de dados locais.";
+  console.error(error);$("skills-count").textContent="ERRO AO CARREGAR";$("skills-resultLabel").textContent="Falha ao abrir os dados: "+(error&&error.message||String(error));
   $("skills-cards").innerHTML='<div class="no-results">Não foi possível carregar o catálogo. Erro: '+escapeHtml(error&&error.message||String(error))+'</div>';
  }
 }
