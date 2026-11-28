@@ -121,3 +121,441 @@
   #equipment-view .weapon-list.catalog-grid-view{grid-template-columns:1fr}
   #equipment-view .catalog-grid-view .armor-set-group>div{grid-template-columns:1fr;padding:8px 0}
 }
+
+
+/* Replicação integral do padrão visual aprovado em Armas para Armaduras e Acessórios. */
+/* Refinamento visual: reproduz os valores do cartão e da ficha de Habilidades,
+   substituindo apenas a cor de classe pela cor de raridade do equipamento. */
+#armor-view .weapon-row,
+#armor-view .catalog-card{
+  border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent)!important;
+  border-left:3px solid var(--rarity)!important;
+  background:linear-gradient(
+    135deg,
+    color-mix(in srgb,var(--rarity) 25%,transparent),
+    rgba(16,27,36,.96) 78%
+  )!important;
+  box-shadow:none!important;
+}
+#armor-view .weapon-row:hover,
+#armor-view .weapon-row.selected,
+#armor-view .catalog-card:hover,
+#armor-view .catalog-card.selected{
+  border-color:var(--rarity)!important;
+  border-left:3px solid var(--rarity)!important;
+  background:linear-gradient(
+    135deg,
+    color-mix(in srgb,var(--rarity) 42%,transparent),
+    rgba(17,29,39,.98) 82%
+  )!important;
+  box-shadow:none!important;
+}
+#armor-view #armor-detail .accessory-inspect-card{
+  border:1px solid color-mix(in srgb,var(--rarity) 70%,transparent)!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--rarity) 36%,transparent),transparent 58%),
+    linear-gradient(145deg,color-mix(in srgb,var(--rarity) 23%,transparent),#101b24 72%)!important;
+  box-shadow:inset 0 0 28px color-mix(in srgb,var(--rarity) 8%,transparent)!important;
+  padding:22px!important;
+}
+#armor-view #armor-detail .accessory-inspect-heading h3{
+  color:var(--text)!important;
+  font:500 22px/1.25 Cinzel,Georgia,serif!important;
+  letter-spacing:0!important;
+  margin:9px 0 0!important;
+  text-transform:none!important;
+}
+#armor-view #armor-detail .accessory-inspect-meta{
+  color:var(--muted)!important;
+  font:400 9px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:.65px!important;
+  text-transform:uppercase!important;
+}
+#armor-view #armor-detail .accessory-inspect-meta-value{
+  color:var(--muted)!important;
+  font:400 9px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:.65px!important;
+}
+#armor-view #armor-detail .accessory-inspect-meta-value.rarity-value{
+  color:var(--rarity)!important;font-weight:700!important;
+}
+#armor-view #armor-detail .accessory-inspect-header{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;
+}
+#armor-view #armor-detail .accessory-inspect-heading{
+  min-width:0!important;flex:1 1 auto!important;
+}
+#armor-view #armor-detail .accessory-inspect-art{
+  flex:0 0 76px!important;width:76px!important;height:76px!important;
+  display:grid!important;place-items:center!important;
+  border:0!important;background:transparent!important;
+}
+#armor-view #armor-detail .accessory-inspect-art.has-image{
+  border:0!important;background:transparent!important;
+}
+#armor-view #armor-detail .accessory-inspect-image{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#armor-view #armor-detail .accessory-inspect-heading .gear-score-control{
+  display:block!important;width:100%!important;max-width:220px!important;
+  margin:17px 0 0!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#armor-view #armor-detail .gear-score-value{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;
+}
+#armor-view #armor-detail .gear-score-value label{
+  color:var(--muted)!important;font:600 9px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:1.2px!important;text-transform:uppercase!important;
+}
+#armor-view #armor-detail .gear-score-value strong{
+  display:block!important;color:var(--rarity)!important;
+  font:600 32px/1.05 Cinzel,Georgia,serif!important;
+  letter-spacing:-.4px!important;font-variant-numeric:tabular-nums!important;
+}
+#armor-view #armor-detail input.gear-score-slider{
+  display:block!important;width:100%!important;height:18px!important;min-height:18px!important;
+  margin:8px 0 0!important;padding:0!important;background:transparent!important;
+  accent-color:var(--rarity)!important;cursor:pointer;
+}
+#armor-view #armor-detail .accessory-inspect-stats{
+  margin:18px 0 0!important;padding:0!important;border:0!important;background:transparent!important;
+}
+#armor-view #armor-detail .accessory-inspect-stat-list{display:grid;gap:5px;padding:0 0 10px}
+#armor-view #armor-detail .accessory-inspect-stat strong{
+  color:#e4e5e2!important;font:600 12px/1.45 Inter,system-ui,sans-serif!important;
+}
+#armor-view #armor-detail .accessory-inspect-stat span{
+  color:#c5cbd0!important;font:400 11px/1.45 Inter,system-ui,sans-serif!important;
+}
+#armor-view #armor-detail .detail-section{
+  border-top:1px solid color-mix(in srgb,var(--rarity) 34%,transparent)!important;
+  margin-top:18px!important;padding-top:15px!important;
+}
+#armor-view #armor-detail .detail-section h4{
+  margin:0 0 10px!important;color:var(--rarity)!important;
+  font:600 10px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:1.3px!important;text-transform:uppercase!important;
+}
+#armor-view #armor-detail .detail-muted,
+#armor-view #armor-detail .detail-option-row,
+#armor-view #armor-detail .suffix-row{
+  font:400 11px/1.65 Inter,system-ui,sans-serif!important;color:#c5cbd0;
+}
+#armor-view #armor-detail .detail-option-row strong,
+#armor-view #armor-detail .roll-choice-copy strong,
+#armor-view #armor-detail .perk-row strong{
+  color:#e4e5e2!important;font:600 10px/1.45 Inter,system-ui,sans-serif!important;
+}
+#armor-view #armor-detail .detail-option-row small,
+#armor-view #armor-detail .roll-choice-copy small{
+  color:var(--muted)!important;font:400 10px/1.55 Inter,system-ui,sans-serif!important;
+}
+#armor-view #armor-detail .detail-expand-button{
+  display:inline-flex;align-items:center;justify-content:center;margin-top:9px;padding:6px 0;
+  border:0;border-bottom:1px solid color-mix(in srgb,var(--rarity) 55%,transparent);
+  background:transparent;color:var(--rarity);font:600 9px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing:.7px;text-transform:uppercase;cursor:pointer
+}
+#armor-view #armor-detail .detail-expand-button:hover{
+  color:var(--text);border-bottom-color:var(--rarity)
+}
+#armor-view #armor-detail .accessory-inspect-footer{
+  margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--rarity) 24%,transparent);
+  color:var(--muted);font:400 9px/1.6 Inter,system-ui,sans-serif
+}
+@media(max-width:600px){
+  #armor-view #armor-detail .accessory-inspect-card{padding:18px!important}
+  #armor-view #armor-detail .accessory-inspect-art{flex-basis:64px!important;width:64px!important;height:64px!important}
+  #armor-view #armor-detail .gear-score-value strong{font-size:29px!important}
+}
+
+
+
+/* Refinamento visual: reproduz os valores do cartão e da ficha de Habilidades,
+   substituindo apenas a cor de classe pela cor de raridade do equipamento. */
+#accessories-view .weapon-row,
+#accessories-view .catalog-card{
+  border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent)!important;
+  border-left:3px solid var(--rarity)!important;
+  background:linear-gradient(
+    135deg,
+    color-mix(in srgb,var(--rarity) 25%,transparent),
+    rgba(16,27,36,.96) 78%
+  )!important;
+  box-shadow:none!important;
+}
+#accessories-view .weapon-row:hover,
+#accessories-view .weapon-row.selected,
+#accessories-view .catalog-card:hover,
+#accessories-view .catalog-card.selected{
+  border-color:var(--rarity)!important;
+  border-left:3px solid var(--rarity)!important;
+  background:linear-gradient(
+    135deg,
+    color-mix(in srgb,var(--rarity) 42%,transparent),
+    rgba(17,29,39,.98) 82%
+  )!important;
+  box-shadow:none!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-card{
+  border:1px solid color-mix(in srgb,var(--rarity) 70%,transparent)!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--rarity) 36%,transparent),transparent 58%),
+    linear-gradient(145deg,color-mix(in srgb,var(--rarity) 23%,transparent),#101b24 72%)!important;
+  box-shadow:inset 0 0 28px color-mix(in srgb,var(--rarity) 8%,transparent)!important;
+  padding:22px!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-heading h3{
+  color:var(--text)!important;
+  font:500 22px/1.25 Cinzel,Georgia,serif!important;
+  letter-spacing:0!important;
+  margin:9px 0 0!important;
+  text-transform:none!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-meta{
+  color:var(--muted)!important;
+  font:400 9px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:.65px!important;
+  text-transform:uppercase!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-meta-value{
+  color:var(--muted)!important;
+  font:400 9px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:.65px!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-meta-value.rarity-value{
+  color:var(--rarity)!important;font-weight:700!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-header{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-heading{
+  min-width:0!important;flex:1 1 auto!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-art{
+  flex:0 0 76px!important;width:76px!important;height:76px!important;
+  display:grid!important;place-items:center!important;
+  border:0!important;background:transparent!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-art.has-image{
+  border:0!important;background:transparent!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-image{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-heading .gear-score-control{
+  display:block!important;width:100%!important;max-width:220px!important;
+  margin:17px 0 0!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#accessories-view #accessory-detail .gear-score-value{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;
+}
+#accessories-view #accessory-detail .gear-score-value label{
+  color:var(--muted)!important;font:600 9px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:1.2px!important;text-transform:uppercase!important;
+}
+#accessories-view #accessory-detail .gear-score-value strong{
+  display:block!important;color:var(--rarity)!important;
+  font:600 32px/1.05 Cinzel,Georgia,serif!important;
+  letter-spacing:-.4px!important;font-variant-numeric:tabular-nums!important;
+}
+#accessories-view #accessory-detail input.gear-score-slider{
+  display:block!important;width:100%!important;height:18px!important;min-height:18px!important;
+  margin:8px 0 0!important;padding:0!important;background:transparent!important;
+  accent-color:var(--rarity)!important;cursor:pointer;
+}
+#accessories-view #accessory-detail .accessory-inspect-stats{
+  margin:18px 0 0!important;padding:0!important;border:0!important;background:transparent!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-stat-list{display:grid;gap:5px;padding:0 0 10px}
+#accessories-view #accessory-detail .accessory-inspect-stat strong{
+  color:#e4e5e2!important;font:600 12px/1.45 Inter,system-ui,sans-serif!important;
+}
+#accessories-view #accessory-detail .accessory-inspect-stat span{
+  color:#c5cbd0!important;font:400 11px/1.45 Inter,system-ui,sans-serif!important;
+}
+#accessories-view #accessory-detail .detail-section{
+  border-top:1px solid color-mix(in srgb,var(--rarity) 34%,transparent)!important;
+  margin-top:18px!important;padding-top:15px!important;
+}
+#accessories-view #accessory-detail .detail-section h4{
+  margin:0 0 10px!important;color:var(--rarity)!important;
+  font:600 10px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:1.3px!important;text-transform:uppercase!important;
+}
+#accessories-view #accessory-detail .detail-muted,
+#accessories-view #accessory-detail .detail-option-row,
+#accessories-view #accessory-detail .suffix-row{
+  font:400 11px/1.65 Inter,system-ui,sans-serif!important;color:#c5cbd0;
+}
+#accessories-view #accessory-detail .detail-option-row strong,
+#accessories-view #accessory-detail .roll-choice-copy strong,
+#accessories-view #accessory-detail .perk-row strong{
+  color:#e4e5e2!important;font:600 10px/1.45 Inter,system-ui,sans-serif!important;
+}
+#accessories-view #accessory-detail .detail-option-row small,
+#accessories-view #accessory-detail .roll-choice-copy small{
+  color:var(--muted)!important;font:400 10px/1.55 Inter,system-ui,sans-serif!important;
+}
+#accessories-view #accessory-detail .detail-expand-button{
+  display:inline-flex;align-items:center;justify-content:center;margin-top:9px;padding:6px 0;
+  border:0;border-bottom:1px solid color-mix(in srgb,var(--rarity) 55%,transparent);
+  background:transparent;color:var(--rarity);font:600 9px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing:.7px;text-transform:uppercase;cursor:pointer
+}
+#accessories-view #accessory-detail .detail-expand-button:hover{
+  color:var(--text);border-bottom-color:var(--rarity)
+}
+#accessories-view #accessory-detail .accessory-inspect-footer{
+  margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--rarity) 24%,transparent);
+  color:var(--muted);font:400 9px/1.6 Inter,system-ui,sans-serif
+}
+@media(max-width:600px){
+  #accessories-view #accessory-detail .accessory-inspect-card{padding:18px!important}
+  #accessories-view #accessory-detail .accessory-inspect-art{flex-basis:64px!important;width:64px!important;height:64px!important}
+  #accessories-view #accessory-detail .gear-score-value strong{font-size:29px!important}
+}
+
+
+
+
+/* Ampliação das imagens nas fichas, sem alterar o espaço do cabeçalho. */
+#armor-view #armor-detail .accessory-inspect-image,
+#accessories-view #accessory-detail .accessory-inspect-image{
+  transform:scale(1.32)!important;
+  transform-origin:center center!important;
+}
+
+/* Mesma composição de lista + ficha usada em Armas. */
+#equipment-view #armor-catalog-layout,
+#equipment-view #accessory-catalog-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);
+  gap:16px;
+  align-items:start;
+}
+#equipment-view #armor-list,
+#equipment-view #accessory-list{
+  width:100%!important;min-width:0!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important;
+  padding:0!important;border:0!important;background:transparent!important;
+}
+#equipment-view #armor-detail,
+#equipment-view #accessory-detail{
+  position:sticky!important;top:16px!important;
+  display:block!important;min-width:0!important;width:100%!important;
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  padding:0!important;border:0!important;background:transparent!important;
+}
+#equipment-view #armor-detail .equipment-inspect-card,
+#equipment-view #accessory-detail .equipment-inspect-card{
+  width:100%!important;max-width:none!important;min-height:390px;
+  max-height:none!important;height:auto!important;overflow:visible!important;
+}
+
+/* Acessórios: força o mesmo degradê suave das Armas, vencendo estilos antigos específicos. */
+#equipment-view #accessories-view .accessory-list.catalog-grid-view .catalog-card,
+#equipment-view #accessories-view .accessory-list .catalog-card,
+#equipment-view #accessories-view .catalog-card{
+  border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent)!important;
+  border-left:3px solid var(--rarity)!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 25%,transparent),rgba(16,27,36,.96) 78%)!important;
+  box-shadow:none!important;transform:none!important;
+}
+#equipment-view #accessories-view .accessory-list.catalog-grid-view .catalog-card:hover,
+#equipment-view #accessories-view .accessory-list.catalog-grid-view .catalog-card.selected,
+#equipment-view #accessories-view .accessory-list .catalog-card:hover,
+#equipment-view #accessories-view .accessory-list .catalog-card.selected{
+  border-color:var(--rarity)!important;border-left:3px solid var(--rarity)!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 42%,transparent),rgba(17,29,39,.98) 82%)!important;
+  box-shadow:none!important;transform:none!important;
+}
+#equipment-view #accessories-view .catalog-card-image{
+  width:48px!important;height:48px!important;min-width:48px!important;aspect-ratio:1!important;
+  border:1px solid color-mix(in srgb,var(--rarity) 75%,#2b3b47)!important;
+  background:color-mix(in srgb,var(--rarity) 32%,#0e1a24)!important;
+}
+#equipment-view #accessories-view .catalog-card-image img{
+  padding:3px!important;border:0!important;background:transparent!important;
+}
+
+/* Perks e sufixos mantêm o comportamento nativo de expandir/recolher, com aparência comum. */
+#equipment-view .equipment-inspect-card .accessory-inspect-accordion{
+  margin:0!important;padding:0!important;
+  border:0!important;border-top:1px solid color-mix(in srgb,var(--rarity) 34%,transparent)!important;
+  background:transparent!important;
+}
+#equipment-view .equipment-inspect-card .accessory-inspect-accordion:last-child{
+  border-bottom:1px solid color-mix(in srgb,var(--rarity) 24%,transparent)!important;
+}
+#equipment-view .equipment-inspect-card .accessory-inspect-accordion>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:36px;padding:8px 1px;color:#e4e5e2;
+  font:600 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.7px;
+  list-style:none;cursor:pointer;
+}
+#equipment-view .equipment-inspect-card .accessory-inspect-accordion>summary::-webkit-details-marker{display:none}
+#equipment-view .equipment-inspect-card .accessory-inspect-accordion>summary::after{
+  content:"+";font:400 17px/1 Inter,system-ui,sans-serif;color:var(--rarity);
+}
+#equipment-view .equipment-inspect-card .accessory-inspect-accordion[open]>summary::after{content:"−"}
+#equipment-view .equipment-inspect-card .accessory-inspect-accordion>summary em{
+  margin-left:auto;color:var(--muted);font:400 10px/1.3 Inter,system-ui,sans-serif;font-style:normal;
+}
+#equipment-view .equipment-inspect-card .accessory-inspect-options{display:grid;gap:0;padding:0 1px 10px}
+#equipment-view .equipment-inspect-card .accessory-inspect-option{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;
+  gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(220,218,190,.07);
+}
+#equipment-view .equipment-inspect-card .accessory-inspect-option strong{
+  color:#e4e5e2!important;font:600 10px/1.45 Inter,system-ui,sans-serif!important;
+}
+#equipment-view .equipment-inspect-card .accessory-inspect-option>span{
+  color:#c5cbd0!important;font:400 11px/1.45 Inter,system-ui,sans-serif!important;
+}
+#equipment-view .equipment-inspect-card .accessory-inspect-option small{
+  color:var(--muted)!important;font:400 10px/1.55 Inter,system-ui,sans-serif!important;
+}
+@media(max-width:1050px){
+  #equipment-view #armor-catalog-layout,
+  #equipment-view #accessory-catalog-layout{grid-template-columns:minmax(0,1fr)}
+  #equipment-view #armor-detail,
+  #equipment-view #accessory-detail{position:static!important}
+}
+@media(max-width:760px){
+  #equipment-view #armor-catalog-layout,
+  #equipment-view #accessory-catalog-layout{display:block!important}
+  #equipment-view #armor-list,
+  #equipment-view #accessory-list{display:grid!important;grid-template-columns:1fr!important}
+  #equipment-view #armor-detail.armor-detail-inline,
+  #equipment-view #accessory-detail.accessory-detail-inline{
+    display:block!important;position:relative!important;top:auto!important;inset:auto!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    max-height:none!important;height:auto!important;min-height:0!important;
+    margin:8px 0 16px!important;padding:0!important;overflow:visible!important;
+    background:transparent!important;border:0!important;
+  }
+  #equipment-view #armor-detail.armor-detail-inline .equipment-inspect-card,
+  #equipment-view #accessory-detail.accessory-detail-inline .equipment-inspect-card{
+    width:100%!important;max-width:none!important;min-height:0!important;
+    max-height:none!important;height:auto!important;overflow:visible!important;padding:18px!important;
+  }
+  #armor-view #armor-detail .accessory-inspect-art,
+  #accessories-view #accessory-detail .accessory-inspect-art{
+    flex-basis:64px!important;width:64px!important;height:64px!important;
+  }
+  #armor-view #armor-detail .gear-score-value strong,
+  #accessories-view #accessory-detail .gear-score-value strong{font-size:29px!important}
+  #equipment-view .equipment-inspect-card .accessory-inspect-option{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5px;
+  }
+}
