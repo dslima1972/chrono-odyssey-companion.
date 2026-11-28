@@ -38,6 +38,8 @@ const ASSET_BASE="https://cdn.questlog.gg/chrono-odyssey";
 const classNames={swordman:"Swordsman",archer:"Ranger",paladin:"Paladin",sorcerer:"Sorcerer",berserker:"Berserker",assassin:"Assassin"};
 const weaponNames={greatsword:"Greatsword",longsword:"Sword and Shield",dualswords:"Dual Blades",longbow:"Bow",crossbows:"Crossbow",rapier:"Rapier",lance:"Lance",halberd:"Halberd",mace:"Mace",staff:"Staff",magicorb:"Manasphere",spellbook:"Grimoire",chainswords:"Chain Blades",hatchets:"Twin Axes",battleaxe:"Battle Axe",sabre:"Sabre",wristblades:"Wrist Blades",musket:"Musket"};
 const palette={swordman:{name:"Swordsman",hex:"#526B7C",rgb:"82,107,124"},archer:{name:"Ranger",hex:"#657A55",rgb:"101,122,85"},berserker:{name:"Berserker",hex:"#873F38",rgb:"135,63,56"},paladin:{name:"Paladin",hex:"#B9974B",rgb:"185,151,75"},sorcerer:{name:"Sorcerer",hex:"#76618F",rgb:"118,97,143"},assassin:{name:"Assassin",hex:"#426D69",rgb:"66,109,105"}};
+const classOrder={swordman:0,archer:1,berserker:2,paladin:3,sorcerer:4,assassin:5};
+const weaponOrder=Object.keys(weaponNames);
 const kindLabels={active:"Ativa",passive:"Passiva",passive_synergy:"Passiva",special_action:"Especial"};
 let allSkills=[],visibleSkills=[],translations={},selectedId=null;
 const $=id=>document.getElementById(id);
@@ -72,7 +74,7 @@ function renderDetail(skill){
  $("detail").style.setProperty("--class-color",p.hex);$("detail").style.setProperty("--class-rgb",p.rgb);
  $("detail").innerHTML='<div class="detail-top"><div class="detail-icon">'+skillImage(skill)+'</div><span class="pill">'+escapeHtml(kindLabels[typ]||"Habilidade")+'</span></div>'+
  '<h2>'+escapeHtml(skill.name)+'</h2><div class="detail-sub">'+escapeHtml(metaFor(skill))+'</div>'+
- (hasSlider?'<section class="level-control"><div class="level-head"><strong>Nível da habilidade</strong><span class="level-value" id="levelValue">Nível '+currentLevel+'</span></div><input class="level-slider" id="skillLevel" type="range" min="0" max="'+(keys.length-1)+'" step="1" value="0" aria-label="Nível da habilidade"><div class="range-labels"><span>Nível '+keys[0]+'</span><span>Nível '+keys[keys.length-1]+'</span></div></section>':'<div class="detail-stat">Nível fixo · '+currentLevel+'</div>')+
+ (hasSlider?'<section class="level-control"><div class="level-head"><strong>Nível da habilidade</strong><span class="level-value" id="levelValue">Nível '+currentLevel+'</span></div><input class="level-slider" id="skillLevel" type="range" min="0" max="'+(keys.length-1)+'" step="1" value="0" aria-label="Nível da habilidade"><div class="range-labels"><span>Nível '+keys[0]+'</span><span>Nível '+keys[keys.length-1]+'</span></div></section>':(typ==="special_action"?"":'<div class="detail-stat">Nível único</div>'))+
  '<section class="detail-section"><h3>Descrição</h3><div class="description-language" id="descriptionLanguage">'+desc.language+'</div><p class="description" id="skillDescription">'+escapeHtml(desc.text)+'</p></section>'+
  (cooldown?'<div>'+cooldown+'</div>':"")+
  (upgrades.length?'<section class="detail-section"><h3>Aprimoramentos</h3>'+upgrades.map(u=>{const ud=localizedDescription(u,1);return '<article class="upgrade"><div class="upgrade-icon">'+skillImage(u)+'</div><div><strong>'+escapeHtml(u.name)+'</strong><p>'+escapeHtml(ud.text)+'</p></div></article>';}).join("")+'</section>':"")+
@@ -92,7 +94,7 @@ async function init(){
   const response=await fetch(DATA_URL);if(!response.ok)throw new Error("Falha ao carregar JSON de habilidades ("+response.status+")");
   const data=await response.json();allSkills=Array.isArray(data.skills)?data.skills:[];
   try{const tr=await fetch(TRANSLATIONS_URL);if(tr.ok){const t=await tr.json();translations=t.translations||{};}}catch(e){console.warn("Traduções não carregadas; usando texto original.",e);}
-  allSkills.sort((a,b)=>{const c=(a.classId||"").localeCompare(b.classId||"");if(c)return c;const w=(a.weaponId||"").localeCompare(b.weaponId||"");if(w)return w;return (Number(a.skillTreeIndex)||0)-(Number(b.skillTreeIndex)||0)||(Number(a.masteryIndex)||0)-(Number(b.masteryIndex)||0);});
+  allSkills.sort((a,b)=>{const c=(classOrder[a.classId]??99)-(classOrder[b.classId]??99);if(c)return c;const w=weaponOrder.indexOf(a.weaponId)-weaponOrder.indexOf(b.weaponId);if(w)return w;return (Number(a.skillTreeIndex)||0)-(Number(b.skillTreeIndex)||0)||(Number(a.masteryIndex)||0)-(Number(b.masteryIndex)||0);});
   selectedId=(allSkills.find(s=>kindOf(s)==="active")||allSkills[0]||{}).id||null;
   renderCards();
  }catch(error){
