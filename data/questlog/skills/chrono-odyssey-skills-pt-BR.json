@@ -312,6 +312,7 @@
       "1": "Atacar inimigos afetados por [Choque] garante que todos os ataques sejam Acertos Críticos por 2,0 s."
     },
     "136101": {
+      "1": "Aumenta o Ataque em 10,0% por 10,0 s ao acertar o golpe final de um ataque básico.",
       "2": "Aumenta o Ataque em 15,0% por 10,0 s ao acertar o golpe final de um ataque básico.",
       "3": "Aumenta o Ataque em 20,0% por 10,0 s ao acertar o golpe final de um ataque básico."
     },
@@ -457,19 +458,167 @@
     "216701": {
       "1": "Sinergia\n\nAo trocar para o arco, aumenta o Ataque em um valor equivalente a 30% da Destreza por 10,0 s."
     },
+    "216801": {
+      "1": "Passiva\n\nAumenta o dano da explosão de Explosive Arrow em 30%."
+    },
+    "216901": {
+      "1": "Passiva\n\nQuando totalmente carregada, Impact Arrow inflige [Atordoamento] por 2 s."
+    },
     "220201": "Move-se na direção indicada e dispara várias flechas contra os inimigos ao alcance, causando um total de dano. Pode ser ativada ao manter o botão de movimento especial pressionado.",
     "221101": "Causa 107,7% de dano aos inimigos e concede [Precisão]. [Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Esse efeito acumula até 10 vezes.",
+    "221102": {
+      "1": "Reduz o custo de Vigor de Precise Shot."
+    },
+    "221103": {
+      "1": "Aumenta o dano em 10,4% e reduz a Ameaça para cada acúmulo de [Precisão] concedido por um ataque básico."
+    },
     "221201": "Executa um disparo giratório, causando um total de 86,4% de dano aos inimigos em um raio de 6 m.",
+    "221202": {
+      "1": "Aumenta o dano de Tornado Shot em 39,0% para cada acúmulo de [Veneno Espiritual] aplicado."
+    },
+    "221203": {
+      "1": "Cada acerto concede 30% de chance de recuperar 6 de Vigor."
+    },
     "221301": "Assume uma postura de disparo rápido, reduzindo a Velocidade de Movimento para realizar disparos rápidos e consecutivos. Cada acerto causa 22,2% de dano; a cada quarto acerto, concede um acúmulo de [Precisão]. [Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Esse efeito acumula até 10 vezes.",
+    "221302": {
+      "1": "Acertos Críticos causam 8,6% de dano adicional."
+    },
+    "221303": {
+      "1": "Aumenta o dano de cada acerto para 34,6% quando o inimigo está a 8 m ou mais de distância."
+    },
+    "221401": {
+      "1": "Dispara dois virotes consecutivos, causando 32,8% de dano e infligindo [Veneno Espiritual - Disparo Venenoso]. É possível se mover durante o uso desta habilidade.\n[Veneno Espiritual - Disparo Venenoso]: ignora a Defesa e causa 14,0% de dano por segundo durante 18,0 s.",
+      "2": "Dispara dois virotes consecutivos, causando 37,7% de dano e infligindo [Veneno Espiritual - Disparo Venenoso]. É possível se mover durante o uso desta habilidade.\n[Veneno Espiritual - Disparo Venenoso]: ignora a Defesa e causa 14,0% de dano por segundo durante 18,0 s.",
+      "3": "Dispara dois virotes consecutivos, causando 42,6% de dano e infligindo [Veneno Espiritual - Disparo Venenoso]. É possível se mover durante o uso desta habilidade.\n[Veneno Espiritual - Disparo Venenoso]: ignora a Defesa e causa 14,0% de dano por segundo durante 18,0 s."
+    },
+    "221402": {
+      "1": "Após usar Venom Shot, a próxima esquiva não consome Vigor por 5,0 s."
+    },
+    "221403": {
+      "1": "Inflige [Veneno Espiritual - Veneno de Escorpião] em inimigos afetados por 2 ou mais tipos de [Veneno Espiritual]. A duração é dobrada para inimigos afetados por 3 ou mais tipos.\n[Veneno Espiritual - Veneno de Escorpião]: causa dano equivalente a 7,5% do Ataque por segundo durante 12,0 s."
+    },
+    "221501": {
+      "1": "Aumenta o Ataque em 10,0% por 20,0 s.",
+      "2": "Aumenta o Ataque em 11,0% por 20,0 s.",
+      "3": "Aumenta o Ataque em 12,0% por 20,0 s."
+    },
+    "221502": {
+      "1": "Aumenta o Dano Crítico em 30,0% adicionais por 20,0 s. Após usar Thrill of the Hunt, seu próximo ataque será um Acerto Crítico garantido por 5,0 s."
+    },
+    "221503": {
+      "1": "Transfere 60% da sua Ameaça para o aliado com a maior Ameaça. Enquanto Thrill of the Hunt estiver ativa, recebe 2 acúmulos de [Precisão].\n[Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Este efeito acumula até 10 vezes."
+    },
+    "221601": {
+      "1": "Dispara dois virotes consecutivos, causando 60,4% de dano e infligindo [Veneno Espiritual - Veneno de Aranha].\n[Veneno Espiritual - Veneno de Aranha]: causa 12,0% de dano por segundo durante 18,0 s.",
+      "2": "Dispara dois virotes consecutivos, causando 69,5% de dano e infligindo [Veneno Espiritual - Veneno de Aranha].\n[Veneno Espiritual - Veneno de Aranha]: causa 13,2% de dano por segundo durante 18,0 s.",
+      "3": "Dispara dois virotes consecutivos, causando 78,5% de dano e infligindo [Veneno Espiritual - Veneno de Aranha].\n[Veneno Espiritual - Veneno de Aranha]: causa 14,4% de dano por segundo durante 18,0 s."
+    },
+    "221602": {
+      "1": "Recupera 12 de Vigor para cada acúmulo de [Veneno Espiritual] aplicado ao inimigo."
+    },
+    "221603": {
+      "1": "[Veneno Espiritual - Veneno de Aranha] também reduz o Ataque do inimigo em 20,0%."
+    },
+    "221701": {
+      "1": "Executa um ataque rápido, causando 302,8% de dano. Além disso, concede 30% de chance de obter [Precisão] ao acertar.\n[Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Este efeito acumula até 10 vezes.",
+      "2": "Executa um ataque rápido, causando 348,2% de dano. Além disso, concede 30% de chance de obter [Precisão] ao acertar.\n[Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Este efeito acumula até 10 vezes.",
+      "3": "Executa um ataque rápido, causando 393,6% de dano. Além disso, concede 30% de chance de obter [Precisão] ao acertar.\n[Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Este efeito acumula até 10 vezes."
+    },
+    "221702": {
+      "1": "Ao acertar um Acerto Crítico, reduz o tempo de recarga de Butterfly Dance em 1 s e inflige [Repulsão]."
+    },
+    "221703": {
+      "1": "O golpe final de Butterfly Dance causa dano adicional equivalente a 104,0% da Destreza e inflige [Atordoamento]."
+    },
+    "221801": {
+      "1": "Invoca caules de árvores venenosas, causando 12,5% de dano aos inimigos. Causa 5,7% de dano por segundo aos inimigos dentro do alcance e inflige [Veneno Espiritual - Raiz].\n[Veneno Espiritual - Raiz]: reduz a Velocidade de Movimento em 50% por 3,0 s.",
+      "2": "Invoca caules de árvores venenosas, causando 14,4% de dano aos inimigos. Causa 6,6% de dano por segundo aos inimigos dentro do alcance e inflige [Veneno Espiritual - Raiz].\n[Veneno Espiritual - Raiz]: reduz a Velocidade de Movimento em 50% por 3,0 s.",
+      "3": "Invoca caules de árvores venenosas, causando 16,3% de dano aos inimigos. Causa 7,4% de dano por segundo aos inimigos dentro do alcance e inflige [Veneno Espiritual - Raiz].\n[Veneno Espiritual - Raiz]: reduz a Velocidade de Movimento em 50% por 3,0 s."
+    },
+    "221802": {
+      "1": "Reduz a Cura dos inimigos dentro do alcance em 30%."
+    },
+    "221803": {
+      "1": "Imobiliza inimigos com 2 tipos de [Veneno Espiritual] por 3 s. Inimigos com 3 ou mais tipos ficam [Atordoados] por 3 s."
+    },
+    "226101": {
+      "1": "Concede 15% de chance de obter [Precisão] ao acertar um ataque básico.\n[Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Este efeito acumula até 10 vezes.",
+      "2": "Concede 20% de chance de obter [Precisão] ao acertar um ataque básico.\n[Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Este efeito acumula até 10 vezes.",
+      "3": "Concede 25% de chance de obter [Precisão] ao acertar um ataque básico.\n[Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Este efeito acumula até 10 vezes."
+    },
+    "226201": {
+      "1": "Ao acertar um Acerto Crítico, aumenta o Ataque em 16,0% por 12,0 s.",
+      "2": "Ao acertar um Acerto Crítico, aumenta o Ataque em 20,0% por 12,0 s.",
+      "3": "Ao acertar um Acerto Crítico, aumenta o Ataque em 24,0% por 12,0 s."
+    },
     "226301": {
       "1": "Aumenta o dano dos ataques básicos em 10%.",
       "2": "Aumenta o dano dos ataques básicos em 20%.",
       "3": "Aumenta o dano dos ataques básicos em 30%."
     },
+    "226401": {
+      "1": "Após executar uma cambalhota, aumenta o dano em 30,0% por 5,0 s.",
+      "2": "Após executar uma cambalhota, aumenta o dano em 35,0% por 5,0 s.",
+      "3": "Após executar uma cambalhota, aumenta o dano em 40,0% por 5,0 s."
+    },
+    "226501": {
+      "1": "Ao acertar um ataque básico, aumenta a Velocidade de Movimento em 20% por 10,0 s.",
+      "2": "Ao acertar um ataque básico, aumenta a Velocidade de Movimento em 25% por 10,0 s.",
+      "3": "Ao acertar um ataque básico, aumenta a Velocidade de Movimento em 30% por 10,0 s."
+    },
+    "226601": {
+      "1": "Após executar um ataque de esquiva, o próximo Trick Shot e a próxima esquiva não consomem Vigor por 5,0 s."
+    },
+    "226701": {
+      "1": "Restaura totalmente o Vigor ao trocar para a besta."
+    },
+    "226801": {
+      "1": "Aumenta o Ataque de Dano Contínuo em um valor equivalente a 20% do Ataque por 5,0 s ao causar dano com Trick Shot."
+    },
+    "226901": {
+      "1": "Concede [Precisão] ao usar Trick Shot.\n[Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Este efeito acumula até 10 vezes."
+    },
     "230401": "Avança em direção a um inimigo distante, causando 93,8% de dano. Efeitos adicionais podem ser ativados com base nos efeitos passivos.",
     "231101": "Executa duas estocadas rápidas, causando 133,8% de dano.",
+    "231102": {
+      "1": "Reduz o custo de Vigor de Double Thrust."
+    },
+    "231103": {
+      "1": "Após usar Double Thrust, o próximo ataque será um Acerto Crítico garantido por 5,0 s."
+    },
     "231201": "Causa 133,9% de dano e aumenta o Ataque em 4,0% por 12,0 s. Acumula até 5 vezes.",
+    "231202": {
+      "1": "Recupera 20 de Vigor ao acertar Crescent Slash."
+    },
+    "231203": {
+      "1": "Reduz o custo de Vigor de Crescent Slash."
+    },
     "231301": "Bloqueia um ataque inimigo, causando 122,4% de dano e infligindo [Repulsão]. Ao acertar, aplica uma [Marca] ao inimigo, aumentando o dano recebido por ele em 10,0% por 8,0 s.",
+    "231302": {
+      "1": "Ao acertar um ataque básico, reduz o tempo de recarga de Counterattack em 1 s. Este efeito pode ser ativado uma vez por segundo."
+    },
+    "231303": {
+      "1": "Recupera 8% de HP ao acertar Counterattack. Além disso, recupera 1% de HP para cada acúmulo de [Veneno] aplicado."
+    },
+    "231401": {
+      "1": "Causa 105,7% de dano e inflige [Repulsão]. Além disso, reduz a Defesa em 20,0% por 8,0 s. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "2": "Causa 121,6% de dano e inflige [Repulsão]. Além disso, reduz a Defesa em 25,0% por 8,0 s. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "3": "Causa 137,4% de dano e inflige [Repulsão]. Além disso, reduz a Defesa em 30,0% por 8,0 s. Recebe [Super Armadura] durante o uso desta habilidade."
+    },
+    "231402": {
+      "1": "Ao acertar Mortal Thrust, aumenta seu dano em 46,7% para cada acúmulo de Veneno aplicado."
+    },
+    "231403": {
+      "1": "Inflige [Derrubada] em vez de [Repulsão]."
+    },
+    "231501": {
+      "1": "Gira o florete, causando 126,8% de dano aos inimigos. Causa 238,3% de dano se o HP do inimigo estiver abaixo de 50%.",
+      "2": "Gira o florete, causando 143,5% de dano aos inimigos. Causa 274,0% de dano se o HP do inimigo estiver abaixo de 50%.",
+      "3": "Gira o florete, causando 162,2% de dano aos inimigos. Causa 309,8% de dano se o HP do inimigo estiver abaixo de 50%."
+    },
+    "231502": {
+      "1": "Atordoa inimigos afetados por [Marca] por 2,5 s. Este efeito é ativado uma vez a cada 8 s."
+    },
     "231601": {
       "2": "Aumenta a Taxa de Crítico em 22,5% por 16,0 s. Além disso, atacar um inimigo durante Duel Stance tem 15% de chance de infligir [Veneno].\nTodos os efeitos de Duel Stance são cancelados ao trocar de arma.",
       "3": "Aumenta a Taxa de Crítico em 25,0% por 16,0 s. Além disso, atacar um inimigo durante Duel Stance tem 15% de chance de infligir [Veneno].\nTodos os efeitos de Duel Stance são cancelados ao trocar de arma."
@@ -767,9 +916,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 260,
+    "translatedUniqueDescriptions": 325,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 236,
+    "translatedEntries": 278,
     "totalEntries": 612
   }
 }
