@@ -30,6 +30,8 @@ function typeClass(typ){return typ==="active"?"type-active":typ==="passive"?"typ
 function skillImage(skill,extraClass){const url=iconUrl(skill);return url?'<img class="'+(extraClass||"")+'" src="'+escapeHtml(url)+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'icon-failed\')">':'<span class="fallback">✧</span>';}
 function upgradesFor(skill){const baseId=skill.normalized&&skill.normalized.baseSkillId||skill.id;return allSkills.filter(s=>kindOf(s)==="active_upgrade"&&String(s.normalized.baseSkillId)===String(baseId)).sort((a,b)=>(Number(a.normalized.upgradeTier)||0)-(Number(b.normalized.upgradeTier)||0));}
 function renderCards(){
+ const detailNode=$("skills-detail"),layoutNode=document.querySelector("#skills-view .layout");
+ if(detailNode&&layoutNode&&!layoutNode.contains(detailNode)){layoutNode.appendChild(detailNode);detailNode.classList.remove("skill-detail-inline");}
  const q=$("skills-search").value.trim().toLocaleLowerCase("pt-BR"),c=$("skills-classFilter").value,w=$("skills-weaponFilter").value,t=$("skills-typeFilter").value;
  visibleSkills=allSkills.filter(s=>kindOf(s)!=="active_upgrade"&&(!c||s.classId===c)&&(!w||s.weaponId===w)&&(!t||typeOf(s)===t)&&(!q||s.name.toLocaleLowerCase("pt-BR").includes(q)||translationSearchText(translations[String(s.id)]).toLocaleLowerCase("pt-BR").includes(q)));
  $("skills-count").textContent=visibleSkills.length+" HABILIDADE"+(visibleSkills.length===1?"":"S");
