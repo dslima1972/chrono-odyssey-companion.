@@ -320,3 +320,10 @@
   #weapons-view #weapon-detail .accessory-inspect-art{flex-basis:64px!important;width:64px!important;height:64px!important}
   #weapons-view #weapon-detail .gear-score-value strong{font-size:29px!important}
 }
+
+
+/* Ampliação visual da arte do equipamento sem alterar o espaço do cabeçalho. */
+#weapons-view #weapon-detail .accessory-inspect-image{
+  transform:scale(1.32)!important;
+  transform-origin:center center!important;
+}
