@@ -62,7 +62,7 @@ function renderDetail(skill){
  });
 }
 $("skills-cards").addEventListener("click",function(event){const card=event.target.closest("[data-id]");if(!card)return;selectedId=card.dataset.id;renderCards();});
-["search","classFilter","weaponFilter","typeFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderCards));
+["skills-search","skills-classFilter","skills-weaponFilter","skills-typeFilter"].forEach(id=>{const control=$(id);if(control)control.addEventListener(id==="skills-search"?"input":"change",renderCards);});
 async function init(){
  try{
   const response=await fetch(DATA_URL,{cache:"no-store"});if(!response.ok)throw new Error("Falha ao carregar JSON de habilidades ("+response.status+") em "+DATA_URL);
