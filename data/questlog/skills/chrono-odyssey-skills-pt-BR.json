@@ -1916,11 +1916,214 @@
     "511102": {
       "1": "Reduz o custo de Fúria de Golpe Encadeado."
     },
+    "511103": {
+      "1": "Golpe Encadeado lança o inimigo ao ar e inflige [Derrubada]."
+    },
+    "511201": {
+      "1": "Reduz o dano recebido em 50,0% por 8,0 s e concede [Sede de Sangue]. [Sede de Sangue]: Recupera 0,5% dos PV ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes.",
+      "2": "Reduz o dano recebido em 60,0% por 8,0 s e concede [Sede de Sangue]. [Sede de Sangue]: Recupera 0,5% dos PV ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes.",
+      "3": "Reduz o dano recebido em 70,0% por 8,0 s e concede [Sede de Sangue]. [Sede de Sangue]: Recupera 0,5% dos PV ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes."
+    },
+    "511202": {
+      "1": "Recupera 30 de Vigor ao usar Espírito de Luta."
+    },
+    "511203": {
+      "1": "Ao usar Espírito de Luta, concede 2 acúmulos de [Sede de Sangue] e remove todos os efeitos de controle coletivo."
+    },
+    "511301": {
+      "1": "Executa um golpe descendente e avança rapidamente até o local de aterrissagem, causando um total de 222,4% de dano e infligindo [Resfriamento] aos inimigos. [Resfriamento]: Reduz a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. Ao atingir o máximo de acúmulos, inflige [Congelamento]. [Congelamento]: Causa 100,0% de dano e congela o alvo por 5 s.",
+      "2": "Executa um golpe descendente e avança rapidamente até o local de aterrissagem, causando um total de 255,8% de dano e infligindo [Resfriamento] aos inimigos. [Resfriamento]: Reduz a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. Ao atingir o máximo de acúmulos, inflige [Congelamento]. [Congelamento]: Causa 100,0% de dano e congela o alvo por 5 s.",
+      "3": "Executa um golpe descendente e avança rapidamente até o local de aterrissagem, causando um total de 289,1% de dano e infligindo [Resfriamento] aos inimigos. [Resfriamento]: Reduz a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. Ao atingir o máximo de acúmulos, inflige [Congelamento]. [Congelamento]: Causa 100,0% de dano e congela o alvo por 5 s."
+    },
+    "511302": {
+      "1": "Aumenta a área de efeito de Golpe Glacial e inflige [Atordoamento] aos inimigos afetados por 3 s."
+    },
+    "511303": {
+      "1": "Concede um uso adicional de Golpe Glacial."
+    },
     "511501": "Executa um golpe com uma das mãos, causando 68,0% de dano. Usar a habilidade novamente ativa um segundo ataque, causando 102,1% de dano. Concede [Sede de Sangue] ao acertar o primeiro ataque. [Sede de Sangue]: recupera 0,5% de HP ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes.",
+    "511502": {
+      "1": "Inflige [Resfriamento] aos inimigos ao acertar um ataque. [Resfriamento]: Reduz a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. Ao atingir o máximo de acúmulos, inflige [Congelamento]. [Congelamento]: Causa 100,0% de dano e congela o alvo por 5 s."
+    },
+    "511503": {
+      "1": "Reduz o custo de Fúria de Talho Encadeado."
+    },
+    "511601": {
+      "1": "Executa um ataque com salto, causando 100,3% de dano. Inflige [Atordoamento] por 3 s aos inimigos afetados por [Resfriamento].",
+      "2": "Executa um ataque com salto, causando 115,3% de dano. Inflige [Atordoamento] por 3 s aos inimigos afetados por [Resfriamento].",
+      "3": "Executa um ataque com salto, causando 150,4% de dano. Inflige [Atordoamento] por 3 s aos inimigos afetados por [Resfriamento]."
+    },
+    "511602": {
+      "1": "Consome todos os acúmulos de [Sede de Sangue] ao usar Golpe Congelante. O dano de Golpe Congelante aumenta de acordo com a quantidade de acúmulos consumidos. 1 acúmulo: +163,0%; 2 acúmulos: +179,4%; 3 acúmulos: +195,7%; 4 acúmulos: +220,1%; 5 acúmulos: +244,5%."
+    },
+    "511603": {
+      "1": "Provoca uma explosão de gelo no ponto de impacto, causando 54,3% de dano aos inimigos próximos."
+    },
+    "511701": {
+      "1": "Executa um corte ascendente, causando 113,0% de dano e infligindo [Resfriamento]. [Resfriamento]: Reduz a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. Ao atingir o máximo de acúmulos, inflige [Congelamento]. [Congelamento]: Causa 100,0% de dano e congela o alvo por 5 s.",
+      "2": "Executa um corte ascendente, causando 130,0% de dano e infligindo [Resfriamento]. [Resfriamento]: Reduz a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. Ao atingir o máximo de acúmulos, inflige [Congelamento]. [Congelamento]: Causa 100,0% de dano e congela o alvo por 5 s.",
+      "3": "Executa um corte ascendente, causando 146,9% de dano e infligindo [Resfriamento]. [Resfriamento]: Reduz a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. Ao atingir o máximo de acúmulos, inflige [Congelamento]. [Congelamento]: Causa 100,0% de dano e congela o alvo por 5 s."
+    },
+    "511702": {
+      "1": "Ao acertar Lâminas Ascendentes, gera até 50 de Fúria com base no número de acúmulos de [Sede de Sangue]. 1 acúmulo: 10 de Fúria; 2: 20; 3: 30; 4: 40; 5: 50."
+    },
+    "511703": {
+      "1": "Reinicia a recarga de Lâminas Ascendentes ao derrotar um inimigo com lâminas encadeadas."
+    },
+    "511801": {
+      "1": "Atrai todos os inimigos próximos e, em seguida, golpeia o chão para infligir [Repulsão], causando um total de 270,3% de dano.",
+      "2": "Atrai todos os inimigos próximos e, em seguida, golpeia o chão para infligir [Repulsão], causando um total de 310,8% de dano.",
+      "3": "Atrai todos os inimigos próximos e, em seguida, golpeia o chão para infligir [Repulsão], causando um total de 351,4% de dano."
+    },
+    "511802": {
+      "1": "O golpe final de Vórtice de Aço inflige [Derrubada]. Além disso, cada golpe tem 30% de chance de conceder [Sede de Sangue]. [Sede de Sangue]: Recupera 0,5% dos PV ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes."
+    },
+    "511803": {
+      "1": "Ao acertar Corte Abrangente ou Talho Encadeado, reduz a recarga de Vórtice de Aço em 1 s."
+    },
+    "516101": {
+      "1": "Concede [Sede de Sangue] a cada 15 ataques básicos acertados.\n\n[Sede de Sangue]: Recupera PV ao longo de 12,0 s e aumenta o Ataque em . Acumula até 5 vezes.",
+      "2": "Concede [Sede de Sangue] a cada 13 ataques básicos acertados.\n\n[Sede de Sangue]: Recupera PV ao longo de 12,0 s e aumenta o Ataque em . Acumula até 5 vezes.",
+      "3": "Concede [Sede de Sangue] a cada 11 ataques básicos acertados.\n\n[Sede de Sangue]: Recupera PV ao longo de 12,0 s e aumenta o Ataque em . Acumula até 5 vezes.",
+      "4": "Concede [Sede de Sangue] a cada 9 ataques básicos acertados.\n\n[Sede de Sangue]: Recupera PV ao longo de 12,0 s e aumenta o Ataque em . Acumula até 5 vezes.",
+      "5": "Concede [Sede de Sangue] a cada 7 ataques básicos acertados.\n\n[Sede de Sangue]: Recupera PV ao longo de 12,0 s e aumenta o Ataque em . Acumula até 5 vezes."
+    },
+    "516201": {
+      "1": "Aumenta em 10% o dano adicional dos ataques básicos.",
+      "2": "Aumenta em 20% o dano adicional dos ataques básicos.",
+      "3": "Aumenta em 30% o dano adicional dos ataques básicos."
+    },
+    "516301": {
+      "1": "Recupera 10,0% adicionais dos PV ao usar Força Crescente."
+    },
+    "516401": {
+      "1": "Aumenta a geração de Fúria em 10 ao usar Força Crescente."
+    },
+    "516501": {
+      "1": "Gera 15 de Fúria ao derrotar um inimigo.",
+      "2": "Gera 30 de Fúria ao derrotar um inimigo.",
+      "3": "Gera 45 de Fúria ao derrotar um inimigo."
+    },
+    "516601": {
+      "1": "Aumenta o Dano Crítico em 20,0% quando [Sede de Sangue] atinge o máximo de acúmulos.",
+      "2": "Aumenta o Dano Crítico em 30,0% quando [Sede de Sangue] atinge o máximo de acúmulos.",
+      "3": "Aumenta o Dano Crítico em 40,0% quando [Sede de Sangue] atinge o máximo de acúmulos."
+    },
+    "517001": {
+      "1": "Concede [Sede de Sangue] ao trocar para Lâminas Encadeadas. [Sede de Sangue]: Recupera 0,5% dos PV ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes."
+    },
+    "517101": {
+      "1": "Concede [Sede de Sangue] a cada 15 ataques básicos acertados. [Sede de Sangue]: Recupera 0,5% dos PV ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes.",
+      "2": "Concede [Sede de Sangue] a cada 13 ataques básicos acertados. [Sede de Sangue]: Recupera 0,5% dos PV ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes.",
+      "3": "Concede [Sede de Sangue] a cada 11 ataques básicos acertados. [Sede de Sangue]: Recupera 0,5% dos PV ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes."
+    },
+    "517201": {
+      "1": "Atacar um inimigo afetado por [Resfriamento] causa até 20,0% de dano adicional, de acordo com o número de acúmulos de [Resfriamento]. 1 acúmulo: +10,0%; 2 acúmulos: +20,0%.",
+      "2": "Atacar um inimigo afetado por [Resfriamento] causa até 26,0% de dano adicional, de acordo com o número de acúmulos de [Resfriamento]. 1 acúmulo: +13,0%; 2 acúmulos: +26,0%.",
+      "3": "Atacar um inimigo afetado por [Resfriamento] causa até 34,0% de dano adicional, de acordo com o número de acúmulos de [Resfriamento]. 1 acúmulo: +17,0%; 2 acúmulos: +34,0%."
+    },
     "520401": "Consome Vigor para entrar em um estado de frenesi. Enquanto [Frenesi] estiver ativo, aumenta o dano em e a Velocidade de Movimento em , enquanto drena HP por segundo. Pode ser desativado pressionando o mesmo botão novamente ou será desativado automaticamente se o HP cair abaixo de 3%.",
     "521001": "Executa um golpe devastador, causando um total de dano. Enquanto [Frenesi] estiver ativo, reduz o custo de Fúria de Slaughter em , reduz o tempo de recarga em s e aumenta a velocidade de ataque.",
+    "521002": {
+      "1": "A cada segundo uso de Massacre, inflige [Repulsão] aos inimigos atingidos.",
+      "2": "A cada segundo uso de Massacre, inflige [Repulsão] aos inimigos atingidos.",
+      "3": "A cada segundo uso de Massacre, inflige [Repulsão] aos inimigos atingidos.",
+      "4": "A cada segundo uso de Massacre, inflige [Repulsão] aos inimigos atingidos.",
+      "5": "A cada segundo uso de Massacre, inflige [Repulsão] aos inimigos atingidos."
+    },
+    "521003": {
+      "1": "Aumenta o dano total de Massacre para .",
+      "2": "Aumenta o dano total de Massacre para .",
+      "3": "Aumenta o dano total de Massacre para .",
+      "4": "Aumenta o dano total de Massacre para .",
+      "5": "Aumenta o dano total de Massacre para ."
+    },
     "521101": "Arremessa um machado que retorna, causando um total de dano e gerando 7 de Fúria.",
+    "521102": {
+      "1": "Carrega até 2 machados.",
+      "2": "Carrega até 2 machados.",
+      "3": "Carrega até 2 machados.",
+      "4": "Carrega até 2 machados.",
+      "5": "Carrega até 2 machados."
+    },
+    "521103": {
+      "1": "Inflige [Atordoamento] por 5 s ao acertar tanto o ataque inicial quanto o machado no retorno.",
+      "2": "Inflige [Atordoamento] por 5 s ao acertar tanto o ataque inicial quanto o machado no retorno.",
+      "3": "Inflige [Atordoamento] por 5 s ao acertar tanto o ataque inicial quanto o machado no retorno.",
+      "4": "Inflige [Atordoamento] por 5 s ao acertar tanto o ataque inicial quanto o machado no retorno.",
+      "5": "Inflige [Atordoamento] por 5 s ao acertar tanto o ataque inicial quanto o machado no retorno."
+    },
+    "521201": {
+      "1": "Aumenta o dano em 20,0% e a Velocidade de Movimento em por s.",
+      "2": "Aumenta o dano em 20,0% e a Velocidade de Movimento em por s.",
+      "3": "Aumenta o dano em 20,0% e a Velocidade de Movimento em por s.",
+      "4": "Aumenta o dano em 20,0% e a Velocidade de Movimento em por s.",
+      "5": "Aumenta o dano em 20,0% e a Velocidade de Movimento em por s."
+    },
+    "521202": {
+      "1": "Ao usar Machado Potencializado, recupera PV por segundo durante s.",
+      "2": "Ao usar Machado Potencializado, recupera PV por segundo durante s.",
+      "3": "Ao usar Machado Potencializado, recupera PV por segundo durante s.",
+      "4": "Ao usar Machado Potencializado, recupera PV por segundo durante s.",
+      "5": "Ao usar Machado Potencializado, recupera PV por segundo durante s."
+    },
+    "521203": {
+      "1": "Enquanto Machado Potencializado estiver ativo, derrotar um inimigo reinicia sua recarga.",
+      "2": "Enquanto Machado Potencializado estiver ativo, derrotar um inimigo reinicia sua recarga.",
+      "3": "Enquanto Machado Potencializado estiver ativo, derrotar um inimigo reinicia sua recarga.",
+      "4": "Enquanto Machado Potencializado estiver ativo, derrotar um inimigo reinicia sua recarga.",
+      "5": "Enquanto Machado Potencializado estiver ativo, derrotar um inimigo reinicia sua recarga."
+    },
+    "521301": {
+      "1": "Concede [Imortal] por s, impedindo que os PV fiquem abaixo de 1 e gerando Fúria por segundo. Concede [Superarmadura] enquanto [Imortal] estiver ativo.",
+      "2": "Concede [Imortal] por s, impedindo que os PV fiquem abaixo de 1 e gerando Fúria por segundo. Concede [Superarmadura] enquanto [Imortal] estiver ativo.",
+      "3": "Concede [Imortal] por s, impedindo que os PV fiquem abaixo de 1 e gerando Fúria por segundo. Concede [Superarmadura] enquanto [Imortal] estiver ativo.",
+      "4": "Concede [Imortal] por s, impedindo que os PV fiquem abaixo de 1 e gerando Fúria por segundo. Concede [Superarmadura] enquanto [Imortal] estiver ativo.",
+      "5": "Concede [Imortal] por s, impedindo que os PV fiquem abaixo de 1 e gerando Fúria por segundo. Concede [Superarmadura] enquanto [Imortal] estiver ativo."
+    },
+    "521302": {
+      "1": "Ao acertar o golpe final de um ataque básico, reduz a recarga de Imortal em s.",
+      "2": "Ao acertar o golpe final de um ataque básico, reduz a recarga de Imortal em s.",
+      "3": "Ao acertar o golpe final de um ataque básico, reduz a recarga de Imortal em s.",
+      "4": "Ao acertar o golpe final de um ataque básico, reduz a recarga de Imortal em s.",
+      "5": "Ao acertar o golpe final de um ataque básico, reduz a recarga de Imortal em s."
+    },
+    "521303": {
+      "1": "Recupera PV quando [Imortal] termina.",
+      "2": "Recupera PV quando [Imortal] termina.",
+      "3": "Recupera PV quando [Imortal] termina.",
+      "4": "Recupera PV quando [Imortal] termina.",
+      "5": "Recupera PV quando [Imortal] termina."
+    },
     "521501": "Golpeia um inimigo, causando 130,7% de dano e reduzindo sua Defesa em 6,0% por s. Acumula até 5 vezes.",
+    "521502": {
+      "1": "Aumenta o dano de Talho para 169,9% ao atacar um inimigo [Sangrando].",
+      "2": "Aumenta o dano de Talho para 169,9% ao atacar um inimigo [Sangrando].",
+      "3": "Aumenta o dano de Talho para 169,9% ao atacar um inimigo [Sangrando].",
+      "4": "Aumenta o dano de Talho para 169,9% ao atacar um inimigo [Sangrando].",
+      "5": "Aumenta o dano de Talho para 169,9% ao atacar um inimigo [Sangrando]."
+    },
+    "521503": {
+      "1": "Concede um uso adicional de Talho que não consome Fúria.",
+      "2": "Concede um uso adicional de Talho que não consome Fúria.",
+      "3": "Concede um uso adicional de Talho que não consome Fúria.",
+      "4": "Concede um uso adicional de Talho que não consome Fúria.",
+      "5": "Concede um uso adicional de Talho que não consome Fúria."
+    },
+    "521601": {
+      "1": "Desfere um golpe poderoso, causando dano e infligindo [Derrubada] e [Sangramento].\n\n[Sangramento]: Causa dano a cada 5 s durante s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%.",
+      "2": "Desfere um golpe poderoso, causando dano e infligindo [Derrubada] e [Sangramento].\n\n[Sangramento]: Causa dano a cada 5 s durante s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%.",
+      "3": "Desfere um golpe poderoso, causando dano e infligindo [Derrubada] e [Sangramento].\n\n[Sangramento]: Causa dano a cada 5 s durante s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%.",
+      "4": "Desfere um golpe poderoso, causando dano e infligindo [Derrubada] e [Sangramento].\n\n[Sangramento]: Causa dano a cada 5 s durante s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%.",
+      "5": "Desfere um golpe poderoso, causando dano e infligindo [Derrubada] e [Sangramento].\n\n[Sangramento]: Causa dano a cada 5 s durante s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%."
+    },
+    "521602": {
+      "1": "Recupera PV ao acertar Golpe Brutal.",
+      "2": "Recupera PV ao acertar Golpe Brutal.",
+      "3": "Recupera PV ao acertar Golpe Brutal.",
+      "4": "Recupera PV ao acertar Golpe Brutal.",
+      "5": "Recupera PV ao acertar Golpe Brutal."
+    },
     "530401": "Bloqueia os ataques recebidos para minimizar o dano.",
     "531001": "Golpeia o chão, causando 137,2% de dano e infligindo [Sangramento]. Com a carga máxima, aumenta o dano para 205,9% e amplia o raio. [Sangramento]: causa 7,0% de dano a cada 2 s por 15,0 s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%.",
     "531501": "Gira até 20 vezes, causando 35,5% de dano a cada golpe. Cada giro consome 2 de Fúria. Quando a habilidade é reativada, após o giro final ou quando a Fúria se esgota, desfere um golpe poderoso que causa 75,7% de dano. Permite se mover durante a ativação, mas reduz a Velocidade de Movimento em 40%. Cada acerto tem 50% de chance de conceder [Redemoinho]. [Redemoinho]: aumenta o Ataque em 7,0% por 10,0 s. Acumula até 5 vezes.",
@@ -1940,9 +2143,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 520,
+    "translatedUniqueDescriptions": 585,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 435,
+    "translatedEntries": 476,
     "totalEntries": 612
   }
 }
