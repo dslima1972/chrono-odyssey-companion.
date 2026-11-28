@@ -2736,16 +2736,220 @@
     "627001": {
       "1": "Ao entrar em [Furtividade], recebe [Sede de Sangue] e recupera Vigor."
     },
+    "627101": {
+      "1": "Aumenta o dano dos ataques básicos em . Além disso, concede [Sede de Sangue] ao acertar o golpe final de um ataque básico."
+    },
+    "627201": {
+      "1": "Usar uma habilidade que consome [Sede de Sangue] tem chance de não consumir [Sede de Sangue]."
+    },
     "630401": "Ataques básicos durante a Mira causam 20% mais dano e consomem Vigor.",
     "631001": "Dispara enquanto recua, causando dano a um inimigo. Recarga: usar Backstep Shot novamente consome [Frenesi Sangrento], reduzindo seu tempo de recarga em 10 s.",
+    "631002": {
+      "1": "[Empurra para trás] os inimigos atingidos.",
+      "2": "[Empurra para trás] os inimigos atingidos.",
+      "3": "[Empurra para trás] os inimigos atingidos.",
+      "4": "[Empurra para trás] os inimigos atingidos.",
+      "5": "[Empurra para trás] os inimigos atingidos."
+    },
+    "631003": {
+      "1": "Ao recarregar, aumenta o Dano Crítico em por s.",
+      "2": "Ao recarregar, aumenta o Dano Crítico em por s.",
+      "3": "Ao recarregar, aumenta o Dano Crítico em por s.",
+      "4": "Ao recarregar, aumenta o Dano Crítico em por s.",
+      "5": "Ao recarregar, aumenta o Dano Crítico em por s."
+    },
     "631101": "Instala uma mina que detona quando alguém pisa nela e causa dano aos inimigos dentro do raio da explosão. Reduz a Velocidade de Movimento dos inimigos atingidos em por s.",
-    "631501": "Dispara um tiro disperso, causando dano a um inimigo e repelindo-o. Recarga: usar Scatter Shot novamente consome [Frenesi Sangrento] e reduz seu tempo de recarga em 10 s."
+    "631102": {
+      "1": "Carrega até 2 minas e reduz o custo de Vigor.",
+      "2": "Carrega até 2 minas e reduz o custo de Vigor.",
+      "3": "Carrega até 2 minas e reduz o custo de Vigor.",
+      "4": "Carrega até 2 minas e reduz o custo de Vigor.",
+      "5": "Carrega até 2 minas e reduz o custo de Vigor."
+    },
+    "631103": {
+      "1": "Reduz a Defesa em por s.",
+      "2": "Reduz a Defesa em por s.",
+      "3": "Reduz a Defesa em por s.",
+      "4": "Reduz a Defesa em por s.",
+      "5": "Reduz a Defesa em por s."
+    },
+    "631201": {
+      "1": "Aumenta a Taxa de Crítico dos aliados próximos em por s e recebe [Sede de Sangue].",
+      "2": "Aumenta a Taxa de Crítico dos aliados próximos em por s e recebe [Sede de Sangue].",
+      "3": "Aumenta a Taxa de Crítico dos aliados próximos em por s e recebe [Sede de Sangue].",
+      "4": "Aumenta a Taxa de Crítico dos aliados próximos em por s e recebe [Sede de Sangue].",
+      "5": "Aumenta a Taxa de Crítico dos aliados próximos em por s e recebe [Sede de Sangue]."
+    },
+    "631202": {
+      "1": "Reduz a recarga de Pronto para a Guerra.",
+      "2": "Reduz a recarga de Pronto para a Guerra.",
+      "3": "Reduz a recarga de Pronto para a Guerra.",
+      "4": "Reduz a recarga de Pronto para a Guerra.",
+      "5": "Reduz a recarga de Pronto para a Guerra."
+    },
+    "631203": {
+      "1": "Aumenta a duração da habilidade para s.",
+      "2": "Aumenta a duração da habilidade para s.",
+      "3": "Aumenta a duração da habilidade para s.",
+      "4": "Aumenta a duração da habilidade para s.",
+      "5": "Aumenta a duração da habilidade para s."
+    },
+    "631301": {
+      "1": "Dispara 3 tiros consecutivos, causando um total de dano.\n\nRecarga Rápida: Consome 3 acúmulos de [Sede de Sangue] para usar Rajada Múltipla novamente.",
+      "2": "Dispara 3 tiros consecutivos, causando um total de dano.\n\nRecarga Rápida: Permite usar Rajada Múltipla novamente ao consumir 3 acúmulos de [Sede de Sangue].",
+      "3": "Dispara 3 tiros consecutivos, causando um total de dano.\n\nRecarga Rápida: Permite usar Rajada Múltipla novamente ao consumir 3 acúmulos de [Sede de Sangue].",
+      "4": "Dispara 3 tiros consecutivos, causando um total de dano.\n\nRecarga Rápida: Permite usar Rajada Múltipla novamente ao consumir 3 acúmulos de [Sede de Sangue].",
+      "5": "Dispara 3 tiros consecutivos, causando um total de dano.\n\nRecarga Rápida: Permite usar Rajada Múltipla novamente ao consumir 3 acúmulos de [Sede de Sangue]."
+    },
+    "631302": {
+      "1": "Aumenta o dano causado a inimigos que estejam com menos de 50% dos PV.",
+      "2": "Aumenta o dano causado a inimigos que estejam com menos de 50% dos PV.",
+      "3": "Aumenta o dano causado a inimigos que estejam com menos de 50% dos PV.",
+      "4": "Aumenta o dano causado a inimigos que estejam com menos de 50% dos PV.",
+      "5": "Aumenta o dano causado a inimigos que estejam com menos de 50% dos PV."
+    },
+    "631303": {
+      "1": "Reduz a recarga de Rajada Múltipla.",
+      "2": "Reduz a recarga de Rajada Múltipla.",
+      "3": "Reduz a recarga de Rajada Múltipla.",
+      "4": "Reduz a recarga de Rajada Múltipla.",
+      "5": "Reduz a recarga de Rajada Múltipla."
+    },
+    "631501": "Dispara um tiro disperso, causando dano a um inimigo e repelindo-o. Recarga: usar Scatter Shot novamente consome [Frenesi Sangrento] e reduz seu tempo de recarga em 10 s.",
+    "631502": {
+      "1": "Se você tiver 5 ou mais Munições Flamejantes, consome todas para causar dano adicional. Cada munição tem 50% de chance de infligir [Queimadura]. Cada munição adicional além da quinta também tem 50% de chance de infligir [Queimadura].",
+      "2": "Se você tiver 5 ou mais Munições Flamejantes, consome todas para causar dano adicional. Cada munição tem 50% de chance de infligir [Queimadura]. Cada munição adicional além da quinta também tem 50% de chance de infligir [Queimadura].",
+      "3": "Se você tiver 5 ou mais Munições Flamejantes, consome todas para causar dano adicional. Cada munição tem 50% de chance de infligir [Queimadura]. Cada munição adicional além da quinta também tem 50% de chance de infligir [Queimadura].",
+      "4": "Se você tiver 5 ou mais Munições Flamejantes, consome todas para causar dano adicional. Cada munição tem 50% de chance de infligir [Queimadura]. Cada munição adicional além da quinta também tem 50% de chance de infligir [Queimadura].",
+      "5": "Se você tiver 5 ou mais Munições Flamejantes, consome todas para causar dano adicional. Cada munição tem 50% de chance de infligir [Queimadura]. Cada munição adicional além da quinta também tem 50% de chance de infligir [Queimadura]."
+    },
+    "631503": {
+      "1": "Aumenta o dano de Disparo Disperso em 15% e seu raio.",
+      "2": "Aumenta o dano de Disparo Disperso em 15% e seu raio.",
+      "3": "Aumenta o dano de Disparo Disperso em 15% e seu raio.",
+      "4": "Aumenta o dano de Disparo Disperso em 15% e seu raio.",
+      "5": "Aumenta o dano de Disparo Disperso em 15% e seu raio."
+    },
+    "631601": {
+      "1": "Arremessa uma bomba de fumaça contra um inimigo e a detona, causando dano e [cegando] o inimigo por s.",
+      "2": "Arremessa uma bomba de fumaça e atira nela no ar, causando dano e [cegando] os inimigos por s.",
+      "3": "Arremessa uma bomba de fumaça e atira nela no ar, causando dano e [cegando] os inimigos por s.",
+      "4": "Arremessa uma bomba de fumaça e atira nela no ar, causando dano e [cegando] os inimigos por s.",
+      "5": "Arremessa uma bomba de fumaça e atira nela no ar, causando dano e [cegando] os inimigos por s."
+    },
+    "631602": {
+      "1": "Usar Bomba de Fumaça restaura [Sede de Sangue].",
+      "2": "Usar Bomba de Fumaça restaura [Sede de Sangue].",
+      "3": "Usar Bomba de Fumaça restaura [Sede de Sangue].",
+      "4": "Usar Bomba de Fumaça restaura [Sede de Sangue].",
+      "5": "Usar Bomba de Fumaça restaura [Sede de Sangue]."
+    },
+    "631603": {
+      "1": "Aumenta o raio das Bombas de Fumaça. Consumir Sede de Sangue permite usar a habilidade novamente.",
+      "2": "Aumenta o raio das Bombas de Fumaça. Consumir Sede de Sangue permite usar a habilidade novamente.",
+      "3": "Aumenta o raio das Bombas de Fumaça. Consumir Sede de Sangue permite usar a habilidade novamente.",
+      "4": "Aumenta o raio das Bombas de Fumaça. Consumir Sede de Sangue permite usar a habilidade novamente.",
+      "5": "Aumenta o raio das Bombas de Fumaça. Consumir Sede de Sangue permite usar a habilidade novamente."
+    },
+    "631701": {
+      "1": "Carrega 5 Munições Flamejantes, usadas em ataques básicos e tiros mirados. Ao acertar um ataque, inflige [Queimadura], causando dano ao longo do tempo por s. [Queimadura] acumula até 5 vezes e reduz a Cura Recebida.",
+      "2": "Carrega 6 Munições Flamejantes, usadas em ataques básicos e tiros mirados. Ao acertar um ataque, inflige [Queimadura], causando dano ao longo do tempo por s. [Queimadura] acumula até 5 vezes e reduz a Cura Recebida.",
+      "3": "Carrega 7 Munições Flamejantes, usadas em ataques básicos e tiros mirados. Ao acertar um ataque, inflige [Queimadura], causando dano ao longo do tempo por s. [Queimadura] acumula até 5 vezes e reduz a Cura Recebida.",
+      "4": "Carrega 8 Munições Flamejantes, usadas em ataques básicos e tiros mirados. Ao acertar um ataque, inflige [Queimadura], causando dano ao longo do tempo por s. [Queimadura] acumula até 5 vezes e reduz a Cura Recebida.",
+      "5": "Carrega 9 Munições Flamejantes, usadas em ataques básicos e tiros mirados. Ao acertar um ataque, inflige [Queimadura], causando dano ao longo do tempo por s. [Queimadura] acumula até 5 vezes e reduz a Cura Recebida."
+    },
+    "631702": {
+      "1": "Aumenta o dano de [Queimadura] por 10 s.",
+      "2": "Aumenta o dano de [Queimadura] por 10 s.",
+      "3": "Aumenta o dano de [Queimadura] por 10 s.",
+      "4": "Aumenta o dano de [Queimadura] por 10 s.",
+      "5": "Aumenta o dano de [Queimadura] por 10 s."
+    },
+    "631703": {
+      "1": "Usar Munições Flamejantes em ataques básicos e tiros mirados restaura Vigor.",
+      "2": "Usar Munições Flamejantes em ataques básicos e tiros mirados restaura Vigor.",
+      "3": "Usar Munições Flamejantes em ataques básicos e tiros mirados restaura Vigor.",
+      "4": "Usar Munições Flamejantes em ataques básicos e tiros mirados restaura Vigor.",
+      "5": "Usar Munições Flamejantes em ataques básicos e tiros mirados restaura Vigor."
+    },
+    "631801": {
+      "1": "Dispara 3 Munições Incendiárias, causando 88,0% de dano e criando uma área em chamas por 7 s. Inimigos dentro da área recebem 11,7% de dano ao longo do tempo.\n\nPiromaníaco: Consome 3 acúmulos de [Sede de Sangue] para usar Piromania novamente.",
+      "2": "Dispara 3 munições incendiárias, causando 88,0% de dano e criando um campo em chamas que dura 7 s. Inimigos dentro do campo recebem 11,7% de dano ao longo do tempo.\n\nPiromaníaco: Permite usar Piromania novamente ao consumir 3 acúmulos de [Sede de Sangue].",
+      "3": "Dispara 3 munições incendiárias, causando 88,0% de dano e criando um campo em chamas que dura 7 s. Inimigos dentro do campo recebem 11,7% de dano ao longo do tempo.\n\nPiromaníaco: Permite usar Piromania novamente ao consumir 3 acúmulos de [Sede de Sangue].",
+      "4": "Dispara 3 munições incendiárias, causando 88,0% de dano e criando um campo em chamas que dura 7 s. Inimigos dentro do campo recebem 11,7% de dano ao longo do tempo.\n\nPiromaníaco: Permite usar Piromania novamente ao consumir 3 acúmulos de [Sede de Sangue].",
+      "5": "Dispara 3 munições incendiárias, causando 88,0% de dano e criando um campo em chamas que dura 7 s. Inimigos dentro do campo recebem 11,7% de dano ao longo do tempo.\n\nPiromaníaco: Permite usar Piromania novamente ao consumir 3 acúmulos de [Sede de Sangue]."
+    },
+    "631802": {
+      "1": "Concede 10% de chance de infligir [Queimadura] aos inimigos dentro da área em chamas.",
+      "2": "Concede 10% de chance de infligir [Queimadura] aos inimigos dentro da área em chamas.",
+      "3": "Concede 10% de chance de infligir [Queimadura] aos inimigos dentro da área em chamas.",
+      "4": "Concede 10% de chance de infligir [Queimadura] aos inimigos dentro da área em chamas.",
+      "5": "Concede 10% de chance de infligir [Queimadura] aos inimigos dentro da área em chamas."
+    },
+    "631803": {
+      "1": "Aumenta a duração da área em chamas para 10 s e amplia seu raio.",
+      "2": "Aumenta a duração da área em chamas para 10 s e amplia seu raio.",
+      "3": "Aumenta a duração da área em chamas para 10 s e amplia seu raio.",
+      "4": "Aumenta a duração da área em chamas para 10 s e amplia seu raio.",
+      "5": "Aumenta a duração da área em chamas para 10 s e amplia seu raio."
+    },
+    "636101": {
+      "1": "Executar um ataque básico com o Vigor no máximo causa dano adicional.",
+      "2": "Executar um ataque básico com o Vigor no máximo causa dano adicional.",
+      "3": "Executar um ataque básico com o Vigor no máximo causa dano adicional.",
+      "4": "Executar um ataque básico com o Vigor no máximo causa dano adicional.",
+      "5": "Executar um ataque básico com o Vigor no máximo causa dano adicional."
+    },
+    "636201": {
+      "1": "Concede [Sede de Sangue] a cada 7 ataques básicos acertados.",
+      "2": "Concede [Sede de Sangue] a cada 6 ataques básicos acertados.",
+      "3": "Concede [Sede de Sangue] a cada 5 ataques básicos acertados.",
+      "4": "Concede [Sede de Sangue] a cada 4 ataques básicos acertados.",
+      "5": "Concede [Sede de Sangue] a cada 3 ataques básicos acertados."
+    },
+    "636301": {
+      "1": "Concede [Sede de Sangue] ao derrotar um inimigo.",
+      "2": "Concede [Sede de Sangue] ao derrotar um inimigo.",
+      "3": "Concede [Sede de Sangue] ao derrotar um inimigo.",
+      "4": "Concede [Sede de Sangue] ao derrotar um inimigo.",
+      "5": "Concede [Sede de Sangue] ao derrotar um inimigo."
+    },
+    "636401": {
+      "1": "Acertar um tiro mirado tem 20% de chance de restaurar Vigor.",
+      "2": "Acertar um tiro mirado tem 20% de chance de recuperar Vigor.",
+      "3": "Acertar um tiro mirado tem 20% de chance de recuperar Vigor.",
+      "4": "Acertar um tiro mirado tem 20% de chance de recuperar Vigor.",
+      "5": "Acertar um tiro mirado tem 20% de chance de recuperar Vigor."
+    },
+    "636501": {
+      "1": "Causa dano adicional a inimigos com PV Máximos.",
+      "2": "Causa dano adicional a inimigos com os PV cheios.",
+      "3": "Causa dano adicional a inimigos com os PV cheios.",
+      "4": "Causa dano adicional a inimigos com os PV cheios.",
+      "5": "Causa dano adicional a inimigos com os PV cheios."
+    },
+    "636601": {
+      "1": "Causa dano adicional a inimigos que estejam a mais de 10 m de distância.",
+      "2": "Causa dano adicional a inimigos que estejam a mais de 10 m de distância.",
+      "3": "Causa dano adicional a inimigos que estejam a mais de 10 m de distância.",
+      "4": "Causa dano adicional a inimigos que estejam a mais de 10 m de distância.",
+      "5": "Causa dano adicional a inimigos que estejam a mais de 10 m de distância."
+    },
+    "637001": {
+      "1": "Ao trocar para o mosquete, aumenta o dano do seu próximo ataque em e [empurra para trás] os inimigos. Este efeito não se aplica à detonação de minas."
+    },
+    "637101": {
+      "1": "Após usar uma habilidade, o ataque básico dispara duas vezes."
+    },
+    "637201": {
+      "1": "Infligir [Queimadura] a um inimigo restaura [Sede de Sangue] com 20% de chance."
+    }
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 715,
+    "translatedUniqueDescriptions": 760,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 580,
+    "translatedEntries": 612,
     "totalEntries": 612
   }
 }
