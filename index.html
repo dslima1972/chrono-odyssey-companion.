@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/styles.css?v=20261127equipamentos-identidade1">
+  <link rel="stylesheet" href="./assets/skills-catalog.css?v=20261128skills1">
   <script src="./assets/app.js?v=20261127provador-mobile3" defer></script>
+  <script src="./assets/skills-catalog.js?v=20261128skills1" defer></script>
   <script src="./assets/dressing-room.js?v=20261125images1" defer></script>
 </head>
 <body>
@@ -22,6 +24,7 @@
     <nav class="header-nav" aria-label="Navegação principal">
       <button type="button" class="header-nav-item active" data-tab="overview" aria-current="page">Visão geral</button>
       <button type="button" class="header-nav-item" data-tab="classes" aria-current="false">Classes</button>
+      <button type="button" class="header-nav-item" data-tab="skills" aria-current="false">Habilidades</button>
       <button type="button" class="header-nav-item" data-tab="equipment" aria-current="false">Equipamentos</button>
       <button type="button" class="header-nav-item" data-tab="build" aria-current="false">Build Planner</button>
       <button type="button" class="header-nav-item" data-tab="provador" aria-current="false">Provador</button>
@@ -204,6 +207,22 @@
       </script>
     </section>
     
+    <section id="skills-view" class="view">
+
+<div class="skills-catalog"><section class="heading"><div><div class="eyebrow">COMPÊNDIO DO SENTINELA · CATÁLOGO</div><h1>Habilidades</h1><p>Explore habilidades, efeitos e aprimoramentos de todas as classes.</p></div><div class="count" id="skills-count">CARREGANDO CATÁLOGO…</div></section>
+<section class="filters" aria-label="Filtros do catálogo">
+<label class="field"><span>⌕</span><input id="skills-search" type="search" placeholder="Buscar habilidade pelo nome…" autocomplete="off"></label>
+<select id="skills-classFilter" aria-label="Filtrar por classe"><option value="">Todas as classes</option><option value="swordman">Swordsman</option><option value="archer">Ranger</option><option value="paladin">Paladin</option><option value="sorcerer">Sorcerer</option><option value="berserker">Berserker</option><option value="assassin">Assassin</option></select>
+<select id="skills-weaponFilter" aria-label="Filtrar por arma"><option value="">Todas as armas</option><option value="greatsword">Greatsword</option><option value="longsword">Sword and Shield</option><option value="dualswords">Dual Blades</option><option value="longbow">Bow</option><option value="crossbows">Crossbow</option><option value="rapier">Rapier</option><option value="lance">Lance</option><option value="halberd">Halberd</option><option value="mace">Mace</option><option value="staff">Staff</option><option value="magicorb">Manasphere</option><option value="spellbook">Grimoire</option><option value="chainswords">Chain Blades</option><option value="hatchets">Twin Axes</option><option value="battleaxe">Battle Axe</option><option value="sabre">Sabre</option><option value="wristblades">Wrist Blades</option><option value="musket">Musket</option></select>
+<select id="skills-typeFilter" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option><option value="active">Ativa</option><option value="passive">Passiva</option><option value="special_action">Especial</option></select>
+</section>
+<div class="toolbar"><span id="skills-resultLabel">Carregando os registros do catálogo…</span><div class="view-toggle"><button class="active" type="button">Blocos</button></div></div>
+<div class="layout">
+<section class="cards" id="skills-cards" aria-label="Lista de habilidades"><div class="loading">Carregando habilidades e ícones originais…</div></section>
+<aside class="detail" id="skills-detail"><div class="empty"><div><div class="ornament">✧</div><strong>Selecione uma habilidade</strong><span>Escolha um card para consultar níveis, descrição e aprimoramentos.</span></div></div></aside>
+</div>
+<p class="note">Os cards usam os ícones originais registrados pelo Questlog. Habilidades-base e passivas de sinergia aparecem na lista; aprimoramentos ativos são apresentados dentro da ficha da habilidade relacionada. Descrições sem valores especificados permanecem como estão na fonte.</p></div>
+    </section>
     <section id="about-view" class="view">
       <div class="section-heading"><div><div class="eyebrow left">INDEPENDÊNCIA E TRANSPARÊNCIA</div><h2>Sobre o projeto</h2></div></div>
       <p class="intro-copy">O Chrono Odyssey Companion é um compêndio comunitário independente, mantido para reunir informações e ferramentas de consulta sobre o jogo em um só lugar.</p>
