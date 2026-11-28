@@ -1,0 +1,47 @@
+/* Catálogo de Armas — alinhamento visual com a página de Habilidades.
+   Regras limitadas a #weapons-view; nenhuma regra de dados ou interação é alterada. */
+#weapons-view{--weapon-panel:#111e29;--weapon-panel-2:#172633;--weapon-line:#2b3b47;--weapon-text:#e6e5df;--weapon-muted:#91a0aa}
+#weapons-view .section-heading{align-items:end;margin-bottom:22px}
+#weapons-view .section-heading h2{font:500 clamp(26px,4vw,34px) Cinzel,Georgia,serif;margin:9px 0 6px}
+#weapons-view .catalog-count{font-size:10px;letter-spacing:1.2px}
+#weapons-view .catalog-layout{grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:16px;align-items:start}
+#weapons-view .weapon-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:10px;min-width:0;min-height:0;padding:0;border:0;background:transparent}
+#weapons-view .catalog-item-entry{min-width:0}
+#weapons-view .weapon-row{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;gap:3px 12px;width:100%;min-height:88px;padding:11px 12px;border:1px solid color-mix(in srgb,var(--rarity) 48%,var(--weapon-line));border-left:3px solid var(--rarity);background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 22%,#101b24),rgba(16,27,36,.97) 78%);color:var(--weapon-text);text-align:left;transition:border-color .15s,background .15s}
+#weapons-view .weapon-row:hover,#weapons-view .weapon-row.selected{border-color:var(--rarity);background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 34%,#172633),rgba(17,29,39,.98) 82%)}
+#weapons-view .weapon-symbol{grid-column:1;grid-row:1/3;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--rarity) 72%,var(--weapon-line));background:color-mix(in srgb,var(--rarity) 24%,#0e1a24);color:var(--rarity)}
+#weapons-view .weapon-symbol img{background:transparent;object-fit:contain;padding:2px}
+#weapons-view .weapon-row>span:nth-child(2){grid-column:2;grid-row:1;min-width:0}
+#weapons-view .weapon-name{font:700 12px/1.4 Inter,sans-serif;overflow-wrap:anywhere}
+#weapons-view .weapon-meta{font:400 10px/1.4 Inter,sans-serif;color:var(--weapon-muted);margin-top:4px}
+#weapons-view .rarity-label{grid-column:2;grid-row:2;justify-self:start;margin-top:2px;font:600 9px/1.3 Inter,sans-serif;letter-spacing:.75px}
+#weapons-view .weapon-list.catalog-grid-view{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#weapons-view .catalog-card{height:100%;min-height:150px;padding:12px;border:1px solid color-mix(in srgb,var(--rarity) 48%,var(--weapon-line));border-left:3px solid var(--rarity);background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 22%,#101b24),rgba(16,27,36,.97) 78%)}
+#weapons-view .catalog-card:hover,#weapons-view .catalog-card.selected{border-color:var(--rarity);background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 34%,#172633),rgba(17,29,39,.98) 82%)}
+#weapons-view #weapon-detail.detail-panel{position:sticky;top:16px;min-width:0;min-height:390px;padding:0;border:1px solid rgba(151,169,181,.35);background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--rarity,var(--gold)) 25%,transparent),transparent 58%),linear-gradient(145deg,#172633,#101b24 75%);overflow:hidden}
+#weapons-view #weapon-detail.empty-detail{padding:24px;text-align:center}
+#weapons-view #weapon-detail .accessory-inspect-card{position:relative;display:block;width:100%;max-width:none;min-height:390px;padding:20px!important;border:0!important;border-radius:0!important;color:var(--weapon-text);background:transparent!important;box-shadow:none!important}
+#weapons-view .accessory-inspect-header{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;margin:0;padding:0;border:0}
+#weapons-view .accessory-inspect-heading{min-width:0;padding-top:1px}
+#weapons-view .accessory-inspect-meta{display:flex;flex-wrap:wrap;gap:5px 8px;margin:0 0 8px}
+#weapons-view .accessory-inspect-meta-value{color:var(--weapon-muted);font:500 9px/1.4 Inter,sans-serif;letter-spacing:.55px;text-transform:uppercase}
+#weapons-view .accessory-inspect-meta-value.rarity-value{color:var(--rarity);font-weight:700}
+#weapons-view .accessory-inspect-heading h3{margin:0;color:var(--weapon-text);font:600 clamp(20px,var(--item-name-size,28px),30px)/1.12 Inter,sans-serif;letter-spacing:-.45px;overflow-wrap:anywhere}
+#weapons-view .accessory-inspect-art{display:flex;align-items:center;justify-content:center;width:100%;height:112px;margin:0;background:radial-gradient(ellipse,color-mix(in srgb,var(--rarity) 18%,transparent),transparent 72%)}
+#weapons-view .accessory-inspect-image{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.38))}
+#weapons-view .detail-live{margin-top:16px}
+#weapons-view .accessory-inspect-stats{padding:0;margin:0}
+#weapons-view .accessory-inspect-stat-list{display:grid;gap:5px;padding:0 0 10px}
+#weapons-view .accessory-inspect-stat{display:grid;grid-template-columns:minmax(74px,.45fr) minmax(0,1fr) auto;gap:8px;align-items:baseline}
+#weapons-view .accessory-inspect-stat strong{color:#f1ecd9;font:600 12px/1.45 Inter,sans-serif;font-variant-numeric:tabular-nums}
+#weapons-view .accessory-inspect-stat span{color:#c5cbd0;font:400 11px/1.45 Inter,sans-serif}
+#weapons-view .accessory-inspect-stat small{color:var(--weapon-muted);font:400 9px/1.4 Inter,sans-serif}
+#weapons-view .detail-section{margin-top:16px;padding-top:13px;border-top:1px solid rgba(151,169,181,.22)}
+#weapons-view .detail-section h4{margin:0 0 10px;color:var(--gold2);font:600 10px/1.4 Inter,sans-serif;letter-spacing:1.1px;text-transform:uppercase}
+#weapons-view .detail-muted{color:var(--weapon-muted);font:400 11px/1.65 Inter,sans-serif}
+#weapons-view .detail-option-row,#weapons-view .suffix-row{font:400 11px/1.5 Inter,sans-serif}
+#weapons-view .detail-id-footer{margin-top:14px;color:#71818c;font:400 9px/1.4 Inter,sans-serif}
+#weapons-view .gear-score-control{max-width:100%}
+@media(max-width:1120px){#weapons-view .catalog-layout{grid-template-columns:minmax(0,1fr)}#weapons-view #weapon-detail.detail-panel{position:static}#weapons-view .weapon-list,#weapons-view .weapon-list.catalog-grid-view{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#weapons-view .weapon-list,#weapons-view .weapon-list.catalog-grid-view{grid-template-columns:1fr}#weapons-view #weapon-detail.detail-panel{width:100%;margin-top:8px}#weapons-view #weapon-detail.weapon-detail-inline{grid-column:1/-1}#weapons-view .accessory-inspect-header{grid-template-columns:minmax(0,1fr) 96px}#weapons-view .accessory-inspect-art{height:96px}#weapons-view #weapon-detail .accessory-inspect-card{padding:17px!important}}
+@media(min-width:1121px) and (max-width:1450px){#weapons-view .weapon-list,#weapons-view .weapon-list.catalog-grid-view{grid-template-columns:repeat(2,minmax(0,1fr))}}
