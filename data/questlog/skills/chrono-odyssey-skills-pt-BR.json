@@ -155,17 +155,162 @@
     },
     "121501": {
       "1": "Libera um poderoso grito de guerra, causando 109,4% de dano aos inimigos em uma ampla área e provocando-os por 5,0 s.",
-      "2": "Libera um poderoso grito de guerra, causando 125,8% de dano aos inimigos em uma ampla área e provocando-os por 5,0 s."
+      "2": "Libera um poderoso grito de guerra, causando 125,8% de dano aos inimigos em uma ampla área e provocando-os por 5,0 s.",
+      "3": "Libera um poderoso grito de guerra, causando 142,2% de dano aos inimigos em uma ampla área e provocando-os por 5,0 s."
+    },
+    "121502": {
+      "1": "Aumenta a Defesa em 80,0% por 10,0 s."
+    },
+    "121503": {
+      "1": "Amplia o efeito de Battle Cry II para os aliados próximos."
+    },
+    "121601": {
+      "1": "Salta no ar e desce golpeando com o escudo, causando 127,9% de dano aos inimigos próximos e infligindo [Atordoamento] por 2 s. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "2": "Salta no ar e desce golpeando com o escudo, causando 147,1% de dano aos inimigos próximos e infligindo [Atordoamento] por 2 s. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "3": "Salta no ar e desce golpeando com o escudo, causando 166,3% de dano aos inimigos próximos e infligindo [Atordoamento] por 2 s. Recebe [Super Armadura] durante o uso desta habilidade."
+    },
+    "121602": {
+      "1": "Quando a Fúria está acima de 60%, Earthshatter causa dano adicional equivalente a 49% da Defesa Física."
+    },
+    "121603": {
+      "1": "Ao usar Earthshatter, recebe um escudo que bloqueia dano equivalente a 70% do HP. Também remove todos os efeitos de controle de grupo, exceto [Derrubada] e [Isolamento Temporal]."
+    },
+    "121701": {
+      "1": "Cria uma barreira protetora, reduzindo o dano recebido em 30,0% por 12,0 s.",
+      "2": "Cria uma barreira protetora, reduzindo o dano recebido em 35,0% por 12,0 s.",
+      "3": "Cria uma barreira protetora, reduzindo o dano recebido em 40,0% por 12,0 s."
+    },
+    "121702": {
+      "1": "Aumenta a Recuperação de Vigor em 50,0% enquanto Steadfast Defense estiver ativa."
+    },
+    "121703": {
+      "1": "Recupera 5,0% de HP por segundo enquanto Steadfast Defense estiver ativa."
+    },
+    "121801": {
+      "1": "Torna-se invulnerável por 4,0 s e reduz a Ameaça dos inimigos próximos em 90%.",
+      "2": "Torna-se invulnerável por 5,5 s e reduz a Ameaça dos inimigos próximos em 90%.",
+      "3": "Torna-se invulnerável por 7,0 s e reduz a Ameaça dos inimigos próximos em 90%."
+    },
+    "121802": {
+      "1": "Reduz o tempo de recarga de Indomitable Cry."
+    },
+    "121803": {
+      "1": "Reflete 50% do dano recebido por 13,0 s. A quantidade de dano refletido não pode exceder 100% do Ataque."
+    },
+    "126101": {
+      "1": "Gera 4 de Fúria ao receber um golpe. Ao bloquear o ataque do inimigo, gera 2 de Fúria adicionais."
+    },
+    "126201": {
+      "1": "Reduz o dano recebido em 20,0% ao usar uma habilidade de espada e escudo.",
+      "2": "Reduz o dano recebido em 24,0% ao usar uma habilidade de espada e escudo.",
+      "3": "Reduz o dano recebido em 28,0% ao usar uma habilidade de espada e escudo."
     },
     "126301": {
       "1": "Aumenta o dano dos ataques básicos em 10%.",
       "2": "Aumenta o dano dos ataques básicos em 20%.",
       "3": "Aumenta o dano dos ataques básicos em 30%."
     },
+    "126401": {
+      "1": "Aumenta em 10% a quantidade de Ameaça gerada por ataques básicos.",
+      "2": "Aumenta em 12% a quantidade de Ameaça gerada por ataques básicos.",
+      "3": "Aumenta em 14% a quantidade de Ameaça gerada por ataques básicos."
+    },
+    "126501": {
+      "1": "Ao usar uma habilidade de escudo (Shield Bash, Bash and Slash, Earthshatter, Parry), causa dano adicional equivalente a 39% da Defesa Física.",
+      "2": "Ao usar uma habilidade de escudo (Shield Bash, Bash and Slash, Earthshatter, Parry), causa dano adicional equivalente a 49% da Defesa Física.",
+      "3": "Ao usar uma habilidade de escudo (Shield Bash, Bash and Slash, Earthshatter, Parry), causa dano adicional equivalente a 59% da Defesa Física."
+    },
+    "126601": {
+      "1": "Aumenta a Defesa em 20,0% ao bloquear um ataque."
+    },
+    "126701": {
+      "1": "Ao trocar para espada e escudo, aumenta o Vigor Máximo em 30,0."
+    },
+    "126801": {
+      "1": "Causa 15,0% de dano adicional ao atacar um inimigo provocado.",
+      "2": "Causa 30,0% de dano adicional ao atacar um inimigo provocado.",
+      "3": "Causa 45,0% de dano adicional ao atacar um inimigo provocado."
+    },
+    "126901": {
+      "1": "Reduz o custo de Vigor de Block em 30% ao bloquear um ataque com sucesso."
+    },
     "130301": "O movimento especial das lâminas duplas é Bloqueio. Bloquear um ataque reduz o dano recebido e gera 7 de Fúria. Ativa diversos efeitos de habilidades passivas ao bloquear.",
     "131101": "Executa um ataque giratório, causando 171,3% de dano aos inimigos próximos. Cada acerto concede um efeito de Aumento de Ameaça por 15,0 s. Esse efeito acumula até 6 vezes. É possível executar um segundo ataque sem consumir Fúria.",
+    "131102": {
+      "1": "Reduz o custo de Fúria de Spinning Strike."
+    },
+    "131103": {
+      "1": "Ao acertar Spinning Strike, reduz o tempo de recarga de todas as habilidades de lâminas duplas em 1 s. Este efeito é ativado a cada 3 s."
+    },
     "131201": "Executa uma sequência de quatro golpes, causando 149,6% de dano. Cada acerto concede um efeito de Redução de Ameaça por 15,0 s. Esse efeito acumula até 10 vezes.",
+    "131202": {
+      "1": "Inflige [Choque] ao acertar Quadruple Strike como Acerto Crítico. [Choque]: ao ser atingido, há 10,0% de chance de provocar um raio, causando 35,0% de dano adicional e reduzindo a Resistência a Desequilíbrio em 10%. Dura 15,0 s. A chance de provocar um raio aumenta em 1,0% por acúmulo, e a Resistência a Desequilíbrio é reduzida adicionalmente em 0,1% por acúmulo. Este efeito acumula até 99 vezes."
+    },
+    "131203": {
+      "1": "Ao acertar Quadruple Strike, reduz o tempo de recarga de todas as habilidades de lâminas duplas em 1 s. Este efeito é ativado a cada 3 s."
+    },
     "131301": "Causa 108,4% de dano a um inimigo e inflige [Repulsão] ao executar um contra-ataque, gerando 20 de Fúria.",
+    "131302": {
+      "1": "Reduz o tempo de recarga de Counterstrike."
+    },
+    "131303": {
+      "1": "Recupera HP equivalente a 5,0% do HP Máximo ao acertar um contra-ataque."
+    },
+    "131401": {
+      "1": "Avança em direção a um inimigo, causando 125,9% de dano e gerando 20 de Fúria.",
+      "2": "Avança em direção a um inimigo, causando 144,8% de dano e gerando 30 de Fúria.",
+      "3": "Avança em direção a um inimigo, causando 163,7% de dano e gerando 40 de Fúria."
+    },
+    "131402": {
+      "1": "Ao acertar Charging Strike, reduz a Resistência a Crítico em 30,0% por 15,0 s."
+    },
+    "131403": {
+      "1": "Ao usar Charging Strike, concede 30% de chance de reiniciar seu tempo de recarga."
+    },
+    "131501": {
+      "1": "Executa um ataque giratório que puxa os inimigos, causando 99,2% de dano. Em seguida, desfere um golpe amplo que causa 129,2% de dano e inflige [Repulsão].",
+      "2": "Executa um ataque giratório que puxa os inimigos, causando 114,1% de dano. Em seguida, desfere um golpe amplo que causa 148,6% de dano e inflige [Repulsão].",
+      "3": "Executa um ataque giratório que puxa os inimigos, causando 129,0% de dano. Em seguida, desfere um golpe amplo que causa 168,0% de dano e inflige [Repulsão]."
+    },
+    "131502": {
+      "1": "O golpe final de Bladestorm inflige [Derrubada] e aumenta significativamente a Ameaça."
+    },
+    "131503": {
+      "1": "Aumenta o raio de atração de Bladestorm e o dano do golpe final para 206,7%."
+    },
+    "131601": {
+      "1": "Causa 124,9% de dano e inflige [Repulsão]. Ao terminar a habilidade, aumenta a Taxa de Crítico em 20,0% por 15,0 s.",
+      "2": "Causa 143,6% de dano e inflige [Repulsão]. Ao terminar a habilidade, aumenta a Taxa de Crítico em 20,0% por 15,0 s.",
+      "3": "Causa 162,4% de dano e inflige [Repulsão]. Ao terminar a habilidade, aumenta a Taxa de Crítico em 20,0% por 15,0 s."
+    },
+    "131602": {
+      "1": "Aumenta o Dano Crítico em 20,0% por 15,0 s."
+    },
+    "131603": {
+      "1": "Ao acertar um Acerto Crítico com lâminas duplas, reduz o tempo de recarga de Dual Stab em 1 s. Este efeito é ativado a cada 3 s."
+    },
+    "131701": {
+      "1": "Avança em direção a um inimigo, causando 233,7% de dano e provocando-o por 3,0 s.",
+      "2": "Avança em direção a um inimigo, causando 268,8% de dano e provocando-o por 4,5 s.",
+      "3": "Avança em direção a um inimigo, causando 303,8% de dano e provocando-o por 6,0 s."
+    },
+    "131702": {
+      "1": "Reduz o tempo de recarga de Swift Assault."
+    },
+    "131703": {
+      "1": "Ao bloquear um ataque, reduz o tempo de recarga de Swift Assault em 1 s. Este efeito é ativado a cada 3 s."
+    },
+    "131801": {
+      "1": "Executa um ataque em redemoinho, causando 188,4% de dano e infligindo [Derrubada].",
+      "2": "Executa um ataque em redemoinho, causando 216,7% de dano e infligindo [Derrubada].",
+      "3": "Executa um ataque em redemoinho, causando 244,9% de dano e infligindo [Derrubada]."
+    },
+    "131802": {
+      "1": "Inflige [Repulsão] sempre que Storm Strike acerta como Acerto Crítico."
+    },
+    "131803": {
+      "1": "Atacar inimigos afetados por [Choque] garante que todos os ataques sejam Acertos Críticos por 2,0 s."
+    },
     "136101": {
       "2": "Aumenta o Ataque em 15,0% por 10,0 s ao acertar o golpe final de um ataque básico.",
       "3": "Aumenta o Ataque em 20,0% por 10,0 s ao acertar o golpe final de um ataque básico."
@@ -622,9 +767,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 195,
+    "translatedUniqueDescriptions": 260,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 196,
+    "translatedEntries": 236,
     "totalEntries": 612
   }
 }
