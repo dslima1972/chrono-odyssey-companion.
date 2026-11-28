@@ -559,3 +559,34 @@
     grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5px;
   }
 }
+
+
+/* Área de arte das fichas: reserva espaço real e não recorta imagens grandes. */
+#weapons-view #weapon-detail .accessory-inspect-header,
+#armor-view #armor-detail .accessory-inspect-header,
+#accessories-view #accessory-detail .accessory-inspect-header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:16px!important;min-width:0!important;
+}
+#weapons-view #weapon-detail .accessory-inspect-art,
+#armor-view #armor-detail .accessory-inspect-art,
+#accessories-view #accessory-detail .accessory-inspect-art{
+  position:relative!important;top:auto!important;right:auto!important;inset:auto!important;
+  flex:0 0 112px!important;width:112px!important;height:112px!important;min-height:112px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:visible!important;border:0!important;background:transparent!important;
+}
+#weapons-view #weapon-detail .accessory-inspect-image,
+#armor-view #armor-detail .accessory-inspect-image,
+#accessories-view #accessory-detail .accessory-inspect-image{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  transform:none!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.38))!important;
+}
+@media(max-width:600px){
+  #weapons-view #weapon-detail .accessory-inspect-art,
+  #armor-view #armor-detail .accessory-inspect-art,
+  #accessories-view #accessory-detail .accessory-inspect-art{
+    flex-basis:88px!important;width:88px!important;height:88px!important;min-height:88px!important;
+  }
+}
