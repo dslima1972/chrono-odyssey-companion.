@@ -36,7 +36,7 @@ function renderCards(){
  $("skills-resultLabel").textContent="Exibindo "+visibleSkills.length+" de "+allSkills.filter(s=>kindOf(s)!=="active_upgrade").length+" habilidades · catálogo Questlog";
  $("skills-cards").innerHTML=visibleSkills.length?visibleSkills.map(s=>{
   const p=palette[s.classId]||palette.swordman,typ=typeOf(s);
-  return '<button type="button" class="skill-card '+(String(s.id)===String(selectedId)?"selected":"")+'" data-id="'+escapeHtml(s.id)+'" style="--class-color:'+p.hex+';--class-rgb:'+p.rgb+'"><span class="skill-icon">'+skillImage(s)+'</span><span><span class="skill-name">'+escapeHtml(s.name)+'</span><span class="skill-meta">'+escapeHtml(metaFor(s))+'</span><span class="kind '+typeClass(typ)+'">'+escapeHtml(kindLabels[typ]||"Habilidade")+'</span></span></button>';
+  const card='<button type="button" class="skill-card '+(String(s.id)===String(selectedId)?"selected":"")+'" data-id="'+escapeHtml(s.id)+'" style="--class-color:'+p.hex+';--class-rgb:'+p.rgb+'"><span class="skill-icon">'+skillImage(s)+'</span><span><span class="skill-name">'+escapeHtml(s.name)+'</span><span class="skill-meta">'+escapeHtml(metaFor(s))+'</span><span class="kind '+typeClass(typ)+'">'+escapeHtml(kindLabels[typ]||"Habilidade")+'</span></span></button>';return '<div class="catalog-item-entry">'+card+'</div>';
  }).join(""):'<div class="no-results">Nenhuma habilidade corresponde aos filtros selecionados.</div>';
  if(visibleSkills.some(s=>String(s.id)===String(selectedId))){renderDetail(allSkills.find(s=>String(s.id)===String(selectedId)));}
  else if(visibleSkills.length){selectedId=visibleSkills[0].id;renderDetail(visibleSkills[0]);}
@@ -75,6 +75,7 @@ function renderDetail(skill){
  });
 }
 $("skills-cards").addEventListener("click",function(event){const card=event.target.closest("[data-id]");if(!card)return;selectedId=card.dataset.id;renderCards();});
+window.addEventListener("resize",function(){if($("skills-view")?.classList.contains("active"))mountSkillsDetail();},{passive:true});
 ["skills-search","skills-classFilter","skills-weaponFilter","skills-typeFilter"].forEach(id=>{const control=$(id);if(control)control.addEventListener(id==="skills-search"?"input":"change",renderCards);});
 async function init(){
  try{
