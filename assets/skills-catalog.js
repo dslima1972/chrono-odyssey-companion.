@@ -78,7 +78,7 @@ function renderDetail(skill){
   $("skills-skillDescription").textContent=updated.text;
  });
 }
-$("skills-cards").addEventListener("click",function(event){const card=event.target.closest(".skill-card[data-id]");if(!card||!this.contains(card))return;event.preventDefault();selectedId=card.dataset.id;renderCards();});
+$("skills-cards").addEventListener("click",function(event){const card=event.target.closest(".skill-card[data-id]");if(!card||!this.contains(card))return;event.preventDefault();const clickedId=card.dataset.id;selectedId=String(selectedId)===String(clickedId)?null:clickedId;renderCards();});
 window.addEventListener("resize",function(){if($("skills-view")?.classList.contains("active"))mountSkillsDetail();},{passive:true});
 ["skills-search","skills-classFilter","skills-weaponFilter","skills-typeFilter"].forEach(id=>{const control=$(id);if(control)control.addEventListener(id==="skills-search"?"input":"change",renderCards);});
 async function init(){
