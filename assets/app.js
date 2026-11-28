@@ -59,9 +59,9 @@ const RARITIES=["Comum","Incomum","Raro","Épico","Lendário"];
 const RARITY_COLORS=["var(--common)","var(--uncommon)","var(--rare)","var(--epic)","var(--legendary)"];
 const ICONS={"Greatsword":"⚔","Sword and Shield":"🛡","Dual Blades":"⚔","Bow":"➶","Crossbow":"⌁","Rapier":"†","Chain Blades":"⛓","Twin Axes":"⚒","Battle Axe":"⚒","Lance":"♜","Halberd":"⚒","Mace":"✥","Staff":"⌁","Manasphere":"◉","Arcane Orb":"◉","Grimoire":"▤","Sabre":"†","Wrist Blades":"⌁","Musket":"⌖"};
 let weapons=[],selected=null;
-let catalogViewModes={weapons:"list",armor:"list",accessories:"list"};
+let catalogViewModes={weapons:"grid",armor:"grid",accessories:"grid"};
 const $=id=>document.getElementById(id);
-function catalogView(kind){return catalogViewModes[kind]||"list"}
+function catalogView(kind){return catalogViewModes[kind]||"grid"}
 function applyCatalogView(kind,listId){
  const list=$(listId);if(list)list.classList.toggle("catalog-grid-view",catalogView(kind)==="grid");
  document.querySelectorAll('[data-catalog-target="'+kind+'"]').forEach(button=>{
@@ -1502,13 +1502,5 @@ function initBuildPlanner(){
  renderBuildScreen();updateBuildLayerStatus();initBuildLibrary();
 }
 
-document.addEventListener("click",event=>{
- const button=event.target.closest("[data-catalog-view][data-catalog-target]");if(!button)return;
- const kind=button.dataset.catalogTarget,mode=button.dataset.catalogView;
- if(!["weapons","armor","accessories"].includes(kind)||!["list","grid"].includes(mode))return;
- catalogViewModes[kind]=mode;
- const listId=kind==="weapons"?"weapon-list":kind==="armor"?"armor-list":"accessory-list";
- if(kind==="weapons")renderList();else if(kind==="armor")renderArmorList();else renderAccessoryList();
- applyCatalogView(kind,listId);
-});
+
 renderClasses();loadData();loadArmorData();loadAccessoryData();initBuildPlanner();
