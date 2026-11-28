@@ -325,15 +325,256 @@
     "231101": "Executa duas estocadas rápidas, causando 133,8% de dano.",
     "231201": "Causa 133,9% de dano e aumenta o Ataque em 4,0% por 12,0 s. Acumula até 5 vezes.",
     "231301": "Bloqueia um ataque inimigo, causando 122,4% de dano e infligindo [Repulsão]. Ao acertar, aplica uma [Marca] ao inimigo, aumentando o dano recebido por ele em 10,0% por 8,0 s.",
+    "231601": {
+      "2": "Aumenta a Taxa de Crítico em 22,5% por 16,0 s. Além disso, atacar um inimigo durante Duel Stance tem 15% de chance de infligir [Veneno].\nTodos os efeitos de Duel Stance são cancelados ao trocar de arma.",
+      "3": "Aumenta a Taxa de Crítico em 25,0% por 16,0 s. Além disso, atacar um inimigo durante Duel Stance tem 15% de chance de infligir [Veneno].\nTodos os efeitos de Duel Stance são cancelados ao trocar de arma."
+    },
+    "231602": {
+      "1": "Reduz o tempo de recarga de Duel Stance e aumenta o dano do próximo ataque após Duel Stance em 55,0% por 8,0 s."
+    },
+    "231603": {
+      "1": "Aprimora o bônus de Taxa de Crítico para 35,0% e reduz o tempo de recarga de todas as habilidades usadas durante Duel Stance em 15,0%."
+    },
+    "231701": {
+      "1": "Causa 211,5% de dano a um inimigo enquanto se move para trás. Além disso, aumenta a Defesa em 10,0% para cada acúmulo de [Veneno] aplicado ao inimigo. Este efeito acumula até 5 vezes.",
+      "2": "Causa 243,2% de dano a um inimigo enquanto se move para trás. Além disso, aumenta a Defesa em 10,0% para cada acúmulo de [Veneno] aplicado ao inimigo. Este efeito acumula até 5 vezes.",
+      "3": "Causa 275,0% de dano a um inimigo enquanto se move para trás. Além disso, aumenta a Defesa em 10,0% para cada acúmulo de [Veneno] aplicado ao inimigo. Este efeito acumula até 5 vezes."
+    },
+    "231702": {
+      "1": "Inflige [Repulsão] ao acertar Keen Dodge e concede imunidade a ataques inimigos durante o uso desta habilidade."
+    },
+    "231703": {
+      "1": "Ao acertar um ataque básico, reduz o tempo de recarga de Keen Dodge em 1 s. Este efeito pode ser ativado uma vez por segundo."
+    },
+    "231801": {
+      "1": "Aumenta o Ataque dos aliados próximos em 20,0% por 15,0 s. Além disso, causa 155,7% de dano e inflige [Repulsão].",
+      "2": "Aumenta o Ataque dos aliados próximos em 22,5% por 15,0 s. Além disso, causa 179,1% de dano e inflige [Repulsão].",
+      "3": "Aumenta o Ataque dos aliados próximos em 25,0% por 15,0 s. Além disso, causa 202,4% de dano e inflige [Repulsão]."
+    },
+    "231802": {
+      "1": "Aumenta a duração do bônus de Ataque de Bladesong para 20,0 s."
+    },
+    "231803": {
+      "1": "Remove todos os efeitos negativos de status aplicados aos aliados."
+    },
     "236101": {
       "1": "Aumenta o dano dos ataques básicos em 10%.",
       "2": "Aumenta o dano dos ataques básicos em 20%.",
       "3": "Aumenta o dano dos ataques básicos em 30%."
     },
+    "236201": {
+      "1": "Recupera 6 de Vigor ao acertar um ataque básico.",
+      "2": "Recupera 8 de Vigor ao acertar um ataque básico.",
+      "3": "Recupera 10 de Vigor ao acertar um ataque básico."
+    },
+    "236301": {
+      "1": "Ao usar uma habilidade, reduz o dano recebido em 20,0% por 5,0 s.",
+      "2": "Ao usar uma habilidade, reduz o dano recebido em 24,0% por 5,0 s.",
+      "3": "Ao usar uma habilidade, reduz o dano recebido em 28,0% por 5,0 s."
+    },
+    "236401": {
+      "1": "Após esquivar, a próxima esquiva realizada em até 5,0 s não consome Vigor. Trocar de arma cancela este efeito."
+    },
+    "236501": {
+      "1": "Ao acertar Charging Thrust, reduz a Velocidade de Movimento em 20% por 10,0 s.",
+      "2": "Ao acertar Charging Thrust, reduz a Velocidade de Movimento em 24% por 10,0 s.",
+      "3": "Ao acertar Charging Thrust, reduz a Velocidade de Movimento em 28% por 10,0 s."
+    },
+    "236601": {
+      "1": "Concede 50% de chance de infligir [Veneno] ao acertar uma habilidade ativa.",
+      "2": "Concede 60% de chance de infligir [Veneno] ao acertar uma habilidade ativa.",
+      "3": "Concede 70% de chance de infligir [Veneno] ao acertar uma habilidade ativa."
+    },
+    "236701": {
+      "1": "Ao trocar para o florete, aumenta a Taxa de Crítico em 30,0% e o Dano Crítico em 50,0% por 15,0 s."
+    },
+    "236801": {
+      "1": "Charging Thrust inflige [Veneno] aos inimigos que estejam a 3 m ou mais de distância."
+    },
+    "236901": {
+      "1": "Ao acertar um Acerto Crítico com Charging Thrust, inflige [Atordoamento] por 1 s."
+    },
     "310401": "Ao bloquear um ataque, reduz o dano recebido e recupera HP por segundo durante 10,0 s. Esse efeito é ativado de acordo com o tempo de recarga da habilidade.",
     "311001": "Atinge um inimigo com o escudo, causando um total de dano e reduzindo seu Ataque em .",
+    "311002": {
+      "1": "Inflige [Repulsão] ao acertar Shield Strike.",
+      "2": "Inflige [Repulsão] ao acertar Shield Strike.",
+      "3": "Inflige [Repulsão] ao acertar Shield Strike.",
+      "4": "Inflige [Repulsão] ao acertar Shield Strike.",
+      "5": "Inflige [Repulsão] ao acertar Shield Strike."
+    },
+    "311003": {
+      "1": "Recupera Vigor ao acertar Shield Strike.",
+      "2": "Recupera Vigor ao acertar Shield Strike.",
+      "3": "Recupera Vigor ao acertar Shield Strike.",
+      "4": "Recupera Vigor ao acertar Shield Strike.",
+      "5": "Recupera Vigor ao acertar Shield Strike."
+    },
     "311101": "Executa um ataque de investida, causando um total de dano.",
+    "311102": {
+      "1": "O último ataque de Righteous Charge causa dano adicional equivalente a de Defesa Mágica.",
+      "2": "O último ataque de Righteous Charge causa dano adicional equivalente a de Defesa Mágica.",
+      "3": "O último ataque de Righteous Charge causa dano adicional equivalente a de Defesa Mágica.",
+      "4": "O último ataque de Righteous Charge causa dano adicional equivalente a de Defesa Mágica.",
+      "5": "O último ataque de Righteous Charge causa dano adicional equivalente a de Defesa Mágica."
+    },
+    "311103": {
+      "1": "Reduz o tempo de recarga de Righteous Charge.",
+      "2": "Reduz o tempo de recarga de Righteous Charge.",
+      "3": "Reduz o tempo de recarga de Righteous Charge.",
+      "4": "Reduz o tempo de recarga de Righteous Charge.",
+      "5": "Reduz o tempo de recarga de Righteous Charge."
+    },
     "311201": "Projeta uma lança de luz, causando um total de dano e provocando um inimigo por 5,0 s.",
+    "311202": {
+      "1": "Aumenta a Ameaça dos inimigos atingidos por Divine Strike.",
+      "2": "Aumenta a Ameaça dos inimigos atingidos por Divine Strike.",
+      "3": "Aumenta a Ameaça dos inimigos atingidos por Divine Strike.",
+      "4": "Aumenta a Ameaça dos inimigos atingidos por Divine Strike.",
+      "5": "Aumenta a Ameaça dos inimigos atingidos por Divine Strike."
+    },
+    "311203": {
+      "1": "Reduz o dano recebido em por s.",
+      "2": "Reduz o dano recebido em por s.",
+      "3": "Reduz o dano recebido em por s.",
+      "4": "Reduz o dano recebido em por s.",
+      "5": "Reduz o dano recebido em por s."
+    },
+    "311301": {
+      "1": "Recupera HP.",
+      "2": "Recupera HP.",
+      "3": "Recupera HP.",
+      "4": "Recupera HP.",
+      "5": "Recupera HP."
+    },
+    "311302": {
+      "1": "Remove todos os efeitos de controle de grupo.",
+      "2": "Remove todos os efeitos de controle de grupo.",
+      "3": "Remove todos os efeitos de controle de grupo.",
+      "4": "Remove todos os efeitos de controle de grupo.",
+      "5": "Remove todos os efeitos de controle de grupo."
+    },
+    "311303": {
+      "1": "Recupera HP adicional quando o HP está abaixo de 50%.",
+      "2": "Recupera HP adicional quando o HP está abaixo de 50%.",
+      "3": "Recupera HP adicional quando o HP está abaixo de 50%.",
+      "4": "Recupera HP adicional quando o HP está abaixo de 50%.",
+      "5": "Recupera HP adicional quando o HP está abaixo de 50%."
+    },
+    "311401": {
+      "1": "Aumenta a Defesa Mágica em e a Cura Recebida em por s.",
+      "2": "Aumenta a Defesa Mágica em e a Cura Recebida em por s.",
+      "3": "Aumenta a Defesa Mágica em e a Cura Recebida em por s.",
+      "4": "Aumenta a Defesa Mágica em e a Cura Recebida em por s.",
+      "5": "Aumenta a Defesa Mágica em e a Cura Recebida em por s."
+    },
+    "311402": {
+      "1": "Aumenta a Defesa Mágica e a Cura Recebida dos aliados próximos.",
+      "2": "Aumenta a Defesa Mágica e a Cura Recebida dos aliados próximos.",
+      "3": "Aumenta a Defesa Mágica e a Cura Recebida dos aliados próximos.",
+      "4": "Aumenta a Defesa Mágica e a Cura Recebida dos aliados próximos.",
+      "5": "Aumenta a Defesa Mágica e a Cura Recebida dos aliados próximos."
+    },
+    "311403": {
+      "1": "Reduz o tempo de recarga de Guardian's Blessing.",
+      "2": "Reduz o tempo de recarga de Guardian's Blessing.",
+      "3": "Reduz o tempo de recarga de Guardian's Blessing.",
+      "4": "Reduz o tempo de recarga de Guardian's Blessing.",
+      "5": "Reduz o tempo de recarga de Guardian's Blessing."
+    },
+    "311501": {
+      "1": "Invoca lanças divinas, consumindo toda a Mana para desferir um golpe poderoso. Causa dano, que aumenta em até 166% conforme a quantidade de Mana consumida.",
+      "2": "Invoca lanças divinas, consumindo toda a Mana para desferir um golpe poderoso. Causa dano, que aumenta em até 166% conforme a quantidade de Mana consumida.",
+      "3": "Invoca lanças divinas, consumindo toda a Mana para desferir um golpe poderoso. Causa dano, que aumenta em até 166% conforme a quantidade de Mana consumida.",
+      "4": "Invoca lanças divinas, consumindo toda a Mana para desferir um golpe poderoso. Causa dano, que aumenta em até 166% conforme a quantidade de Mana consumida.",
+      "5": "Invoca lanças divinas, consumindo toda a Mana para desferir um golpe poderoso. Causa dano, que aumenta em até 166% conforme a quantidade de Mana consumida."
+    },
+    "311502": {
+      "1": "Atordoa os inimigos por 3 s; a duração aumenta em até 7,2 s conforme a quantidade de Mana consumida.",
+      "2": "Atordoa os inimigos por 3 s; a duração aumenta em até 7,2 s conforme a quantidade de Mana consumida.",
+      "3": "Atordoa os inimigos por 3 s; a duração aumenta em até 7,2 s conforme a quantidade de Mana consumida.",
+      "4": "Atordoa os inimigos por 3 s; a duração aumenta em até 7,2 s conforme a quantidade de Mana consumida.",
+      "5": "Atordoa os inimigos por 3 s; a duração aumenta em até 7,2 s conforme a quantidade de Mana consumida."
+    },
+    "311503": {
+      "1": "Causa dano aos inimigos que estejam abaixo de 50% de HP.",
+      "2": "Causa dano aos inimigos que estejam abaixo de 50% de HP.",
+      "3": "Causa dano aos inimigos que estejam abaixo de 50% de HP.",
+      "4": "Causa dano aos inimigos que estejam abaixo de 50% de HP.",
+      "5": "Causa dano aos inimigos que estejam abaixo de 50% de HP."
+    },
+    "311601": {
+      "1": "Consome HP para aumentar o Ataque em por s.",
+      "2": "Consome HP para aumentar o Ataque em por s.",
+      "3": "Consome HP para aumentar o Ataque em por s.",
+      "4": "Consome HP para aumentar o Ataque em por s.",
+      "5": "Consome HP para aumentar o Ataque em por s."
+    },
+    "311602": {
+      "1": "Recupera 5 de Mana ao acertar um ataque de lança enquanto Repent estiver ativo. Este efeito pode ser ativado até 10 vezes.",
+      "2": "Recupera 5 de Mana ao acertar um ataque de lança enquanto Repent estiver ativo. Este efeito pode ser ativado até 10 vezes.",
+      "3": "Recupera 5 de Mana ao acertar um ataque de lança enquanto Repent estiver ativo. Este efeito pode ser ativado até 10 vezes.",
+      "4": "Recupera 5 de Mana ao acertar um ataque de lança enquanto Repent estiver ativo. Este efeito pode ser ativado até 10 vezes.",
+      "5": "Recupera 5 de Mana ao acertar um ataque de lança enquanto Repent estiver ativo. Este efeito pode ser ativado até 10 vezes."
+    },
+    "311603": {
+      "1": "Recupera HP ao derrotar um inimigo enquanto Repent estiver ativo.",
+      "2": "Recupera HP ao derrotar um inimigo enquanto Repent estiver ativo.",
+      "3": "Recupera HP ao derrotar um inimigo enquanto Repent estiver ativo.",
+      "4": "Recupera HP ao derrotar um inimigo enquanto Repent estiver ativo.",
+      "5": "Recupera HP ao derrotar um inimigo enquanto Repent estiver ativo."
+    },
+    "311701": {
+      "1": "Invoca grilhões de luz que causam dano e puxam os inimigos para perto, reduzindo sua Defesa Mágica em por s.",
+      "2": "Invoca grilhões de luz que causam dano e puxam os inimigos para perto, reduzindo sua Defesa Mágica em por s.",
+      "3": "Invoca grilhões de luz que causam dano e puxam os inimigos para perto, reduzindo sua Defesa Mágica em por s.",
+      "4": "Invoca grilhões de luz que causam dano e puxam os inimigos para perto, reduzindo sua Defesa Mágica em por s.",
+      "5": "Invoca grilhões de luz que causam dano e puxam os inimigos para perto, reduzindo sua Defesa Mágica em por s."
+    },
+    "311702": {
+      "1": "Reduz a Velocidade de Movimento em 50% por 5,0 s.",
+      "2": "Reduz a Velocidade de Movimento em 50% por 5,0 s.",
+      "3": "Reduz a Velocidade de Movimento em 50% por 5,0 s.",
+      "4": "Reduz a Velocidade de Movimento em 50% por 5,0 s.",
+      "5": "Reduz a Velocidade de Movimento em 50% por 5,0 s."
+    },
+    "311703": {
+      "1": "Aumenta o alcance de Fervent Enlightenment.",
+      "2": "Aumenta o alcance de Fervent Enlightenment.",
+      "3": "Aumenta o alcance de Fervent Enlightenment.",
+      "4": "Aumenta o alcance de Fervent Enlightenment.",
+      "5": "Aumenta o alcance de Fervent Enlightenment."
+    },
+    "316101": {
+      "1": "Ataques básicos aumentam a Defesa Mágica em 2,0% por 10,0 s. Atacar imediatamente após bloquear concede um bônus adicional de Defesa Mágica, acumulando até 10 vezes.",
+      "2": "Ataques básicos aumentam a Defesa Mágica em 2,5% por 10,0 s. Atacar imediatamente após bloquear concede um bônus adicional de Defesa Mágica, acumulando até 10 vezes.",
+      "3": "Ataques básicos aumentam a Defesa Mágica em 3,0% por 10,0 s. Atacar imediatamente após bloquear concede um bônus adicional de Defesa Mágica, acumulando até 10 vezes.",
+      "4": "Ataques básicos aumentam a Defesa Mágica em 3,5% por 10,0 s. Atacar imediatamente após bloquear concede um bônus adicional de Defesa Mágica, acumulando até 10 vezes.",
+      "5": "Ataques básicos aumentam a Defesa Mágica em 4,0% por 10,0 s. Atacar imediatamente após bloquear concede um bônus adicional de Defesa Mágica, acumulando até 10 vezes."
+    },
+    "316201": {
+      "1": "Aumenta o dano da próxima habilidade em após bloquear um ataque."
+    },
+    "316301": {
+      "1": "Recupera Mana ao derrotar um inimigo.",
+      "2": "Recupera Mana ao derrotar um inimigo.",
+      "3": "Recupera Mana ao derrotar um inimigo.",
+      "4": "Recupera Mana ao derrotar um inimigo.",
+      "5": "Recupera Mana ao derrotar um inimigo."
+    },
+    "316401": {
+      "1": "Ao trocar para a lança, recupera 40 de Vigor e aumenta a Defesa Física e a Defesa Mágica em 20,0% por s."
+    },
+    "316501": {
+      "1": "Ao bloquear um ataque, aumenta a Cura Recebida em por s."
+    },
+    "316601": {
+      "1": "Reduz o consumo de Vigor em 10% ao bloquear um ataque.",
+      "2": "Reduz o consumo de Vigor em 20% ao bloquear um ataque.",
+      "3": "Reduz o consumo de Vigor em 30% ao bloquear um ataque.",
+      "4": "Reduz o consumo de Vigor em 40% ao bloquear um ataque.",
+      "5": "Reduz o consumo de Vigor em 50% ao bloquear um ataque."
+    },
     "320401": "Executa uma poderosa estocada, causando dano aos inimigos. O ataque pode ser carregado em até 3 níveis. Com a carga máxima, cria uma [Zona de Luz], aumentando em 10,0% a Taxa de Crítico dos aliados dentro do alcance.",
     "321001": "Executa uma estocada, causando dano e aplicando acúmulos de [Debilitação] a um inimigo.\n[Debilitação]\nCada acerto remove um acúmulo de [Debilitação] e causa dano adicional equivalente a de Ataque.\nEsse efeito também se aplica a ataques que não causam [Debilitação].",
     "321101": "Executa uma sequência de estocadas rápidas, causando um total de dano. Acertos críticos reduzem o tempo de recarga de Lightning Thrust em 2 s.",
@@ -381,9 +622,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 130,
+    "translatedUniqueDescriptions": 195,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 152,
+    "translatedEntries": 196,
     "totalEntries": 612
   }
 }
