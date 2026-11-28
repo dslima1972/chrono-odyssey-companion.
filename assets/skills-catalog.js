@@ -41,13 +41,15 @@ function renderCards(){
   const card='<button type="button" class="skill-card '+(String(s.id)===String(selectedId)?"selected":"")+'" data-id="'+escapeHtml(s.id)+'" style="--class-color:'+p.hex+';--class-rgb:'+p.rgb+'"><span class="skill-icon">'+skillImage(s)+'</span><span><span class="skill-name">'+escapeHtml(s.name)+'</span><span class="skill-meta">'+escapeHtml(metaFor(s))+'</span><span class="kind '+typeClass(typ)+'">'+escapeHtml(kindLabels[typ]||"Habilidade")+'</span></span></button>';return '<div class="catalog-item-entry">'+card+'</div>';
  }).join(""):'<div class="no-results">Nenhuma habilidade corresponde aos filtros selecionados.</div>';
  if(visibleSkills.some(s=>String(s.id)===String(selectedId))){renderDetail(allSkills.find(s=>String(s.id)===String(selectedId)));}
- else if(visibleSkills.length){selectedId=visibleSkills[0].id;renderDetail(visibleSkills[0]);}
- else {$("skills-detail").innerHTML='<div class="empty"><div><div class="ornament">⌕</div><strong>Nenhum resultado</strong><span>Altere os filtros para encontrar habilidades.</span></div></div>';}
+ else {selectedId=null;$("skills-detail").innerHTML=visibleSkills.length?'<div class="empty"><div><div class="ornament">✧</div><strong>Selecione uma habilidade</strong><span>Toque em um card para consultar níveis, descrição e aprimoramentos.</span></div></div>':'<div class="empty"><div><div class="ornament">⌕</div><strong>Nenhum resultado</strong><span>Altere os filtros para encontrar habilidades.</span></div></div>';}
  mountSkillsDetail();
 }
 function mountSkillsDetail(){
  const layout=document.querySelector("#skills-view .layout"),cards=$("skills-cards"),detail=$("skills-detail");
  if(!layout||!cards||!detail)return;
+ if(!selectedId){
+  layout.appendChild(detail);detail.classList.remove("skill-detail-inline");detail.hidden=true;detail.style.display="none";return;
+ }
  if(window.matchMedia("(max-width:760px)").matches){
   const entry=Array.from(cards.querySelectorAll(".catalog-item-entry")).find(el=>el.querySelector(".skill-card")?.dataset.id===String(selectedId));
   if(entry)entry.appendChild(detail);else layout.appendChild(detail);
@@ -76,7 +78,7 @@ function renderDetail(skill){
   $("skills-skillDescription").textContent=updated.text;
  });
 }
-$("skills-cards").addEventListener("click",function(event){const card=event.target.closest("[data-id]");if(!card)return;selectedId=card.dataset.id;renderCards();});
+$("skills-cards").addEventListener("click",function(event){const card=event.target.closest(".skill-card[data-id]");if(!card||!this.contains(card))return;event.preventDefault();selectedId=card.dataset.id;renderCards();});
 window.addEventListener("resize",function(){if($("skills-view")?.classList.contains("active"))mountSkillsDetail();},{passive:true});
 ["skills-search","skills-classFilter","skills-weaponFilter","skills-typeFilter"].forEach(id=>{const control=$(id);if(control)control.addEventListener(id==="skills-search"?"input":"change",renderCards);});
 async function init(){
@@ -85,7 +87,7 @@ async function init(){
   const data=await response.json();allSkills=Array.isArray(data.skills)?data.skills:[];
   try{const tr=await fetch(TRANSLATIONS_URL);if(tr.ok){const t=await tr.json();translations=t.translations||{};}}catch(e){console.warn("Traduções não carregadas; usando texto original.",e);}
   allSkills.sort((a,b)=>{const c=(classOrder[a.classId]??99)-(classOrder[b.classId]??99);if(c)return c;const w=weaponOrder.indexOf(a.weaponId)-weaponOrder.indexOf(b.weaponId);if(w)return w;return (Number(a.skillTreeIndex)||0)-(Number(b.skillTreeIndex)||0)||(Number(a.masteryIndex)||0)-(Number(b.masteryIndex)||0);});
-  selectedId=(allSkills.find(s=>kindOf(s)==="active")||allSkills[0]||{}).id||null;
+  selectedId=null;
   renderCards();
  }catch(error){
   console.error(error);$("skills-count").textContent="ERRO AO CARREGAR";$("skills-resultLabel").textContent="Falha ao abrir os dados: "+(error&&error.message||String(error));
