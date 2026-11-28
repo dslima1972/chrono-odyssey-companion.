@@ -6,16 +6,171 @@
   "translations": {
     "110301": "O movimento especial da espada larga é um ataque carregado, ativado ao manter o botão designado pressionado. Ataques carregados geram Fúria, e níveis de carga mais altos concedem Fúria adicional.",
     "111101": "Executa um golpe ascendente, causando 139,0% de dano e aumentando o Ataque em 5,0% por 8,0 s. Esse efeito acumula até 5 vezes. Usar a habilidade novamente executa um segundo golpe.",
+    "111102": {
+      "1": "Aumenta o bônus de Ataque para 10,0%."
+    },
+    "111103": {
+      "1": "O ataque subsequente de Upward Slash não consome mais Fúria."
+    },
     "111201": "Desfere um amplo golpe, causando 132,6% de dano. Se o inimigo não estiver afetado por [Sangramento], há 50% de chance de aplicar [Sangramento]. Se o inimigo já estiver afetado por [Sangramento], o dano aumenta para 172,4%. [Sangramento]: causa 7,0% de dano a cada 2 s por 15,0 s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%.",
+    "111202": {
+      "1": "Desbloqueia um segundo golpe que causa 213,5% de dano. Esse ataque não consome Fúria. Causa 777,4% de dano adicional ao atingir um inimigo afetado por [Sangramento]."
+    },
+    "111203": {
+      "1": "Aumenta o dano de Power Slash ao custo de Fúria adicional. Dano base: 201,5%; dano do golpe subsequente: 249,3%. Causa dano adicional ao atacar um inimigo afetado por [Sangramento]. Dano base: 262,0%; dano do golpe subsequente: 324,2%."
+    },
     "111301": "Atravessa o inimigo e o arremessa para a frente, causando 272,1% de dano e infligindo [Derrubada]. Recebe [Super Armadura] durante o uso desta habilidade. O efeito do arremesso muda conforme a direção pressionada. Tecla para frente: executa um golpe ascendente, reduzindo significativamente a barra de Desequilíbrio do alvo.",
+    "111302": {
+      "1": "Torna-se invulnerável durante o uso de Piercing Throw."
+    },
+    "111303": {
+      "1": "Arremessa um inimigo para trás ao pressionar a tecla de recuo. Ao atingir o chão, causa 282,4% de dano aos inimigos próximos e inflige [Derrubada]. Inimigos que não podem ser agarrados não serão atingidos pelo golpe final."
+    },
+    "111401": {
+      "1": "Causa 216,0% de dano aos inimigos e inflige [Derrubada]. O dano aumenta em até 220,0%, conforme a quantidade de Fúria restante. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "2": "Causa 246,0% de dano aos inimigos e inflige [Derrubada]. O dano aumenta em até 220,0%, conforme a quantidade de Fúria restante. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "3": "Causa 276,0% de dano aos inimigos e inflige [Derrubada]. O dano aumenta em até 220,0%, conforme a quantidade de Fúria restante. Recebe [Super Armadura] durante o uso desta habilidade."
+    },
+    "111402": {
+      "1": "Reduz o tempo de recarga de Sunder."
+    },
+    "111403": {
+      "1": "Aumenta o raio e causa dano adicional aos inimigos afetados por [Sangramento]. Dano base: 340,8%; dano com Fúria máxima: 330,0%."
+    },
+    "111501": {
+      "1": "Executa dois ataques rápidos, causando um total de 215,6% de dano.",
+      "2": "Executa dois ataques rápidos, causando um total de 247,9% de dano.",
+      "3": "Executa dois ataques rápidos, causando um total de 280,3% de dano."
+    },
+    "111502": {
+      "1": "Usar Double Slash novamente executa um golpe final que causa 280,4% de dano e inflige [Derrubada] aos inimigos."
+    },
+    "111503": {
+      "1": "Ao usar o golpe final de Double Slash, concede 30% de chance de reiniciar o tempo de recarga da habilidade."
+    },
+    "111601": {
+      "1": "Executa uma investida com o ombro, causando 56,2% de dano e infligindo [Atordoamento] por 2 s. Em seguida, executa um golpe ascendente que causa 110,2% de dano. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "2": "Executa uma investida com o ombro, causando 64,6% de dano e infligindo [Atordoamento] por 2 s. Em seguida, executa um golpe ascendente que causa 126,7% de dano. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "3": "Executa uma investida com o ombro, causando 73,1% de dano e infligindo [Atordoamento] por 2 s. Em seguida, executa um golpe ascendente que causa 143,3% de dano. Recebe [Super Armadura] durante o uso desta habilidade."
+    },
+    "111602": {
+      "1": "Reduz o tempo de recarga de Charging Slash."
+    },
+    "111603": {
+      "1": "Aumenta o dano do golpe ascendente para 186,3%. Também dobra a duração de [Atordoamento]."
+    },
+    "111701": {
+      "1": "Salta no ar e golpeia o chão, causando 150,4% de dano e infligindo [Atordoamento] em uma pequena área por 3 s. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "2": "Salta no ar e golpeia o chão, causando 173,0% de dano e infligindo [Atordoamento] em uma pequena área por 3 s. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "3": "Salta no ar e golpeia o chão, causando 195,5% de dano e infligindo [Atordoamento] em uma pequena área por 3 s. Recebe [Super Armadura] durante o uso desta habilidade."
+    },
+    "111702": {
+      "1": "Aumenta a distância do salto e o raio de Groundbreaker."
+    },
+    "111703": {
+      "1": "Após usar Groundbreaker, reduz o dano recebido em 30,0% por 10,0 s."
+    },
+    "111801": {
+      "1": "Perfura um inimigo, causando 94,2% de dano, e em seguida executa um chute que causa 94,2% de dano e inflige [Repulsão] ao inimigo.",
+      "2": "Perfura um inimigo, causando 108,3% de dano, e em seguida executa um chute que causa 108,3% de dano e inflige [Repulsão] ao inimigo.",
+      "3": "Perfura um inimigo, causando 122,5% de dano, e em seguida executa um chute que causa 122,5% de dano e inflige [Repulsão] ao inimigo."
+    },
+    "111802": {
+      "1": "Inflige [Sangramento] ao acertar um chute. [Sangramento]: causa 7,0% de dano a cada 2 s por 15,0 s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%."
+    },
+    "111803": {
+      "1": "Aumenta o dano do ataque inicial de Impaling Kick para 159,1% e o dano do ataque subsequente para 159,1%. Gera 40 de Fúria ao acertar."
+    },
+    "116101": {
+      "1": "Ao usar uma habilidade, reduz o dano recebido em 15,0% por 2,0 s.",
+      "2": "Ao usar uma habilidade, reduz o dano recebido em 20,0% por 2,0 s.",
+      "3": "Ao usar uma habilidade, reduz o dano recebido em 30,0% por 2,0 s."
+    },
+    "116201": {
+      "1": "Gera 8 de Fúria ao receber dano.",
+      "2": "Gera 10 de Fúria ao receber dano.",
+      "3": "Gera 12 de Fúria ao receber dano."
+    },
+    "116301": {
+      "1": "Aumenta o dano dos ataques básicos em 10%.",
+      "2": "Aumenta o dano dos ataques básicos em 20%.",
+      "3": "Aumenta o dano dos ataques básicos em 30%."
+    },
+    "116401": {
+      "1": "Ao acertar o golpe final de um ataque básico, reduz o tempo de recarga de todas as habilidades de espada larga em 1 s.",
+      "2": "Ao acertar o golpe final de um ataque básico, reduz o tempo de recarga de todas as habilidades de espada larga em 2 s.",
+      "3": "Ao acertar o golpe final de um ataque básico, reduz o tempo de recarga de todas as habilidades de espada larga em 3 s."
+    },
+    "116501": {
+      "1": "Inflige [Sangramento] com 30% de chance ao atacar inimigos afetados por [Atordoamento]. [Sangramento]: causa 7,0% de dano a cada 2 s por 15,0 s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%.",
+      "2": "Inflige [Sangramento] com 40% de chance ao atacar inimigos afetados por [Atordoamento]. [Sangramento]: causa 7,0% de dano a cada 2 s por 15,0 s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%.",
+      "3": "Inflige [Sangramento] com 50% de chance ao atacar inimigos afetados por [Atordoamento]. [Sangramento]: causa 7,0% de dano a cada 2 s por 15,0 s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%."
+    },
+    "116601": {
+      "1": "Aumenta o Ataque em 8,0% quando a Fúria está em 70% ou mais.",
+      "2": "Aumenta o Ataque em 10,0% quando a Fúria está em 70% ou mais.",
+      "3": "Aumenta o Ataque em 12,0% quando a Fúria está em 70% ou mais."
+    },
+    "116701": {
+      "1": "Ao trocar para a espada larga, concede [Hiperarmadura] por 10,0 s. Enquanto [Hiperarmadura] estiver ativa, concede imunidade a [Repulsão], [Derrubada], [Imobilização] e [Debilitação]."
+    },
+    "116801": {
+      "1": "Aumenta o dano do [Movimento Especial] e inflige [Sangramento] em inimigos ainda não afetados por [Sangramento]. Carga nível 1: 236,7% de dano; carga nível 2: 245,4% de dano; carga nível 3: 104,5% de dano. [Sangramento]: causa 7,0% de dano a cada 2 s por 15,0 s. Acumula até 5 vezes. [Sangramento] reduz a Defesa em 10,0%."
+    },
+    "116901": {
+      "1": "Reduz o custo de Vigor dos [Movimentos Especiais] e aumenta a quantidade de Fúria gerada por acerto. Carga nível 1: custo de Vigor: 10 / Fúria gerada: 21; carga nível 2: custo de Vigor: 20 / Fúria gerada: 42; carga nível 3: custo de Vigor: 30 / Fúria gerada: 84."
+    },
     "120301": "O movimento especial da espada e escudo é Bloqueio. Bloquear um ataque reduz o dano recebido e gera 7 de Fúria. Ativa diversos efeitos de habilidades passivas ao bloquear. Bloqueios executados no momento certo desencadeiam um contra-ataque que repele os inimigos. Ativar um ataque básico após bloquear executa um ataque especial, causando 235,9% de dano e infligindo [Derrubada]. Alguns ataques não podem ser contra-atacados.",
     "121101": "Executa uma pancada com o escudo, seguida de um golpe amplo, causando 187,0% de dano e aumentando a Ameaça por 15,0 s. Esse efeito acumula até 5 vezes.",
+    "121102": {
+      "1": "Recupera 10 de Vigor ao acertar Bash and Slash."
+    },
+    "121103": {
+      "1": "Aumenta a Defesa em 10,0% ao acertar Bash and Slash. Este efeito acumula até 5 vezes."
+    },
     "121201": "Causa 116,3% de dano e concede [Angled Strike Aprimorado] por 10,0 s. [Angled Strike Aprimorado]: aumenta o dano de Angled Strike conforme o número de acúmulos. 1 acúmulo: 127,9%; 2 acúmulos: 139,6%; 3 acúmulos: 151,2%.",
+    "121202": {
+      "1": "Reduz o custo de Fúria de Angled Strike."
+    },
+    "121203": {
+      "1": "Aumenta o número máximo de acúmulos de [Angled Strike Aprimorado] para 5. 4 acúmulos: 211,6%; 5 acúmulos: 226,9%."
+    },
     "121301": "Inicia uma estocada rápida para a frente, causando 125,1% de dano aos inimigos em um alcance estreito e provocando-os por 5,0 s.",
+    "121302": {
+      "1": "Ao acertar Charging Thrust, reduz o Ataque em 20,0% por 11,0 s."
+    },
+    "121303": {
+      "1": "Ao bloquear um ataque, concede 20% de chance de reiniciar o tempo de recarga de Charging Thrust. Pode ser ativado uma vez a cada 3 s."
+    },
+    "121401": {
+      "1": "Causa 115,0% de dano e inflige [Derrubada]. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "2": "Causa 132,9% de dano e inflige [Derrubada]. Recebe [Super Armadura] durante o uso desta habilidade.",
+      "3": "Causa 149,5% de dano e inflige [Derrubada]. Recebe [Super Armadura] durante o uso desta habilidade."
+    },
+    "121402": {
+      "1": "Ao acertar Shield Bash, reduz a Velocidade de Movimento em 70% por 8,0 s."
+    },
+    "121403": {
+      "1": "Gera 30 de Fúria ao acertar Shield Bash."
+    },
+    "121501": {
+      "1": "Libera um poderoso grito de guerra, causando 109,4% de dano aos inimigos em uma ampla área e provocando-os por 5,0 s.",
+      "2": "Libera um poderoso grito de guerra, causando 125,8% de dano aos inimigos em uma ampla área e provocando-os por 5,0 s."
+    },
+    "126301": {
+      "1": "Aumenta o dano dos ataques básicos em 10%.",
+      "2": "Aumenta o dano dos ataques básicos em 20%.",
+      "3": "Aumenta o dano dos ataques básicos em 30%."
+    },
     "130301": "O movimento especial das lâminas duplas é Bloqueio. Bloquear um ataque reduz o dano recebido e gera 7 de Fúria. Ativa diversos efeitos de habilidades passivas ao bloquear.",
     "131101": "Executa um ataque giratório, causando 171,3% de dano aos inimigos próximos. Cada acerto concede um efeito de Aumento de Ameaça por 15,0 s. Esse efeito acumula até 6 vezes. É possível executar um segundo ataque sem consumir Fúria.",
     "131201": "Executa uma sequência de quatro golpes, causando 149,6% de dano. Cada acerto concede um efeito de Redução de Ameaça por 15,0 s. Esse efeito acumula até 10 vezes.",
     "131301": "Causa 108,4% de dano a um inimigo e inflige [Repulsão] ao executar um contra-ataque, gerando 20 de Fúria.",
+    "136301": {
+      "1": "Aumenta o dano dos ataques básicos em 10%.",
+      "2": "Aumenta o dano dos ataques básicos em 20%.",
+      "3": "Aumenta o dano dos ataques básicos em 30%."
+    },
     "210201": "Pressione o botão de movimento especial para mirar e use o botão de ataque básico para disparar uma flecha. Manter o botão de movimento especial pressionado aumenta gradualmente o nível de carga, ampliando o alcance e o dano do ataque.\n\nDiferentes efeitos podem ser ativados conforme a flecha equipada. No nível de carga 1, [Queimadura], [Resfriamento] e [Veneno] são aplicados com 50% de chance. Nos níveis 2 e 3, a chance aumenta para 100%. No nível 3, há 50% de chance de aplicar um segundo acúmulo.\n\n[Flecha de Impacto]: causa de 114,5% a 200,4% de dano.\n[Flecha Flamejante]: causa de 91,6% a 144,7% de dano e inflige [Queimadura], causando 25,0% de dano a cada 2 s por 8,0 s. Acumula até 5 vezes.\n[Flecha Congelante]: causa de 100,7% a 172,0% de dano e inflige [Resfriamento], reduzindo a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. No máximo de acúmulos, inflige [Congelamento], causando dano e congelando o inimigo por s.\n[Flecha Venenosa]: causa de 97,4% a 162,2% de dano e inflige [Veneno], causando 11,0% de dano a cada 2 s por 15,0 s. Além disso, reduz a Cura Recebida pelo inimigo em . Acumula até 5 vezes.\n[Flecha Explosiva]: causa de 52,0% a 91,1% de dano e fixa uma flecha detonante no inimigo. A flecha explode após 3 s, causando de 63,0% a 141,7% de dano adicional aos inimigos dentro do raio da explosão. Acumula até 3 vezes.",
     "211101": "Ativa\n\nDispara uma flecha luminosa, causando 164,5% de dano.",
     "211201": "Ativa\n\nDispara uma flecha veloz, causando 113,9% de dano.",
@@ -24,10 +179,20 @@
     "221101": "Causa 107,7% de dano aos inimigos e concede [Precisão]. [Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Esse efeito acumula até 10 vezes.",
     "221201": "Executa um disparo giratório, causando um total de 86,4% de dano aos inimigos em um raio de 6 m.",
     "221301": "Assume uma postura de disparo rápido, reduzindo a Velocidade de Movimento para realizar disparos rápidos e consecutivos. Cada acerto causa 22,2% de dano; a cada quarto acerto, concede um acúmulo de [Precisão]. [Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Esse efeito acumula até 10 vezes.",
+    "226301": {
+      "1": "Aumenta o dano dos ataques básicos em 10%.",
+      "2": "Aumenta o dano dos ataques básicos em 20%.",
+      "3": "Aumenta o dano dos ataques básicos em 30%."
+    },
     "230401": "Avança em direção a um inimigo distante, causando 93,8% de dano. Efeitos adicionais podem ser ativados com base nos efeitos passivos.",
     "231101": "Executa duas estocadas rápidas, causando 133,8% de dano.",
     "231201": "Causa 133,9% de dano e aumenta o Ataque em 4,0% por 12,0 s. Acumula até 5 vezes.",
     "231301": "Bloqueia um ataque inimigo, causando 122,4% de dano e infligindo [Repulsão]. Ao acertar, aplica uma [Marca] ao inimigo, aumentando o dano recebido por ele em 10,0% por 8,0 s.",
+    "236101": {
+      "1": "Aumenta o dano dos ataques básicos em 10%.",
+      "2": "Aumenta o dano dos ataques básicos em 20%.",
+      "3": "Aumenta o dano dos ataques básicos em 30%."
+    },
     "310401": "Ao bloquear um ataque, reduz o dano recebido e recupera HP por segundo durante 10,0 s. Esse efeito é ativado de acordo com o tempo de recarga da habilidade.",
     "311001": "Atinge um inimigo com o escudo, causando um total de dano e reduzindo seu Ataque em .",
     "311101": "Executa um ataque de investida, causando um total de dano.",
@@ -76,5 +241,12 @@
     "631001": "Dispara enquanto recua, causando dano a um inimigo. Recarga: usar Backstep Shot novamente consome [Frenesi Sangrento], reduzindo seu tempo de recarga em 10 s.",
     "631101": "Instala uma mina que detona quando alguém pisa nela e causa dano aos inimigos dentro do raio da explosão. Reduz a Velocidade de Movimento dos inimigos atingidos em por s.",
     "631501": "Dispara um tiro disperso, causando dano a um inimigo e repelindo-o. Recarga: usar Scatter Shot novamente consome [Frenesi Sangrento] e reduz seu tempo de recarga em 10 s."
+  },
+  "translationSchema": "per-level; legacy string entries are preserved",
+  "translationProgress": {
+    "translatedUniqueDescriptions": 65,
+    "totalUniqueDescriptions": 760,
+    "translatedEntries": 44,
+    "totalPendingEntries": 540
   }
 }
