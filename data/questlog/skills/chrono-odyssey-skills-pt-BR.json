@@ -2327,14 +2327,415 @@
       "2": "Quando os PV estão abaixo de 30%, recebe um escudo equivalente a 50% dos PV Máximos por 10,0 s.",
       "3": "Quando os PV estão abaixo de 30%, recebe um escudo equivalente a 70% dos PV Máximos por 10,0 s."
     },
+    "537001": {
+      "1": "Ao trocar para o Machado de Batalha, [provoca] os inimigos próximos por 5,0 s e reduz o Ataque deles em 20,0% por 10,0 s."
+    },
+    "537101": {
+      "1": "Ao bloquear um ataque, gera 20 de Fúria."
+    },
+    "537201": {
+      "1": "Recebe [Superarmadura] por 5,0 s ao usar uma habilidade.",
+      "2": "Recebe [Superarmadura] por 7,0 s ao usar uma habilidade.",
+      "3": "Recebe [Superarmadura] por 10,0 s ao usar uma habilidade."
+    },
     "610401": "Consome [Frenesi Sangrento] para usar as habilidades de Sombra Sangrenta. Bloodshadow Slash: suas Sombras Sangrentas executam uma sequência de golpes que causa um total de dano, com chance de infligir [Sangramento]. Bloodshadow Stab: sua Sombra Sangrenta causa dano e inflige [Sangramento]. Há uma chance de aplicar [Sangramento] adicional. Bloodshadow Daggers: suas Sombras Sangrentas arremessam adagas para a frente, causando um total de dano. Cada adaga tem chance de infligir [Sangramento]. Bloodshadow Storm: cria uma tempestade de Sombras Sangrentas à frente, causando um total de dano. Cada pulso da tempestade tem chance de infligir [Sangramento]. Custa 3 acúmulos de [Frenesi Sangrento]. [Sangramento] acumula até 5 vezes.",
     "611001": "Executa uma sequência de três golpes rápidos, causando um total de dano e concedendo [Frenesi Sangrento]. Usar esta habilidade altera seu movimento especial para Corte da Sombra Sangrenta.",
+    "611002": {
+      "1": "Ao acertar um Golpe Crítico, reduz a recarga de Corte Triplo em e recupera Vigor.",
+      "2": "Ao acertar um Golpe Crítico, reduz a recarga de Corte Triplo em e recupera Vigor.",
+      "3": "Ao acertar um Golpe Crítico, reduz a recarga de Corte Triplo em e recupera Vigor.",
+      "4": "Ao acertar um Golpe Crítico, reduz a recarga de Corte Triplo em e recupera Vigor.",
+      "5": "Ao acertar um Golpe Crítico, reduz a recarga de Corte Triplo em e recupera Vigor."
+    },
+    "611003": {
+      "1": "Aumenta o dano contra inimigos com [Sangramento] em .",
+      "2": "Aumenta o dano contra inimigos com [Sangramento] em .",
+      "3": "Aumenta o dano contra inimigos com [Sangramento] em .",
+      "4": "Aumenta o dano contra inimigos com [Sangramento] em .",
+      "5": "Aumenta o dano contra inimigos com [Sangramento] em ."
+    },
     "611101": "Executa uma estocada profunda para a frente, causando dano e repelindo um inimigo. Usar esta habilidade altera seu movimento especial para Estocada da Sombra Sangrenta.",
+    "611102": {
+      "1": "Espalha [Sangramento] para inimigos próximos ao atacar um inimigo [Sangrando].",
+      "2": "Espalha [Sangramento] para inimigos próximos ao atacar um inimigo [Sangrando].",
+      "3": "Espalha [Sangramento] para inimigos próximos ao atacar um inimigo [Sangrando].",
+      "4": "Espalha [Sangramento] para inimigos próximos ao atacar um inimigo [Sangrando].",
+      "5": "Espalha [Sangramento] para inimigos próximos ao atacar um inimigo [Sangrando]."
+    },
+    "611103": {
+      "1": "Aumenta a área de efeito e causa dano adicional a inimigos próximos.",
+      "2": "Aumenta a área de efeito e causa dano adicional a inimigos próximos.",
+      "3": "Aumenta a área de efeito e causa dano adicional a inimigos próximos.",
+      "4": "Aumenta a área de efeito e causa dano adicional a inimigos próximos.",
+      "5": "Aumenta a área de efeito e causa dano adicional a inimigos próximos."
+    },
+    "611201": {
+      "1": "Aumenta o Ataque em e a Velocidade de Movimento em por s.",
+      "2": "Aumenta o Ataque em e a Velocidade de Movimento em por s.",
+      "3": "Aumenta o Ataque em e a Velocidade de Movimento em por s.",
+      "4": "Aumenta o Ataque em e a Velocidade de Movimento em por s.",
+      "5": "Aumenta o Ataque em e a Velocidade de Movimento em por s."
+    },
+    "611202": {
+      "1": "Concede [Sede de Sangue] a cada 5 ataques básicos enquanto Foco de Batalha estiver ativo.",
+      "2": "Concede [Sede de Sangue] a cada 5 ataques básicos enquanto Foco de Batalha estiver ativo.",
+      "3": "Concede [Sede de Sangue] a cada 5 ataques básicos enquanto Foco de Batalha estiver ativo.",
+      "4": "Concede [Sede de Sangue] a cada 5 ataques básicos enquanto Foco de Batalha estiver ativo.",
+      "5": "Concede [Sede de Sangue] a cada 5 ataques básicos enquanto Foco de Batalha estiver ativo."
+    },
+    "611203": {
+      "1": "Enquanto Foco de Combate estiver ativo, os ataques básicos têm 30% de chance de ativar o Ataque Surpresa da Sombra Sangrenta.",
+      "2": "Enquanto Foco de Combate estiver ativo, os ataques básicos têm 30% de chance de ativar o Ataque Surpresa da Sombra Sangrenta.",
+      "3": "Enquanto Foco de Combate estiver ativo, os ataques básicos têm 30% de chance de ativar o Ataque Surpresa da Sombra Sangrenta.",
+      "4": "Enquanto Foco de Combate estiver ativo, os ataques básicos têm 30% de chance de ativar o Ataque Surpresa da Sombra Sangrenta.",
+      "5": "Enquanto Foco de Combate estiver ativo, os ataques básicos têm 30% de chance de ativar o Ataque Surpresa da Sombra Sangrenta."
+    },
+    "611301": {
+      "1": "Causa dano aos inimigos próximos e inflige [Sangramento].",
+      "2": "Causa dano aos inimigos próximos e inflige [Sangramento].",
+      "3": "Causa dano aos inimigos próximos e inflige [Sangramento].",
+      "4": "Causa dano aos inimigos próximos e inflige [Sangramento].",
+      "5": "Causa dano aos inimigos próximos e inflige [Sangramento]."
+    },
+    "611302": {
+      "1": "Torrente de Florescência Sangrenta: Reativar Florescência Sangrenta detona os acúmulos de [Sangramento] nos inimigos próximos, provocando uma explosão que causa dano e [derruba] os inimigos. O dano aumenta de acordo com o número de acúmulos de [Sangramento].",
+      "2": "Torrente de Florescência Sangrenta: Reativar Florescência Sangrenta detona os acúmulos de [Sangramento] nos inimigos próximos, provocando uma explosão que causa dano e [derruba] os inimigos. O dano aumenta de acordo com o número de acúmulos de [Sangramento].",
+      "3": "Torrente de Florescência Sangrenta: Reativar Florescência Sangrenta detona os acúmulos de [Sangramento] nos inimigos próximos, provocando uma explosão que causa dano e [derruba] os inimigos. O dano aumenta de acordo com o número de acúmulos de [Sangramento].",
+      "4": "Torrente de Florescência Sangrenta: Reativar Florescência Sangrenta detona os acúmulos de [Sangramento] nos inimigos próximos, provocando uma explosão que causa dano e [derruba] os inimigos. O dano aumenta de acordo com o número de acúmulos de [Sangramento].",
+      "5": "Torrente de Florescência Sangrenta: Reativar Florescência Sangrenta detona os acúmulos de [Sangramento] nos inimigos próximos, provocando uma explosão que causa dano e [derruba] os inimigos. O dano aumenta de acordo com o número de acúmulos de [Sangramento]."
+    },
+    "611303": {
+      "1": "Ao derrotar um inimigo com Torrente de Florescência Sangrenta, reinicia a recarga de Florescência Sangrenta. Aumenta a Redução de Atordoamento de acordo com o número de acúmulos de [Sangramento].",
+      "2": "Ao derrotar um inimigo com Torrente de Florescência Sangrenta, reinicia a recarga de Florescência Sangrenta. Aumenta a Redução de Atordoamento de acordo com o número de acúmulos de [Sangramento].",
+      "3": "Ao derrotar um inimigo com Torrente de Florescência Sangrenta, reinicia a recarga de Florescência Sangrenta. Aumenta a Redução de Atordoamento de acordo com o número de acúmulos de [Sangramento].",
+      "4": "Ao derrotar um inimigo com Torrente de Florescência Sangrenta, reinicia a recarga de Florescência Sangrenta. Aumenta a Redução de Atordoamento de acordo com o número de acúmulos de [Sangramento].",
+      "5": "Ao derrotar um inimigo com Torrente de Florescência Sangrenta, reinicia a recarga de Florescência Sangrenta. Aumenta a Redução de Atordoamento de acordo com o número de acúmulos de [Sangramento]."
+    },
+    "611501": {
+      "1": "Recupera Vigor e aumenta o Ataque de Dano ao Longo do Tempo em + por s.",
+      "2": "Recupera Vigor e aumenta o Ataque de Dano ao Longo do Tempo em + por s.",
+      "3": "Recupera Vigor e aumenta o Ataque de Dano ao Longo do Tempo em + por s.",
+      "4": "Recupera Vigor e aumenta o Ataque de Dano ao Longo do Tempo em + por s.",
+      "5": "Recupera Vigor e aumenta o Ataque de Dano ao Longo do Tempo em + por s."
+    },
+    "611502": {
+      "1": "Aumenta em 10% a chance de infligir [Sangramento] com movimentos da Sombra Sangrenta e reduz o ganho de Ameaça ao atacar enquanto Ciclo estiver ativo.",
+      "2": "Aumenta em 10% a chance de infligir [Sangramento] com movimentos da Sombra Sangrenta e reduz o ganho de Ameaça ao atacar enquanto Ciclo estiver ativo.",
+      "3": "Aumenta em 10% a chance de infligir [Sangramento] com movimentos da Sombra Sangrenta e reduz o ganho de Ameaça ao atacar enquanto Ciclo estiver ativo.",
+      "4": "Aumenta em 10% a chance de infligir [Sangramento] com movimentos da Sombra Sangrenta e reduz o ganho de Ameaça ao atacar enquanto Ciclo estiver ativo.",
+      "5": "Aumenta em 10% a chance de infligir [Sangramento] com movimentos da Sombra Sangrenta e reduz o ganho de Ameaça ao atacar enquanto Ciclo estiver ativo."
+    },
+    "611503": {
+      "1": "Infligir [Sangramento] a um inimigo enquanto Ciclo estiver ativo tem 50% de chance de renovar Ciclo.",
+      "2": "Infligir [Sangramento] a um inimigo enquanto Ciclo estiver ativo tem 50% de chance de renovar Ciclo.",
+      "3": "Infligir [Sangramento] a um inimigo enquanto Ciclo estiver ativo tem 50% de chance de renovar Ciclo.",
+      "4": "Infligir [Sangramento] a um inimigo enquanto Ciclo estiver ativo tem 50% de chance de renovar Ciclo.",
+      "5": "Infligir [Sangramento] a um inimigo enquanto Ciclo estiver ativo tem 50% de chance de renovar Ciclo."
+    },
+    "611601": {
+      "1": "Arremessa uma adaga para causar dano e concede [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Adagas da Sombra Sangrenta.",
+      "2": "Arremessa uma adaga para causar dano e concede [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Adagas da Sombra Sangrenta.",
+      "3": "Arremessa uma adaga para causar dano e concede [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Adagas da Sombra Sangrenta.",
+      "4": "Arremessa uma adaga para causar dano e concede [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Adagas da Sombra Sangrenta.",
+      "5": "Arremessa uma adaga para causar dano e concede [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Adagas da Sombra Sangrenta."
+    },
+    "611602": {
+      "1": "Cria uma sombra na localização do alvo. Reativar a habilidade teletransporta você até a sombra, causando dano aos inimigos próximos. Se não houver uma sombra, executa um ataque de avanço para a frente.",
+      "2": "Cria uma sombra na localização do alvo. Reativar a habilidade teletransporta você até a sombra, causando dano aos inimigos próximos. Se não houver uma sombra, executa um ataque de avanço para a frente.",
+      "3": "Cria uma sombra na localização do alvo. Reativar a habilidade teletransporta você até a sombra, causando dano aos inimigos próximos. Se não houver uma sombra, executa um ataque de avanço para a frente.",
+      "4": "Cria uma sombra na localização do alvo. Reativar a habilidade teletransporta você até a sombra, causando dano aos inimigos próximos. Se não houver uma sombra, executa um ataque de avanço para a frente.",
+      "5": "Cria uma sombra na localização do alvo. Reativar a habilidade teletransporta você até a sombra, causando dano aos inimigos próximos. Se não houver uma sombra, executa um ataque de avanço para a frente."
+    },
+    "611603": {
+      "1": "Inflige [Sangramento] aos inimigos atingidos pelo ataque adicional de Lâmina Sombria.",
+      "2": "Inflige [Sangramento] aos inimigos atingidos pelo ataque adicional de Lâmina Sombria.",
+      "3": "Inflige [Sangramento] aos inimigos atingidos pelo ataque adicional de Lâmina Sombria.",
+      "4": "Inflige [Sangramento] aos inimigos atingidos pelo ataque adicional de Lâmina Sombria.",
+      "5": "Inflige [Sangramento] aos inimigos atingidos pelo ataque adicional de Lâmina Sombria."
+    },
     "611701": "Executa um golpe para a frente, causando um total de dano.",
+    "611702": {
+      "1": "Usar um ataque básico após Golpe Relâmpago ativa um golpe adicional que causa dano e [empurra para trás] os inimigos.",
+      "2": "Usar um ataque básico após Golpe Relâmpago ativa um golpe adicional que causa dano e [empurra para trás] os inimigos.",
+      "3": "Usar um ataque básico após Golpe Relâmpago ativa um golpe adicional que causa dano e [empurra para trás] os inimigos.",
+      "4": "Usar um ataque básico após Golpe Relâmpago ativa um golpe adicional que causa dano e [empurra para trás] os inimigos.",
+      "5": "Usar um ataque básico após Golpe Relâmpago ativa um golpe adicional que causa dano e [empurra para trás] os inimigos."
+    },
+    "611703": {
+      "1": "Atacar um inimigo [Sangrando] com Golpe Relâmpago causa dano adicional.",
+      "2": "Atacar um inimigo [Sangrando] com Golpe Relâmpago causa dano adicional.",
+      "3": "Atacar um inimigo [Sangrando] com Golpe Relâmpago causa dano adicional.",
+      "4": "Atacar um inimigo [Sangrando] com Golpe Relâmpago causa dano adicional.",
+      "5": "Atacar um inimigo [Sangrando] com Golpe Relâmpago causa dano adicional."
+    },
+    "611801": {
+      "1": "Desfere uma sequência de cortes rápidos à frente, causando um total de dano e concedendo [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Tempestade da Sombra Sangrenta.",
+      "2": "Desfere uma sequência de cortes rápidos à frente, causando um total de dano e concedendo [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Tempestade da Sombra Sangrenta.",
+      "3": "Desfere uma sequência de cortes rápidos à frente, causando um total de dano e concedendo [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Tempestade da Sombra Sangrenta.",
+      "4": "Desfere uma sequência de cortes rápidos à frente, causando um total de dano e concedendo [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Tempestade da Sombra Sangrenta.",
+      "5": "Desfere uma sequência de cortes rápidos à frente, causando um total de dano e concedendo [Sede de Sangue].\n\nUsar esta habilidade altera seu movimento especial para Tempestade da Sombra Sangrenta."
+    },
+    "611802": {
+      "1": "Aumenta o raio de Explosão Cortante.",
+      "2": "Aumenta o raio de Explosão Cortante.",
+      "3": "Aumenta o raio de Explosão Cortante.",
+      "4": "Aumenta o raio de Explosão Cortante.",
+      "5": "Aumenta o raio de Explosão Cortante."
+    },
+    "611803": {
+      "1": "Aumenta o dano de Explosão Cortante para .",
+      "2": "Aumenta o dano de Explosão Cortante para .",
+      "3": "Aumenta o dano de Explosão Cortante para .",
+      "4": "Aumenta o dano de Explosão Cortante para .",
+      "5": "Aumenta o dano de Explosão Cortante para ."
+    },
+    "616101": {
+      "1": "Os ataques básicos têm chance de infligir [Sangramento].",
+      "2": "Os ataques básicos têm chance de infligir [Sangramento].",
+      "3": "Os ataques básicos têm chance de infligir [Sangramento].",
+      "4": "Os ataques básicos têm chance de infligir [Sangramento].",
+      "5": "Os ataques básicos têm chance de infligir [Sangramento]."
+    },
+    "616201": {
+      "1": "Os ataques básicos têm chance de conceder [Sede de Sangue].",
+      "2": "Os ataques básicos têm chance de conceder [Sede de Sangue].",
+      "3": "Os ataques básicos têm chance de conceder [Sede de Sangue].",
+      "4": "Os ataques básicos têm chance de conceder [Sede de Sangue].",
+      "5": "Os ataques básicos têm chance de conceder [Sede de Sangue]."
+    },
+    "616301": {
+      "1": "Ao acertar um Golpe Crítico, inflige [Sangramento] com uma chance de .",
+      "2": "Ao acertar um Golpe Crítico, inflige [Sangramento] com uma chance de .",
+      "3": "Ao acertar um Golpe Crítico, inflige [Sangramento] com uma chance de .",
+      "4": "Ao acertar um Golpe Crítico, inflige [Sangramento] com uma chance de .",
+      "5": "Ao acertar um Golpe Crítico, inflige [Sangramento] com uma chance de ."
+    },
+    "616401": {
+      "1": "Ao atacar inimigos com [Sangramento], recupera Vigor com uma chance de .",
+      "2": "Ao atacar inimigos com [Sangramento], recupera Vigor com uma chance de .",
+      "3": "Ao atacar inimigos com [Sangramento], recupera Vigor com uma chance de .",
+      "4": "Ao atacar inimigos com [Sangramento], recupera Vigor com uma chance de .",
+      "5": "Ao atacar inimigos com [Sangramento], recupera Vigor com uma chance de ."
+    },
+    "616501": {
+      "1": "Ao infligir [Sangramento], recebe [Sede de Sangue] com uma chance de .",
+      "2": "Ao infligir [Sangramento], recebe [Sede de Sangue] com uma chance de .",
+      "3": "Ao infligir [Sangramento], recebe [Sede de Sangue] com uma chance de .",
+      "4": "Ao infligir [Sangramento], recebe [Sede de Sangue] com uma chance de .",
+      "5": "Ao infligir [Sangramento], recebe [Sede de Sangue] com uma chance de ."
+    },
+    "616601": {
+      "1": "Aumenta o Dano Crítico em quando [Sede de Sangue] está no máximo.",
+      "2": "Aumenta o Dano Crítico em quando [Sede de Sangue] está no máximo.",
+      "3": "Aumenta o Dano Crítico em quando [Sede de Sangue] está no máximo.",
+      "4": "Aumenta o Dano Crítico em quando [Sede de Sangue] está no máximo.",
+      "5": "Aumenta o Dano Crítico em quando [Sede de Sangue] está no máximo."
+    },
+    "617001": {
+      "1": "Ao trocar para o sabre, recebe [Sede de Sangue] e restaura Vigor."
+    },
+    "617101": {
+      "1": "Ao infligir [Sangramento] em um inimigo que já esteja com o máximo de acúmulos de [Sangramento], causa dano aos inimigos próximos."
+    },
+    "617201": {
+      "1": "Reduz a Velocidade de Movimento dos inimigos com [Sangramento] em e a Resistência a Crítico em ."
+    },
     "620401": "Mantenha pressionado para entrar no modo [Furtividade] e ficar invisível para os inimigos por s. A Velocidade de Movimento é reduzida em 45% enquanto estiver em [Furtividade].",
     "621001": "Ataca o inimigo, causando um total de dano e concedendo [Frenesi Sangrento]. Finalização: use Vital Slice novamente para consumir [Frenesi Sangrento] e executar um ataque adicional, causando um total de dano. Pode ser usado até 2 vezes.",
+    "621002": {
+      "1": "[Atordoa] o inimigo por s enquanto [Furtividade] estiver ativa.",
+      "2": "[Atordoa] o inimigo por s enquanto [Furtividade] estiver ativa.",
+      "3": "[Atordoa] o inimigo por s enquanto [Furtividade] estiver ativa.",
+      "4": "[Atordoa] o inimigo por s enquanto [Furtividade] estiver ativa.",
+      "5": "[Atordoa] o inimigo por s enquanto [Furtividade] estiver ativa."
+    },
+    "621003": {
+      "1": "Causa 36,0% de dano adicional se os PV do inimigo atingido estiverem em 80% ou mais.",
+      "2": "Causa 36,0% de dano adicional se os PV do inimigo atingido estiverem em 80% ou mais.",
+      "3": "Causa 36,0% de dano adicional se os PV do inimigo atingido estiverem em 80% ou mais.",
+      "4": "Causa 36,0% de dano adicional se os PV do inimigo atingido estiverem em 80% ou mais.",
+      "5": "Causa 36,0% de dano adicional se os PV do inimigo atingido estiverem em 80% ou mais."
+    },
     "621101": "Inicia um chute giratório que causa dano. Chute de Ferro: usar Spinning Kick novamente consome [Frenesi Sangrento] para causar dano e derrubar os inimigos.",
+    "621102": {
+      "1": "Concede [Sede de Sangue] ao usar Chute Giratório enquanto [Furtividade] estiver ativa.",
+      "2": "Concede [Sede de Sangue] ao usar Chute Giratório enquanto [Furtividade] estiver ativa.",
+      "3": "Concede [Sede de Sangue] ao usar Chute Giratório enquanto [Furtividade] estiver ativa.",
+      "4": "Concede [Sede de Sangue] ao usar Chute Giratório enquanto [Furtividade] estiver ativa.",
+      "5": "Concede [Sede de Sangue] ao usar Chute Giratório enquanto [Furtividade] estiver ativa."
+    },
+    "621103": {
+      "1": "Executa um ataque de recuo ao esquivar após usar Chute Giratório, causando dano e recuando.",
+      "2": "Executa um ataque de recuo ao esquivar após usar Chute Giratório, causando dano e recuando.",
+      "3": "Executa um ataque de recuo ao esquivar após usar Chute Giratório, causando dano e recuando.",
+      "4": "Executa um ataque de recuo ao esquivar após usar Chute Giratório, causando dano e recuando.",
+      "5": "Executa um ataque de recuo ao esquivar após usar Chute Giratório, causando dano e recuando."
+    },
+    "621201": {
+      "1": "Concede 1 acúmulo de [Sede de Sangue] e aumenta a Velocidade de Movimento em por s.\n\nImpulso de Energia: Usar novamente Foco do Assassino consome [Sede de Sangue] e restaura Vigor.",
+      "2": "Concede 2 acúmulos de [Sede de Sangue] e aumenta a Velocidade de Movimento em por s.\n\nImpulso de Energia: Usar novamente Foco do Assassino consome [Sede de Sangue] e restaura Vigor.",
+      "3": "Concede 3 acúmulos de [Sede de Sangue] e aumenta a Velocidade de Movimento em por s.\n\nImpulso de Energia: Usar novamente Foco do Assassino consome [Sede de Sangue] e restaura Vigor.",
+      "4": "Concede 3 acúmulos de [Sede de Sangue] e aumenta a Velocidade de Movimento em por s.\n\nImpulso de Energia: Usar novamente Foco do Assassino consome [Sede de Sangue] e restaura Vigor.",
+      "5": "Concede 3 acúmulos de [Sede de Sangue] e aumenta a Velocidade de Movimento em por s.\n\nImpulso de Energia: Usar novamente Foco do Assassino consome [Sede de Sangue] e restaura Vigor."
+    },
+    "621202": {
+      "1": "Derrotar um inimigo enquanto Foco do Assassino estiver ativo reinicia a recarga de [Furtividade] e restaura Vigor.",
+      "2": "Derrotar um inimigo enquanto Foco do Assassino estiver ativo reinicia a recarga de [Furtividade] e restaura Vigor.",
+      "3": "Derrotar um inimigo enquanto Foco do Assassino estiver ativo reinicia a recarga de [Furtividade] e restaura Vigor.",
+      "4": "Derrotar um inimigo enquanto Foco do Assassino estiver ativo reinicia a recarga de [Furtividade] e restaura Vigor.",
+      "5": "Derrotar um inimigo enquanto Foco do Assassino estiver ativo reinicia a recarga de [Furtividade] e restaura Vigor."
+    },
+    "621203": {
+      "1": "Usar Foco do Assassino aumenta a Taxa de Crítico em por s.",
+      "2": "Usar Foco do Assassino aumenta a Taxa de Crítico em por s.",
+      "3": "Usar Foco do Assassino aumenta a Taxa de Crítico em por s.",
+      "4": "Usar Foco do Assassino aumenta a Taxa de Crítico em por s.",
+      "5": "Usar Foco do Assassino aumenta a Taxa de Crítico em por s."
+    },
+    "621301": {
+      "1": "Atravessa os inimigos em um avanço, causando 80,0% de dano.\n\nCombo de Ataque Surpresa: Ataque Surpresa pode ser usado até mais 2 vezes ao consumir [Sede de Sangue]. O raio aumenta e o dano passa para 96,0%.",
+      "2": "Atravessa os inimigos em um avanço, causando 80,0% de dano.\n\nCombo de Ataque Surpresa: Ataque Surpresa pode ser usado até mais 2 vezes ao consumir [Sede de Sangue]. O raio aumenta e o dano passa para 96,0%.",
+      "3": "Atravessa os inimigos em um avanço, causando 80,0% de dano.\n\nCombo de Ataque Surpresa: Ataque Surpresa pode ser usado até mais 2 vezes ao consumir [Sede de Sangue]. O raio aumenta e o dano passa para 96,0%.",
+      "4": "Atravessa os inimigos em um avanço, causando 80,0% de dano.\n\nCombo de Ataque Surpresa: Ataque Surpresa pode ser usado até mais 2 vezes ao consumir [Sede de Sangue]. O raio aumenta e o dano passa para 96,0%.",
+      "5": "Atravessa os inimigos em um avanço, causando 80,0% de dano.\n\nCombo de Ataque Surpresa: Ataque Surpresa pode ser usado até mais 2 vezes ao consumir [Sede de Sangue]. O raio aumenta e o dano passa para 96,0%."
+    },
+    "621302": {
+      "1": "Ao acertar um Ataque Surpresa durante [Furtividade], inflige [Silêncio] por s.",
+      "2": "Ao acertar um Ataque Surpresa durante [Furtividade], inflige [Silêncio] por s.",
+      "3": "Ao acertar um Ataque Surpresa durante [Furtividade], inflige [Silêncio] por s.",
+      "4": "Ao acertar um Ataque Surpresa durante [Furtividade], inflige [Silêncio] por s.",
+      "5": "Ao acertar um Ataque Surpresa durante [Furtividade], inflige [Silêncio] por s."
+    },
+    "621303": {
+      "1": "Restaura [Sede de Sangue] ao acertar um Golpe Crítico com Ataque Surpresa.",
+      "2": "Restaura [Sede de Sangue] ao acertar um Golpe Crítico com Ataque Surpresa.",
+      "3": "Restaura [Sede de Sangue] ao acertar um Golpe Crítico com Ataque Surpresa.",
+      "4": "Restaura [Sede de Sangue] ao acertar um Golpe Crítico com Ataque Surpresa.",
+      "5": "Restaura [Sede de Sangue] ao acertar um Golpe Crítico com Ataque Surpresa."
+    },
     "621501": "Causa um total de dano aos inimigos à frente e inflige [Veneno] por s. Veneno: causa dano contínuo, que aumenta conforme o número de acúmulos de [Veneno]. Venom Drive: reativar Venom Strike consome [Frenesi Sangrento], causa dano aos inimigos próximos e aplica acúmulos adicionais de [Veneno].",
+    "621502": {
+      "1": "Usar Golpe Venenoso durante [Furtividade] concede [Sede de Sangue].",
+      "2": "Usar Golpe Venenoso durante [Furtividade] concede [Sede de Sangue].",
+      "3": "Usar Golpe Venenoso durante [Furtividade] concede [Sede de Sangue].",
+      "4": "Usar Golpe Venenoso durante [Furtividade] concede [Sede de Sangue].",
+      "5": "Usar Golpe Venenoso durante [Furtividade] concede [Sede de Sangue]."
+    },
+    "621503": {
+      "1": "Reduz o custo de Vigor.",
+      "2": "Reduz o custo de Vigor.",
+      "3": "Reduz o custo de Vigor.",
+      "4": "Reduz o custo de Vigor.",
+      "5": "Reduz o custo de Vigor."
+    },
+    "621601": {
+      "1": "Inicia um ataque de avanço para a frente, causando um total de dano e recebendo [Sede de Sangue].\n\nGolpe Encadeado: Usar Golpe Triplo novamente consome [Sede de Sangue] para desferir uma sequência de golpes que causa dano.",
+      "2": "Inicia um ataque de avanço para a frente, causando um total de dano e recebendo [Sede de Sangue].\n\nGolpe Encadeado: Usar Golpe Triplo novamente consome [Sede de Sangue] para desferir uma sequência de golpes que causa dano.",
+      "3": "Inicia um ataque de avanço para a frente, causando um total de dano e recebendo [Sede de Sangue].\n\nGolpe Encadeado: Usar Golpe Triplo novamente consome [Sede de Sangue] para desferir uma sequência de golpes que causa dano.",
+      "4": "Inicia um ataque de avanço para a frente, causando um total de dano e recebendo [Sede de Sangue].\n\nGolpe Encadeado: Usar Golpe Triplo novamente consome [Sede de Sangue] para desferir uma sequência de golpes que causa dano.",
+      "5": "Inicia um ataque de avanço para a frente, causando um total de dano e recebendo [Sede de Sangue].\n\nGolpe Encadeado: Usar Golpe Triplo novamente consome [Sede de Sangue] para desferir uma sequência de golpes que causa dano."
+    },
+    "621602": {
+      "1": "Usar Golpe Triplo durante [Furtividade] derruba o inimigo.",
+      "2": "Usar Golpe Triplo durante [Furtividade] derruba o inimigo.",
+      "3": "Usar Golpe Triplo durante [Furtividade] derruba o inimigo.",
+      "4": "Usar Golpe Triplo durante [Furtividade] derruba o inimigo.",
+      "5": "Usar Golpe Triplo durante [Furtividade] derruba o inimigo."
+    },
+    "621603": {
+      "1": "Aumenta em 15,0% o dano contra inimigos [envenenados].",
+      "2": "Aumenta em 15,0% o dano contra inimigos [envenenados].",
+      "3": "Aumenta em 15,0% o dano contra inimigos [envenenados].",
+      "4": "Aumenta em 15,0% o dano contra inimigos [envenenados].",
+      "5": "Aumenta em 15,0% o dano contra inimigos [envenenados]."
+    },
+    "621701": {
+      "1": "Inflige [Veneno] por 15,0 s com uma chance de . Veneno: Causa dano ao longo do tempo, que aumenta de acordo com o número de acúmulos de [Veneno].\n\nReposição de Veneno: Reativar Revestimento Venenoso consome [Sede de Sangue] para renovar sua duração. Também aumenta a chance de infligir [Veneno] em .",
+      "2": "Inflige [Veneno] por 15,0 s com uma chance de . Veneno: Causa dano ao longo do tempo, que aumenta de acordo com o número de acúmulos de [Veneno].\n\nReposição de Veneno: Reativar Revestimento Venenoso consome [Sede de Sangue] para renovar sua duração. Também aumenta a chance de infligir [Veneno] em .",
+      "3": "Inflige [Veneno] por 15,0 s com uma chance de . Veneno: Causa dano ao longo do tempo, que aumenta de acordo com o número de acúmulos de [Veneno].\n\nReposição de Veneno: Reativar Revestimento Venenoso consome [Sede de Sangue] para renovar sua duração. Também aumenta a chance de infligir [Veneno] em .",
+      "4": "Inflige [Veneno] por 15,0 s com uma chance de . Veneno: Causa dano ao longo do tempo, que aumenta de acordo com o número de acúmulos de [Veneno].\n\nReposição de Veneno: Reativar Revestimento Venenoso consome [Sede de Sangue] para renovar sua duração. Também aumenta a chance de infligir [Veneno] em .",
+      "5": "Inflige [Veneno] por 15,0 s com uma chance de . Veneno: Causa dano ao longo do tempo, que aumenta de acordo com o número de acúmulos de [Veneno].\n\nReposição de Veneno: Reativar Revestimento Venenoso consome [Sede de Sangue] para renovar sua duração. Também aumenta a chance de infligir [Veneno] em ."
+    },
+    "621702": {
+      "1": "Usar Revestimento Venenoso restaura Vigor.",
+      "2": "Usar Revestimento Venenoso restaura Vigor.",
+      "3": "Usar Revestimento Venenoso restaura Vigor.",
+      "4": "Usar Revestimento Venenoso restaura Vigor.",
+      "5": "Usar Revestimento Venenoso restaura Vigor."
+    },
+    "621703": {
+      "1": "Enquanto Revestimento Venenoso estiver ativo, aumenta o Ataque em 20,0%.",
+      "2": "Enquanto Revestimento Venenoso estiver ativo, aumenta o Ataque em 20,0%.",
+      "3": "Enquanto Revestimento Venenoso estiver ativo, aumenta o Ataque em 20,0%.",
+      "4": "Enquanto Revestimento Venenoso estiver ativo, aumenta o Ataque em 20,0%.",
+      "5": "Enquanto Revestimento Venenoso estiver ativo, aumenta o Ataque em 20,0%."
+    },
+    "621801": {
+      "1": "Invoca uma sombra enquanto salta para trás. A sombra executa um ataque giratório, causando um total de dano aos inimigos próximos.\n\nRastro Sombrio: Usar Emboscada Sombria novamente consome [Sede de Sangue] para transportar você até a posição da sombra e causar dano.",
+      "2": "Invoca uma sombra enquanto salta para trás. A sombra executa um ataque giratório, causando um total de dano aos inimigos próximos.\n\nRastro Sombrio: Usar Emboscada Sombria novamente consome [Sede de Sangue] para transportar você até a posição da sombra e causar dano.",
+      "3": "Invoca uma sombra enquanto salta para trás. A sombra executa um ataque giratório, causando um total de dano aos inimigos próximos.\n\nRastro Sombrio: Usar Emboscada Sombria novamente consome [Sede de Sangue] para transportar você até a posição da sombra e causar dano.",
+      "4": "Invoca uma sombra enquanto salta para trás. A sombra executa um ataque giratório, causando um total de dano aos inimigos próximos.\n\nRastro Sombrio: Usar Emboscada Sombria novamente consome [Sede de Sangue] para transportar você até a posição da sombra e causar dano.",
+      "5": "Invoca uma sombra enquanto salta para trás. A sombra executa um ataque giratório, causando um total de dano aos inimigos próximos.\n\nRastro Sombrio: Usar Emboscada Sombria novamente consome [Sede de Sangue] para transportar você até a posição da sombra e causar dano."
+    },
+    "621802": {
+      "1": "Usar Emboscada Sombria durante [Furtividade] não consome Vigor nem ativa a recarga.",
+      "2": "Usar Emboscada Sombria durante [Furtividade] não consome Vigor nem ativa a recarga.",
+      "3": "Usar Emboscada Sombria durante [Furtividade] não consome Vigor nem ativa a recarga.",
+      "4": "Usar Emboscada Sombria durante [Furtividade] não consome Vigor nem ativa a recarga.",
+      "5": "Usar Emboscada Sombria durante [Furtividade] não consome Vigor nem ativa a recarga."
+    },
+    "621803": {
+      "1": "Aumenta o dano de Emboscada Sombria em . Ao causar dano a um inimigo [Envenenado], reduz a recarga de Furtividade em s. Este efeito pode ser ativado a cada 2 s.",
+      "2": "Aumenta o dano de Emboscada Sombria em . Ao causar dano a um inimigo [Envenenado], reduz a recarga de Furtividade em s. Este efeito pode ser ativado a cada 2 s.",
+      "3": "Aumenta o dano de Emboscada Sombria em . Ao causar dano a um inimigo [Envenenado], reduz a recarga de Furtividade em s. Este efeito pode ser ativado a cada 2 s.",
+      "4": "Aumenta o dano de Emboscada Sombria em . Ao causar dano a um inimigo [Envenenado], reduz a recarga de Furtividade em s. Este efeito pode ser ativado a cada 2 s.",
+      "5": "Aumenta o dano de Emboscada Sombria em . Ao causar dano a um inimigo [Envenenado], reduz a recarga de Furtividade em s. Este efeito pode ser ativado a cada 2 s."
+    },
+    "626101": {
+      "1": "Aumenta o dano das habilidades durante [Furtividade] em .",
+      "2": "Aumenta o dano das habilidades durante [Furtividade] em .",
+      "3": "Aumenta o dano das habilidades durante [Furtividade] em .",
+      "4": "Aumenta o dano das habilidades durante [Furtividade] em .",
+      "5": "Aumenta o dano das habilidades durante [Furtividade] em ."
+    },
+    "626201": {
+      "1": "Aumenta a Velocidade de Movimento em enquanto [Furtividade] estiver ativa.",
+      "2": "Aumenta a Velocidade de Movimento em enquanto [Furtividade] estiver ativa.",
+      "3": "Aumenta a Velocidade de Movimento em enquanto [Furtividade] estiver ativa.",
+      "4": "Aumenta a Velocidade de Movimento em enquanto [Furtividade] estiver ativa.",
+      "5": "Aumenta a Velocidade de Movimento em enquanto [Furtividade] estiver ativa."
+    },
+    "626301": {
+      "1": "Usar um ataque de habilidade enquanto estiver [furtivo] tem chance de [atordoar] os inimigos.",
+      "2": "Usar um ataque de habilidade enquanto estiver [furtivo] tem chance de [atordoar] os inimigos.",
+      "3": "Usar um ataque de habilidade enquanto estiver [furtivo] tem chance de [atordoar] os inimigos.",
+      "4": "Usar um ataque de habilidade enquanto estiver [furtivo] tem chance de [atordoar] os inimigos.",
+      "5": "Usar um ataque de habilidade enquanto estiver [furtivo] tem chance de [atordoar] os inimigos."
+    },
+    "626401": {
+      "1": "Infligir [Veneno] a um inimigo aumenta seu dano em por s. (Acúmulo máximo)",
+      "2": "Infligir [Veneno] a um inimigo aumenta seu dano em por s. (Acúmulo máximo)",
+      "3": "Infligir [Veneno] a um inimigo aumenta seu dano em por s. (Acúmulo máximo)",
+      "4": "Infligir [Veneno] a um inimigo aumenta seu dano em por s. (Acúmulo máximo)",
+      "5": "Infligir [Veneno] a um inimigo aumenta seu dano em por s. (Acúmulo máximo)"
+    },
+    "626501": {
+      "1": "Recebe [Assassinato] ao acertar um Golpe Crítico.",
+      "2": "Recebe [Assassinato] ao acertar um Golpe Crítico.",
+      "3": "Recebe [Assassinato] ao acertar um Golpe Crítico.",
+      "4": "Recebe [Assassinato] ao acertar um Golpe Crítico.",
+      "5": "Recebe [Assassinato] ao acertar um Golpe Crítico."
+    },
+    "626601": {
+      "1": "Recupera Vigor ao derrotar um inimigo ou infligir [Veneno].",
+      "2": "Recupera Vigor ao derrotar um inimigo ou infligir [Veneno].",
+      "3": "Recupera Vigor ao derrotar um inimigo ou infligir [Veneno].",
+      "4": "Recupera Vigor ao derrotar um inimigo ou infligir [Veneno].",
+      "5": "Recupera Vigor ao derrotar um inimigo ou infligir [Veneno]."
+    },
+    "627001": {
+      "1": "Ao entrar em [Furtividade], recebe [Sede de Sangue] e recupera Vigor."
+    },
     "630401": "Ataques básicos durante a Mira causam 20% mais dano e consomem Vigor.",
     "631001": "Dispara enquanto recua, causando dano a um inimigo. Recarga: usar Backstep Shot novamente consome [Frenesi Sangrento], reduzindo seu tempo de recarga em 10 s.",
     "631101": "Instala uma mina que detona quando alguém pisa nela e causa dano aos inimigos dentro do raio da explosão. Reduz a Velocidade de Movimento dos inimigos atingidos em por s.",
@@ -2342,9 +2743,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 650,
+    "translatedUniqueDescriptions": 715,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 519,
+    "translatedEntries": 580,
     "totalEntries": 612
   }
 }
