@@ -1,8 +1,10 @@
 
 (function(){
 "use strict";
-const DATA_URL="./data/questlog/skills/chrono-odyssey-all-skills-normalized.json";
-const TRANSLATIONS_URL="./data/questlog/skills/chrono-odyssey-skills-pt-BR.json";
+const SCRIPT_URL=document.currentScript&&document.currentScript.src;
+const APP_BASE=SCRIPT_URL?new URL("../",SCRIPT_URL):new URL("./",document.baseURI);
+const DATA_URL=new URL("data/questlog/skills/chrono-odyssey-all-skills-normalized.json",APP_BASE).href;
+const TRANSLATIONS_URL=new URL("data/questlog/skills/chrono-odyssey-skills-pt-BR.json",APP_BASE).href;
 const ASSET_BASE="https://cdn.questlog.gg/chrono-odyssey";
 const classNames={swordman:"Swordsman",archer:"Ranger",paladin:"Paladin",sorcerer:"Sorcerer",berserker:"Berserker",assassin:"Assassin"};
 const weaponNames={greatsword:"Greatsword",longsword:"Sword and Shield",dualswords:"Dual Blades",longbow:"Bow",crossbows:"Crossbow",rapier:"Rapier",lance:"Lance",halberd:"Halberd",mace:"Mace",staff:"Staff",magicorb:"Manasphere",spellbook:"Grimoire",chainswords:"Chain Blades",hatchets:"Twin Axes",battleaxe:"Battle Axe",sabre:"Sabre",wristblades:"Wrist Blades",musket:"Musket"};
@@ -19,6 +21,7 @@ function typeOf(skill){const k=kindOf(skill);return k==="active_upgrade"?"active
 function levelKeys(skill){return Object.keys(skill.descriptions||{}).map(Number).filter(Number.isFinite).sort((a,b)=>a-b);}
 function descriptionAt(skill,level){const source=skill.descriptions||{};return source[String(level)]||source[String(levelKeys(skill)[0])]||"Descrição ainda não disponível.";}
 function localizedDescription(skill,level){const entry=translations[String(skill.id)];if(typeof entry==="string"&&Number(level)===1)return {text:entry,language:""};if(entry&&typeof entry==="object"){const keys=Object.keys(entry).map(Number).filter(Number.isFinite).sort((a,b)=>a-b);const text=entry[String(level)]||entry[String(keys[0])];if(text)return {text,language:""};}return {text:descriptionAt(skill,level),language:""};}
+function translationSearchText(value){if(typeof value==="string")return value;if(value&&typeof value==="object")return Object.values(value).filter(v=>typeof v==="string").join(" ");return "";}
 function metaFor(skill){return (classNames[skill.classId]||skill.classId)+" · "+(weaponNames[skill.weaponId]||skill.weaponId);}
 function classStyle(skill){const p=palette[skill.classId]||palette.swordman;return "--class-color:"+p.hex+";--class-rgb:"+p.rgb;}
 function typeColor(typ){return typ==="active"?"#78a9c2":typ==="passive"?"#91ad78":typ==="special_action"?"#d2ad62":"var(--class-color)";}
@@ -27,7 +30,7 @@ function skillImage(skill,extraClass){const url=iconUrl(skill);return url?'<img 
 function upgradesFor(skill){const baseId=skill.normalized&&skill.normalized.baseSkillId||skill.id;return allSkills.filter(s=>kindOf(s)==="active_upgrade"&&String(s.normalized.baseSkillId)===String(baseId)).sort((a,b)=>(Number(a.normalized.upgradeTier)||0)-(Number(b.normalized.upgradeTier)||0));}
 function renderCards(){
  const q=$("skills-search").value.trim().toLocaleLowerCase("pt-BR"),c=$("skills-classFilter").value,w=$("skills-weaponFilter").value,t=$("skills-typeFilter").value;
- visibleSkills=allSkills.filter(s=>kindOf(s)!=="active_upgrade"&&(!c||s.classId===c)&&(!w||s.weaponId===w)&&(!t||typeOf(s)===t)&&(!q||s.name.toLocaleLowerCase("pt-BR").includes(q)||(translations[String(s.id)]||"").toLocaleLowerCase("pt-BR").includes(q)));
+ visibleSkills=allSkills.filter(s=>kindOf(s)!=="active_upgrade"&&(!c||s.classId===c)&&(!w||s.weaponId===w)&&(!t||typeOf(s)===t)&&(!q||s.name.toLocaleLowerCase("pt-BR").includes(q)||translationSearchText(translations[String(s.id)]).toLocaleLowerCase("pt-BR").includes(q)));
  $("skills-count").textContent=visibleSkills.length+" HABILIDADE"+(visibleSkills.length===1?"":"S");
  $("skills-resultLabel").textContent="Exibindo "+visibleSkills.length+" de "+allSkills.filter(s=>kindOf(s)!=="active_upgrade").length+" habilidades · catálogo Questlog";
  $("skills-cards").innerHTML=visibleSkills.length?visibleSkills.map(s=>{
@@ -69,7 +72,7 @@ async function init(){
   renderCards();
  }catch(error){
   console.error(error);$("skills-count").textContent="ERRO AO CARREGAR";$("skills-resultLabel").textContent="Não foi possível abrir os arquivos de dados locais.";
-  $("skills-cards").innerHTML='<div class="no-results">Não foi possível carregar o catálogo. Verifique se os arquivos JSON estão publicados no GitHub Pages e atualize a página.</div>';
+  $("skills-cards").innerHTML='<div class="no-results">Não foi possível carregar o catálogo. Erro: '+escapeHtml(error&&error.message||String(error))+'</div>';
  }
 }
 init();
