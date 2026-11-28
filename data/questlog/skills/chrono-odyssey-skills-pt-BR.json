@@ -1170,18 +1170,335 @@
       "4": "Invoca um clarão de luz no local selecionado, restaurando o HP dos aliados dentro do alcance em 150,0% da Cura.",
       "5": "Invoca um clarão de luz no local selecionado, restaurando o HP dos aliados dentro do alcance em 150,0% da Cura."
     },
+    "331402": {
+      "1": "Remove os efeitos de controle coletivo dos aliados dentro do raio da habilidade.",
+      "2": "Remove os efeitos de controle coletivo dos aliados dentro do raio da habilidade.",
+      "3": "Remove os efeitos de controle coletivo dos aliados dentro do raio da habilidade.",
+      "4": "Remove os efeitos de controle coletivo dos aliados dentro do raio da habilidade.",
+      "5": "Remove os efeitos de controle coletivo dos aliados dentro do raio da habilidade."
+    },
+    "331403": {
+      "1": "Reduz a Ameaça ao conjurar Luz Revitalizante. Também tem 30% de chance de restaurar PV em uma quantidade equivalente a 100,0% da Cura.",
+      "2": "Reduz a Ameaça ao conjurar Luz Revitalizante. Também tem 30% de chance de restaurar PV em uma quantidade equivalente a 100,0% da Cura.",
+      "3": "Reduz a Ameaça ao conjurar Luz Revitalizante. Também tem 30% de chance de restaurar PV em uma quantidade equivalente a 100,0% da Cura.",
+      "4": "Reduz a Ameaça ao conjurar Luz Revitalizante. Também tem 30% de chance de restaurar PV em uma quantidade equivalente a 100,0% da Cura.",
+      "5": "Reduz a Ameaça ao conjurar Luz Revitalizante. Também tem 30% de chance de restaurar PV em uma quantidade equivalente a 100,0% da Cura."
+    },
+    "331501": {
+      "1": "Avança rapidamente, concedendo aos aliados próximos um escudo que absorve dano equivalente a de Cura por s.",
+      "2": "Avança rapidamente, concedendo aos aliados próximos um escudo que absorve dano equivalente a de Cura por s.",
+      "3": "Avança rapidamente, concedendo aos aliados próximos um escudo que absorve dano equivalente a de Cura por s.",
+      "4": "Avança rapidamente, concedendo aos aliados próximos um escudo que absorve dano equivalente a de Cura por s.",
+      "5": "Avança rapidamente, concedendo aos aliados próximos um escudo que absorve dano equivalente a de Cura por s."
+    },
+    "331502": {
+      "1": "Concede 3 acúmulos de [Arrependimento] ao usar Investida Redentora.",
+      "2": "Concede 3 acúmulos de [Arrependimento] ao usar Investida Redentora.",
+      "3": "Concede 3 acúmulos de [Arrependimento] ao usar Investida Redentora.",
+      "4": "Concede 3 acúmulos de [Arrependimento] ao usar Investida Redentora.",
+      "5": "Concede 3 acúmulos de [Arrependimento] ao usar Investida Redentora."
+    },
+    "331503": {
+      "1": "Restaura 5 CP dos aliados próximos.",
+      "2": "Restaura 5 CP dos aliados próximos.",
+      "3": "Restaura 5 CP dos aliados próximos.",
+      "4": "Restaura 5 CP dos aliados próximos.",
+      "5": "Restaura 5 CP dos aliados próximos."
+    },
+    "331601": {
+      "1": "Reduz o dano recebido pelos aliados próximos em por s.",
+      "2": "Reduz o dano recebido pelos aliados próximos em por s.",
+      "3": "Reduz o dano recebido pelos aliados próximos em por s.",
+      "4": "Reduz o dano recebido pelos aliados próximos em por s.",
+      "5": "Reduz o dano recebido pelos aliados próximos em por s."
+    },
+    "331602": {
+      "1": "Aumenta em 30% a cura recebida pelos aliados sob o efeito de [Escudo Celestial].",
+      "2": "Aumenta em 30% a cura recebida pelos aliados sob o efeito de [Escudo Celestial].",
+      "3": "Aumenta em 30% a cura recebida pelos aliados sob o efeito de [Escudo Celestial].",
+      "4": "Aumenta em 30% a cura recebida pelos aliados sob o efeito de [Escudo Celestial].",
+      "5": "Aumenta em 30% a cura recebida pelos aliados sob o efeito de [Escudo Celestial]."
+    },
+    "331603": {
+      "1": "Recupera 40 de Vigor dos aliados próximos.",
+      "2": "Recupera 40 de Vigor dos aliados próximos.",
+      "3": "Recupera 40 de Vigor dos aliados próximos.",
+      "4": "Recupera 40 de Vigor dos aliados próximos.",
+      "5": "Recupera 40 de Vigor dos aliados próximos."
+    },
+    "331701": {
+      "1": "Aumenta a Velocidade de Movimento dos aliados dentro da aura em . Apenas uma aura pode ficar ativa por vez. Trocar de arma também desativa a aura.<br><br>Dura 120 s.",
+      "2": "Aumenta a Velocidade de Movimento dos aliados dentro da aura em . Apenas uma aura pode ficar ativa por vez. Trocar de arma também desativa a aura.<br><br>Dura 120 s.",
+      "3": "Aumenta a Velocidade de Movimento dos aliados dentro da aura em . Apenas uma aura pode ficar ativa por vez. Trocar de arma também desativa a aura.<br><br>Dura 120 s.",
+      "4": "Aumenta a Velocidade de Movimento dos aliados dentro da aura em . Apenas uma aura pode ficar ativa por vez. Trocar de arma também desativa a aura.<br><br>Dura 120 s.",
+      "5": "Aumenta a Velocidade de Movimento dos aliados dentro da aura em . Apenas uma aura pode ficar ativa por vez. Trocar de arma também desativa a aura.<br><br>Dura 120 s."
+    },
+    "331702": {
+      "1": "Concede [Glifo da Rapidez], que é ativado ao reativar uma aura.\n\nGlifo da Rapidez: Aumenta a Velocidade de Movimento dos aliados próximos em por 5,0 s.",
+      "2": "Concede [Glifo da Rapidez], que é ativado ao reativar uma aura.\n\nGlifo da Rapidez: Aumenta a Velocidade de Movimento dos aliados próximos em por 5,0 s.",
+      "3": "Concede [Glifo da Rapidez], que é ativado ao reativar uma aura.\n\nGlifo da Rapidez: Aumenta a Velocidade de Movimento dos aliados próximos em por 5,0 s.",
+      "4": "Concede [Glifo da Rapidez], que é ativado ao reativar uma aura.\n\nGlifo da Rapidez: Aumenta a Velocidade de Movimento dos aliados próximos em por 5,0 s.",
+      "5": "Concede [Glifo da Rapidez], que é ativado ao reativar uma aura.\n\nGlifo da Rapidez: Aumenta a Velocidade de Movimento dos aliados próximos em por 5,0 s."
+    },
+    "331703": {
+      "1": "Usar Aura da Rapidez reduz a recarga das habilidades de aura em 3 s.",
+      "2": "Usar Aura da Rapidez reduz a recarga das habilidades de aura em 3 s.",
+      "3": "Usar Aura da Rapidez reduz a recarga das habilidades de aura em 3 s.",
+      "4": "Usar Aura da Rapidez reduz a recarga das habilidades de aura em 3 s.",
+      "5": "Usar Aura da Rapidez reduz a recarga das habilidades de aura em 3 s."
+    },
+    "336101": {
+      "1": "Ao acertar o golpe final de um ataque básico, aumenta a Cura em 2,0% por 12,0 s. Este efeito acumula até 5 vezes.",
+      "2": "Ao acertar o golpe final de um ataque básico, aumenta a Cura em 3,0% por 12,0 s. Este efeito acumula até 5 vezes.",
+      "3": "Ao acertar o golpe final de um ataque básico, aumenta a Cura em 4,0% por 12,0 s. Este efeito acumula até 5 vezes.",
+      "4": "Ao acertar o golpe final de um ataque básico, aumenta a Cura em 5,0% por 12,0 s. Este efeito acumula até 5 vezes.",
+      "5": "Ao acertar o golpe final de um ataque básico, aumenta a Cura em 6,0% por 12,0 s. Este efeito acumula até 5 vezes."
+    },
+    "336201": {
+      "1": "Ao recuperar PV, aumenta a Sabedoria em 0,3% por 5,0 s. Este efeito acumula até 10 vezes.",
+      "2": "Ao recuperar PV, aumenta a Sabedoria em 0,5% por 5,0 s. Este efeito acumula até 10 vezes.",
+      "3": "Ao recuperar PV, aumenta a Sabedoria em 0,8% por 5,0 s. Este efeito acumula até 10 vezes.",
+      "4": "Ao recuperar PV, aumenta a Sabedoria em 1,0% por 5,0 s. Este efeito acumula até 10 vezes.",
+      "5": "Ao recuperar PV, aumenta a Sabedoria em 1,3% por 5,0 s. Este efeito acumula até 10 vezes."
+    },
+    "336301": {
+      "1": "Ao curar um aliado com menos de 50% dos PV, restaura PV adicionais equivalentes a 80,0% da Cura.",
+      "2": "Ao curar um aliado com menos de 50% dos PV, restaura PV adicionais equivalentes a 100,0% da Cura.",
+      "3": "Ao curar um aliado com menos de 50% dos PV, restaura PV adicionais equivalentes a 120,0% da Cura.",
+      "4": "Ao curar um aliado com menos de 50% dos PV, restaura PV adicionais equivalentes a 140,0% da Cura.",
+      "5": "Ao curar um aliado com menos de 50% dos PV, restaura PV adicionais equivalentes a 160,0% da Cura."
+    },
+    "336401": {
+      "1": "Reduz o custo de Mana das auras em .",
+      "2": "Reduz o custo de Mana das auras em .",
+      "3": "Reduz o custo de Mana das auras em .",
+      "4": "Reduz o custo de Mana das auras em .",
+      "5": "Reduz o custo de Mana das auras em ."
+    },
+    "336501": {
+      "1": "Recupera Mana ao causar dano a um inimigo.",
+      "2": "Recupera Mana ao causar dano a um inimigo.",
+      "3": "Recupera Mana ao causar dano a um inimigo.",
+      "4": "Recupera Mana ao causar dano a um inimigo.",
+      "5": "Recupera Mana ao causar dano a um inimigo."
+    },
+    "336601": {
+      "1": "Aumenta a eficácia das barreiras em 50% da Cura ao bloquear um ataque.",
+      "2": "Aumenta a eficácia das barreiras em 100% da Cura ao bloquear um ataque.",
+      "3": "Aumenta a eficácia das barreiras em 150% da Cura ao bloquear um ataque.",
+      "4": "Aumenta a eficácia das barreiras em 200% da Cura ao bloquear um ataque.",
+      "5": "Aumenta a eficácia das barreiras em 250% da Cura ao bloquear um ataque."
+    },
+    "337001": {
+      "1": "Ao trocar para a maça, recupera os PV dos aliados próximos em uma quantidade equivalente a 150,0% da Cura."
+    },
+    "337101": {
+      "1": "Aumenta a eficácia dos [Glifos]."
+    },
+    "337201": {
+      "1": "Aumenta o raio das auras."
+    },
     "410301": "Ao ativar [Canhão de Vidro], causa 10,0% mais dano, mas também recebe 20,0% mais dano.",
     "411101": "Lança uma lança de gelo, causando dano aos inimigos em linha reta. Há 30% de chance de infligir [Queimadura de Gelo], que reduz a Velocidade de Movimento. Acertar inimigos afetados por [Queimadura de Gelo] com Ice Spear ativa [Congelamento] com 20% de chance. Esse efeito imobiliza o alvo.",
+    "411102": {
+      "1": "A lança explode, causando 50,0% de dano adicional aos inimigos dentro do alcance. Tem 100% de chance de infligir [Congelamento].",
+      "2": "A lança explode, causando 50,0% de dano adicional aos inimigos dentro do alcance. Tem 100% de chance de infligir [Congelamento].",
+      "3": "A lança explode, causando 50,0% de dano adicional aos inimigos dentro do alcance. Tem 100% de chance de infligir [Congelamento].",
+      "4": "A lança explode, causando 50,0% de dano adicional aos inimigos dentro do alcance. Tem 100% de chance de infligir [Congelamento].",
+      "5": "A lança explode, causando 50,0% de dano adicional aos inimigos dentro do alcance. Tem 100% de chance de infligir [Congelamento]."
+    },
+    "411103": {
+      "1": "Reduz o custo de Mana de Lança de Gelo.",
+      "2": "Reduz o custo de Mana de Lança de Gelo.",
+      "3": "Reduz o custo de Mana de Lança de Gelo.",
+      "4": "Reduz o custo de Mana de Lança de Gelo.",
+      "5": "Reduz o custo de Mana de Lança de Gelo."
+    },
     "411201": "Arremessa uma bola flamejante, causando dano a até 3 inimigos. A cada conjuração consecutiva, tanto o dano quanto o custo de Mana aumentam, acumulando até 8 vezes. O efeito de acúmulo é reiniciado após 4 s.",
+    "411202": {
+      "1": "Ao acertar um Golpe Crítico, aumenta o Dano Crítico em 8,0% se o inimigo estiver sob o efeito de [Imolação]. Este efeito acumula até 5 vezes.",
+      "2": "Ao acertar um Golpe Crítico, aumenta o Dano Crítico em 8,0% se o inimigo estiver sob o efeito de [Imolação]. Este efeito acumula até 5 vezes.",
+      "3": "Ao acertar um Golpe Crítico, aumenta o Dano Crítico em 8,0% se o inimigo estiver sob o efeito de [Imolação]. Este efeito acumula até 5 vezes.",
+      "4": "Ao acertar um Golpe Crítico, aumenta o Dano Crítico em 8,0% se o inimigo estiver sob o efeito de [Imolação]. Este efeito acumula até 5 vezes.",
+      "5": "Ao acertar um Golpe Crítico, aumenta o Dano Crítico em 8,0% se o inimigo estiver sob o efeito de [Imolação]. Este efeito acumula até 5 vezes."
+    },
+    "411203": {
+      "1": "Ao acertar um Golpe Crítico, causa dano adicional e reduz a recarga das habilidades de Fogo em 1 s.",
+      "2": "Ao acertar um Golpe Crítico, causa dano adicional e reduz a recarga das habilidades de Fogo em 1 s.",
+      "3": "Ao acertar um Golpe Crítico, causa dano adicional e reduz a recarga das habilidades de Fogo em 1 s.",
+      "4": "Ao acertar um Golpe Crítico, causa dano adicional e reduz a recarga das habilidades de Fogo em 1 s.",
+      "5": "Ao acertar um Golpe Crítico, causa dano adicional e reduz a recarga das habilidades de Fogo em 1 s."
+    },
     "411301": "Causa dano de Gelo aos inimigos dentro do alcance. Também causa dano adicional aos inimigos afetados por [Queimadura de Gelo]. Causa dano adicional aos inimigos sob [Congelamento].",
+    "411302": {
+      "1": "Reduz a Velocidade de Movimento dos inimigos dentro do Domínio Glacial em 15%.",
+      "2": "Reduz a Velocidade de Movimento dos inimigos dentro do Domínio Glacial em 15%.",
+      "3": "Reduz a Velocidade de Movimento dos inimigos dentro do Domínio Glacial em 15%.",
+      "4": "Reduz a Velocidade de Movimento dos inimigos dentro do Domínio Glacial em 15%.",
+      "5": "Reduz a Velocidade de Movimento dos inimigos dentro do Domínio Glacial em 15%."
+    },
+    "411303": {
+      "1": "Recupera 5 de Mana ao atacar um inimigo [Congelado].",
+      "2": "Recupera 5 de Mana ao atacar um inimigo [Congelado].",
+      "3": "Recupera 5 de Mana ao atacar um inimigo [Congelado].",
+      "4": "Recupera 5 de Mana ao atacar um inimigo [Congelado].",
+      "5": "Recupera 5 de Mana ao atacar um inimigo [Congelado]."
+    },
+    "411401": {
+      "1": "Incendeia a área designada, causando dano e infligindo [Imolação], que causa 20,0% de dano por segundo durante 10 s.",
+      "2": "Incendeia a área designada, causando dano e infligindo [Imolação], que causa 20,0% de dano por segundo durante 10 s.",
+      "3": "Incendeia a área designada, causando dano e infligindo [Imolação], que causa 20,0% de dano por segundo durante 10 s.",
+      "4": "Incendeia a área designada, causando dano e infligindo [Imolação], que causa 20,0% de dano por segundo durante 10 s.",
+      "5": "Incendeia a área designada, causando dano e infligindo [Imolação], que causa 20,0% de dano por segundo durante 10 s."
+    },
+    "411402": {
+      "1": "Reduz em 20,0% a Resistência a Crítico dos inimigos afetados por [Imolação].",
+      "2": "Reduz em 20,0% a Resistência a Crítico dos inimigos afetados por [Imolação].",
+      "3": "Reduz em 20,0% a Resistência a Crítico dos inimigos afetados por [Imolação].",
+      "4": "Reduz em 20,0% a Resistência a Crítico dos inimigos afetados por [Imolação].",
+      "5": "Reduz em 20,0% a Resistência a Crítico dos inimigos afetados por [Imolação]."
+    },
+    "411403": {
+      "1": "Inflige [Repulsão] ao acertar Imolação.",
+      "2": "Inflige [Repulsão] ao acertar Imolação.",
+      "3": "Inflige [Repulsão] ao acertar Imolação.",
+      "4": "Inflige [Repulsão] ao acertar Imolação.",
+      "5": "Inflige [Repulsão] ao acertar Imolação."
+    },
+    "411501": {
+      "1": "Causa dano aos inimigos à frente, com 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar uma Rajada Gélida em um inimigo que já esteja sob [Congelamento] tem 30% de chance de infligir [Congelamento Total].",
+      "2": "Causa dano aos inimigos à frente, com 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar uma Rajada Gélida em um inimigo que já esteja sob [Congelamento] tem 30% de chance de infligir [Congelamento Total].",
+      "3": "Causa dano aos inimigos à frente, com 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar uma Rajada Gélida em um inimigo que já esteja sob [Congelamento] tem 30% de chance de infligir [Congelamento Total].",
+      "4": "Causa dano aos inimigos à frente, com 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar uma Rajada Gélida em um inimigo que já esteja sob [Congelamento] tem 30% de chance de infligir [Congelamento Total].",
+      "5": "Causa dano aos inimigos à frente, com 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar uma Rajada Gélida em um inimigo que já esteja sob [Congelamento] tem 30% de chance de infligir [Congelamento Total]."
+    },
+    "411502": {
+      "1": "Inflige [Repulsão] aos inimigos afetados por [Congelamento Total].",
+      "2": "Inflige [Repulsão] aos inimigos afetados por [Congelamento Total].",
+      "3": "Inflige [Repulsão] aos inimigos afetados por [Congelamento Total].",
+      "4": "Inflige [Repulsão] aos inimigos afetados por [Congelamento Total].",
+      "5": "Inflige [Repulsão] aos inimigos afetados por [Congelamento Total]."
+    },
+    "411503": {
+      "1": "Após usar Rajada Gélida, a próxima esquiva não consome Vigor.",
+      "2": "Após usar Rajada Gélida, a próxima esquiva não consome Vigor.",
+      "3": "Após usar Rajada Gélida, a próxima esquiva não consome Vigor.",
+      "4": "Após usar Rajada Gélida, a próxima esquiva não consome Vigor.",
+      "5": "Após usar Rajada Gélida, a próxima esquiva não consome Vigor."
+    },
+    "411601": {
+      "1": "Cria um escudo flamejante que causa 4115010,0% de dano por segundo aos inimigos próximos durante 12,0 s.",
+      "2": "Cria um escudo flamejante que causa 4115010,0% de dano por segundo aos inimigos próximos durante 12,0 s.",
+      "3": "Cria um escudo flamejante que causa 4115010,0% de dano por segundo aos inimigos próximos durante 12,0 s.",
+      "4": "Cria um escudo flamejante que causa 4115010,0% de dano por segundo aos inimigos próximos durante 12,0 s.",
+      "5": "Cria um escudo flamejante que causa 4115010,0% de dano por segundo aos inimigos próximos durante 12,0 s."
+    },
+    "411602": {
+      "1": "Aumenta a Taxa de Crítico em 20,0% enquanto Escudo Flamejante estiver ativo.",
+      "2": "Aumenta a Taxa de Crítico em 20,0% enquanto Escudo Flamejante estiver ativo.",
+      "3": "Aumenta a Taxa de Crítico em 20,0% enquanto Escudo Flamejante estiver ativo.",
+      "4": "Aumenta a Taxa de Crítico em 20,0% enquanto Escudo Flamejante estiver ativo.",
+      "5": "Aumenta a Taxa de Crítico em 20,0% enquanto Escudo Flamejante estiver ativo."
+    },
+    "411603": {
+      "1": "Aumenta a duração de Escudo Flamejante para 15,0 s. Além disso, reduz a Ameaça pela metade enquanto o escudo estiver ativo.",
+      "2": "Aumenta a duração de Escudo Flamejante para 15,0 s. Além disso, reduz a Ameaça pela metade enquanto o escudo estiver ativo.",
+      "3": "Aumenta a duração de Escudo Flamejante para 15,0 s. Além disso, reduz a Ameaça pela metade enquanto o escudo estiver ativo.",
+      "4": "Aumenta a duração de Escudo Flamejante para 15,0 s. Além disso, reduz a Ameaça pela metade enquanto o escudo estiver ativo.",
+      "5": "Aumenta a duração de Escudo Flamejante para 15,0 s. Além disso, reduz a Ameaça pela metade enquanto o escudo estiver ativo."
+    },
+    "411701": {
+      "1": "Invoca fragmentos de gelo que, a cada impacto, causam dano aos inimigos na área designada. Há 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar inimigos sob [Congelamento] com Chuva de Estalactites ativa [Congelamento Total] com 30% de chance. Esse efeito imobiliza o alvo.\nAtaca um total de 9 vezes, consumindo 4 de Mana a cada golpe.",
+      "2": "Invoca fragmentos de gelo que, a cada impacto, causam dano aos inimigos na área designada. Há 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar inimigos sob [Congelamento] com Chuva de Estalactites ativa [Congelamento Total] com 30% de chance. Esse efeito imobiliza o alvo.\nAtaca um total de 9 vezes, consumindo 4 de Mana a cada golpe.",
+      "3": "Invoca fragmentos de gelo que, a cada impacto, causam dano aos inimigos na área designada. Há 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar inimigos sob [Congelamento] com Chuva de Estalactites ativa [Congelamento Total] com 30% de chance. Esse efeito imobiliza o alvo.\nAtaca um total de 9 vezes, consumindo 4 de Mana a cada golpe.",
+      "4": "Invoca fragmentos de gelo que, a cada impacto, causam dano aos inimigos na área designada. Há 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar inimigos sob [Congelamento] com Chuva de Estalactites ativa [Congelamento Total] com 30% de chance. Esse efeito imobiliza o alvo.\nAtaca um total de 9 vezes, consumindo 4 de Mana a cada golpe.",
+      "5": "Invoca fragmentos de gelo que, a cada impacto, causam dano aos inimigos na área designada. Há 30% de chance de infligir [Congelamento], que reduz a Velocidade de Movimento.\nAcertar inimigos sob [Congelamento] com Chuva de Estalactites ativa [Congelamento Total] com 30% de chance. Esse efeito imobiliza o alvo.\nAtaca um total de 9 vezes, consumindo 4 de Mana a cada golpe."
+    },
+    "411702": {
+      "1": "Reduz a recarga de Chuva de Estalactites.",
+      "2": "Reduz a recarga de Chuva de Estalactites.",
+      "3": "Reduz a recarga de Chuva de Estalactites.",
+      "4": "Reduz a recarga de Chuva de Estalactites.",
+      "5": "Reduz a recarga de Chuva de Estalactites."
+    },
+    "411703": {
+      "1": "Ao acertar inimigos [Congelados] com Chuva de Estalactites, inflige [Resfriamento] por 8 s.\n[Resfriamento] causa 20,0% de dano por segundo e reduz a Velocidade de Movimento em 15%.",
+      "2": "Ao acertar inimigos [Congelados] com Chuva de Estalactites, inflige [Resfriamento] por 8 s.\n[Resfriamento] causa 20,0% de dano por segundo e reduz a Velocidade de Movimento em 15%.",
+      "3": "Ao acertar inimigos [Congelados] com Chuva de Estalactites, inflige [Resfriamento] por 8 s.\n[Resfriamento] causa 20,0% de dano por segundo e reduz a Velocidade de Movimento em 15%.",
+      "4": "Ao acertar inimigos [Congelados] com Chuva de Estalactites, inflige [Resfriamento] por 8 s.\n[Resfriamento] causa 20,0% de dano por segundo e reduz a Velocidade de Movimento em 15%.",
+      "5": "Ao acertar inimigos [Congelados] com Chuva de Estalactites, inflige [Resfriamento] por 8 s.\n[Resfriamento] causa 20,0% de dano por segundo e reduz a Velocidade de Movimento em 15%."
+    },
+    "411801": {
+      "1": "Invoca um meteoro que causa dano. Inflige [Derrubada] aos inimigos afetados por [Imolação]. Cada impacto concede 50% de chance de obter Mana ilimitada por 10 s.",
+      "2": "Invoca um meteoro que causa dano. Inflige [Derrubada] aos inimigos afetados por [Imolação]. Cada impacto concede 50% de chance de obter Mana ilimitada por 10 s.",
+      "3": "Invoca um meteoro que causa dano. Inflige [Derrubada] aos inimigos afetados por [Imolação]. Cada impacto concede 50% de chance de obter Mana ilimitada por 10 s.",
+      "4": "Invoca um meteoro que causa dano. Inflige [Derrubada] aos inimigos afetados por [Imolação]. Cada impacto concede 50% de chance de obter Mana ilimitada por 10 s.",
+      "5": "Invoca um meteoro que causa dano. Inflige [Derrubada] aos inimigos afetados por [Imolação]. Cada impacto concede 50% de chance de obter Mana ilimitada por 10 s."
+    },
+    "411802": {
+      "1": "Após o impacto inicial, o meteoro explode, causando 95,0% de dano adicional.",
+      "2": "Após o impacto inicial, o meteoro explode, causando 95,0% de dano adicional.",
+      "3": "Após o impacto inicial, o meteoro explode, causando 95,0% de dano adicional.",
+      "4": "Após o impacto inicial, o meteoro explode, causando 95,0% de dano adicional.",
+      "5": "Após o impacto inicial, o meteoro explode, causando 95,0% de dano adicional."
+    },
+    "411803": {
+      "1": "O segundo ataque do Meteoro lança o inimigo ao ar e inflige [Derrubada].",
+      "2": "O segundo ataque do Meteoro lança o inimigo ao ar e inflige [Derrubada].",
+      "3": "O segundo ataque do Meteoro lança o inimigo ao ar e inflige [Derrubada].",
+      "4": "O segundo ataque do Meteoro lança o inimigo ao ar e inflige [Derrubada].",
+      "5": "O segundo ataque do Meteoro lança o inimigo ao ar e inflige [Derrubada]."
+    },
+    "416101": {
+      "1": "A cada cinco usos de habilidade, a próxima habilidade causa dano aumentado.",
+      "2": "A cada cinco usos de habilidade, a próxima habilidade causa dano aumentado.",
+      "3": "A cada cinco usos de habilidade, a próxima habilidade causa dano aumentado.",
+      "4": "A cada cinco usos de habilidade, a próxima habilidade causa dano aumentado.",
+      "5": "A cada cinco usos de habilidade, a próxima habilidade causa dano aumentado."
+    },
+    "416201": {
+      "1": "Recupera Mana a cada 3 ataques básicos acertados.",
+      "2": "Recupera Mana a cada 3 ataques básicos acertados.",
+      "3": "Recupera Mana a cada 3 ataques básicos acertados.",
+      "4": "Recupera Mana a cada 3 ataques básicos acertados.",
+      "5": "Recupera Mana a cada 3 ataques básicos acertados."
+    },
+    "416301": {
+      "1": "Os ataques básicos causam dano adicional.",
+      "2": "Os ataques básicos causam dano adicional.",
+      "3": "Os ataques básicos causam dano adicional.",
+      "4": "Os ataques básicos causam dano adicional.",
+      "5": "Os ataques básicos causam dano adicional."
+    },
+    "416401": {
+      "1": "Ao acertar 3 ataques básicos, reduz a recarga de todas as habilidades de cajado em 1 s.",
+      "2": "Ao acertar 3 ataques básicos, reduz a recarga de todas as habilidades de cajado em 1,2 s.",
+      "3": "Ao acertar 3 ataques básicos, reduz a recarga de todas as habilidades de cajado em 1,4 s.",
+      "4": "Ao acertar 3 ataques básicos, reduz a recarga de todas as habilidades de cajado em 1,6 s.",
+      "5": "Ao acertar 3 ataques básicos, reduz a recarga de todas as habilidades de cajado em 1,8 s."
+    },
     "420301": "Concede [Mística] se todos os ataques acertarem como acertos críticos. Mística: aumenta o Intelecto em 1,0%. Usar Mystic Power recupera 5 de Mana. Dura 12 s e acumula até 5 vezes.",
     "421101": "Lança uma flecha arcana contra um inimigo distante, causando dano.",
     "421201": "Projeta um feixe em linha reta, atingindo até 8 vezes. Cada acerto consome 5 de Mana e causa dano.",
     "421301": "Recupera HP equivalente a de Cura por segundo durante 15 s. Cada acerto de ataque básico recupera Mana; esse efeito de recuperação de Mana é ativado uma vez a cada 3 s.",
+    "426301": {
+      "1": "Os ataques básicos causam dano adicional.",
+      "2": "Os ataques básicos causam dano adicional.",
+      "3": "Os ataques básicos causam dano adicional.",
+      "4": "Os ataques básicos causam dano adicional.",
+      "5": "Os ataques básicos causam dano adicional."
+    },
     "430301": "Cria brevemente uma barreira mágica com durabilidade equivalente a 500% do seu Intelecto.",
     "431101": "Causa dano a um inimigo e reduz sua Defesa Mágica em por acúmulo. Acumula até 3 vezes.",
     "431201": "Causa dano a um inimigo e reduz sua Cura Recebida em 15% por acúmulo. Acumula até 3 vezes.",
     "431301": "Aumenta o Intelecto seu e dos aliados próximos em .",
+    "436301": {
+      "1": "Os ataques básicos causam dano adicional.",
+      "2": "Os ataques básicos causam dano adicional.",
+      "3": "Os ataques básicos causam dano adicional.",
+      "4": "Os ataques básicos causam dano adicional.",
+      "5": "Os ataques básicos causam dano adicional."
+    },
     "510401": "Consome Vigor para gerar Fúria e recuperar HP. Consome acúmulos de [Sede de Sangue] para recuperar HP adicional. A quantidade de HP recuperada varia conforme o número de acúmulos de [Sede de Sangue]. 1 acúmulo: + 2 acúmulos: + 3 acúmulos: + 4 acúmulos: + 5 acúmulos: +",
     "511001": "Executa um amplo golpe cruzado, causando um total de 191,2% de dano e concedendo [Sede de Sangue]. [Sede de Sangue]: recupera 0,5% de HP ao longo de 12,0 s e aumenta o Ataque em 10,0%. Acumula até 5 vezes.",
     "511101": "Causa 144,0% de dano e puxa o inimigo.",
@@ -1209,9 +1526,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 390,
+    "translatedUniqueDescriptions": 455,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 322,
+    "translatedEntries": 369,
     "totalEntries": 612
   }
 }
