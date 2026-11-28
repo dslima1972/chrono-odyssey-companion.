@@ -166,15 +166,152 @@
     "131101": "Executa um ataque giratório, causando 171,3% de dano aos inimigos próximos. Cada acerto concede um efeito de Aumento de Ameaça por 15,0 s. Esse efeito acumula até 6 vezes. É possível executar um segundo ataque sem consumir Fúria.",
     "131201": "Executa uma sequência de quatro golpes, causando 149,6% de dano. Cada acerto concede um efeito de Redução de Ameaça por 15,0 s. Esse efeito acumula até 10 vezes.",
     "131301": "Causa 108,4% de dano a um inimigo e inflige [Repulsão] ao executar um contra-ataque, gerando 20 de Fúria.",
+    "136101": {
+      "2": "Aumenta o Ataque em 15,0% por 10,0 s ao acertar o golpe final de um ataque básico.",
+      "3": "Aumenta o Ataque em 20,0% por 10,0 s ao acertar o golpe final de um ataque básico."
+    },
+    "136201": {
+      "1": "Após usar uma habilidade, reduz o dano recebido em 15,0% por 5,0 s.",
+      "2": "Após usar uma habilidade, reduz o dano recebido em 22,5% por 5,0 s.",
+      "3": "Após usar uma habilidade, reduz o dano recebido em 30,0% por 5,0 s."
+    },
     "136301": {
       "1": "Aumenta o dano dos ataques básicos em 10%.",
       "2": "Aumenta o dano dos ataques básicos em 20%.",
       "3": "Aumenta o dano dos ataques básicos em 30%."
     },
+    "136401": {
+      "1": "Reduz o tempo de recarga das habilidades de lâminas duplas em 2 s ao bloquear um ataque.",
+      "2": "Reduz o tempo de recarga das habilidades de lâminas duplas em 3 s ao bloquear um ataque.",
+      "3": "Reduz o tempo de recarga das habilidades de lâminas duplas em 4 s ao bloquear um ataque."
+    },
+    "136501": {
+      "1": "Inflige [Choque] com 40% de chance ao acertar o golpe final de um ataque básico. [Choque]: ao ser atingido, há 10,0% de chance de provocar um raio, causando 35,0% de dano adicional e reduzindo a Resistência a Desequilíbrio em 10%. Dura 15,0 s. A chance de provocar um raio aumenta em 1,0% por acúmulo, e a Resistência a Desequilíbrio é reduzida adicionalmente em 0,1% por acúmulo. Este efeito acumula até 99 vezes.",
+      "2": "Inflige [Choque] com 50% de chance ao acertar o golpe final de um ataque básico. [Choque]: ao ser atingido, há 10,0% de chance de provocar um raio, causando 35,0% de dano adicional e reduzindo a Resistência a Desequilíbrio em 10%. Dura 15,0 s. A chance de provocar um raio aumenta em 1,0% por acúmulo, e a Resistência a Desequilíbrio é reduzida adicionalmente em 0,1% por acúmulo. Este efeito acumula até 99 vezes.",
+      "3": "Inflige [Choque] com 60% de chance ao acertar o golpe final de um ataque básico. [Choque]: ao ser atingido, há 10,0% de chance de provocar um raio, causando 35,0% de dano adicional e reduzindo a Resistência a Desequilíbrio em 10%. Dura 15,0 s. A chance de provocar um raio aumenta em 1,0% por acúmulo, e a Resistência a Desequilíbrio é reduzida adicionalmente em 0,1% por acúmulo. Este efeito acumula até 99 vezes."
+    },
+    "136601": {
+      "1": "Causa 40,0% de dano adicional a inimigos afetados por [Choque]. Este efeito é ativado uma vez por tempo de recarga.",
+      "2": "Causa 60,0% de dano adicional a inimigos afetados por [Choque]. Este efeito é ativado uma vez por tempo de recarga.",
+      "3": "Causa 80,0% de dano adicional a inimigos afetados por [Choque]. Este efeito é ativado uma vez por tempo de recarga."
+    },
+    "136701": {
+      "1": "Ao trocar para as lâminas duplas, gera 50 de Fúria."
+    },
+    "136801": {
+      "1": "Aumenta o dano de Acertos Críticos em 100,0%."
+    },
+    "136901": {
+      "1": "Recupera 3,0% de HP ao acertar um Acerto Crítico."
+    },
     "210201": "Pressione o botão de movimento especial para mirar e use o botão de ataque básico para disparar uma flecha. Manter o botão de movimento especial pressionado aumenta gradualmente o nível de carga, ampliando o alcance e o dano do ataque.\n\nDiferentes efeitos podem ser ativados conforme a flecha equipada. No nível de carga 1, [Queimadura], [Resfriamento] e [Veneno] são aplicados com 50% de chance. Nos níveis 2 e 3, a chance aumenta para 100%. No nível 3, há 50% de chance de aplicar um segundo acúmulo.\n\n[Flecha de Impacto]: causa de 114,5% a 200,4% de dano.\n[Flecha Flamejante]: causa de 91,6% a 144,7% de dano e inflige [Queimadura], causando 25,0% de dano a cada 2 s por 8,0 s. Acumula até 5 vezes.\n[Flecha Congelante]: causa de 100,7% a 172,0% de dano e inflige [Resfriamento], reduzindo a Velocidade de Movimento em 4% por 24,0 s. Acumula até 3 vezes. No máximo de acúmulos, inflige [Congelamento], causando dano e congelando o inimigo por s.\n[Flecha Venenosa]: causa de 97,4% a 162,2% de dano e inflige [Veneno], causando 11,0% de dano a cada 2 s por 15,0 s. Além disso, reduz a Cura Recebida pelo inimigo em . Acumula até 5 vezes.\n[Flecha Explosiva]: causa de 52,0% a 91,1% de dano e fixa uma flecha detonante no inimigo. A flecha explode após 3 s, causando de 63,0% a 141,7% de dano adicional aos inimigos dentro do raio da explosão. Acumula até 3 vezes.",
     "211101": "Ativa\n\nDispara uma flecha luminosa, causando 164,5% de dano.",
+    "211102": {
+      "1": "Aprimoramento\n\nAumenta o dano de Radiant Arrow para 256,6% ao atacar inimigos Atordoados."
+    },
+    "211103": {
+      "1": "Aprimoramento\n\nAumenta o alcance de ataque de Radiant Arrow em 5 m."
+    },
     "211201": "Ativa\n\nDispara uma flecha veloz, causando 113,9% de dano.",
+    "211202": {
+      "1": "Aprimoramento\n\nRecupera 20 de Vigor ao acertar Swift Shot como Acerto Crítico."
+    },
+    "211203": {
+      "1": "Aprimoramento\n\nO dano de Swift Shot aumenta conforme o número de efeitos negativos específicos infligidos ao inimigo. O tipo de flecha determina qual efeito influencia o aumento de dano.\n[Flecha Congelante]: aumenta o dano em 10,4% para cada acúmulo de [Resfriamento] aplicado ao inimigo.\n[Flecha Flamejante]: aumenta o dano em 10,4% para cada acúmulo de [Queimadura] aplicado ao inimigo.\n[Flecha Venenosa]: aumenta o dano em 10,4% para cada acúmulo de [Veneno] aplicado ao inimigo.\n[Flecha Explosiva]: aumenta o dano em 10,4% para cada acúmulo de [Queimadura] aplicado ao inimigo.\n[Flecha de Impacto]: aumenta o dano em 10,4% para cada acúmulo de [Resfriamento] aplicado ao inimigo."
+    },
     "211301": "Ativa\n\nCausa 161,5% de dano a um único inimigo e inflige [Atordoamento] por 2,5 s. Recebe [Super Armadura] durante o uso desta habilidade.",
+    "211302": {
+      "1": "Aprimoramento\n\nCausa 315,0% de dano adicional ao atacar inimigos com 50% ou mais de HP."
+    },
+    "211303": {
+      "1": "Aprimoramento\n\nCharged Shot recebe penetração, causando dano a todos os inimigos em sua trajetória."
+    },
+    "211401": {
+      "1": "Ataque ativo\n\nConsome uma flecha para disparar dois tiros consecutivos, causando dano a um inimigo. Os efeitos variam conforme o tipo de flecha.\n[Double Tap - Congelante]: causa 122,3% de dano e inflige [Resfriamento].\n[Double Tap - Flamejante]: causa 122,3% de dano e inflige [Queimadura].\n[Double Tap - Venenosa]: causa 122,3% de dano e inflige [Veneno].\n[Double Tap - Explosiva]: causa 122,3% de dano e inflige [Queimadura].\n[Double Tap - Impacto]: causa 122,3% de dano e inflige [Resfriamento].",
+      "2": "Ataque ativo\n\nConsome uma flecha para disparar dois tiros consecutivos, causando dano a um inimigo. Os efeitos variam conforme o tipo de flecha.\n[Double Tap - Congelante]: causa 140,6% de dano e inflige [Resfriamento].\n[Double Tap - Flamejante]: causa 140,6% de dano e inflige [Queimadura].\n[Double Tap - Venenosa]: causa 140,6% de dano e inflige [Veneno].\n[Double Tap - Explosiva]: causa 140,6% de dano e inflige [Queimadura].\n[Double Tap - Impacto]: causa 140,6% de dano e inflige [Resfriamento].",
+      "3": "Ataque ativo\n\nConsome uma flecha para disparar dois tiros consecutivos, causando dano a um inimigo. Os efeitos variam conforme o tipo de flecha.\n[Double Tap - Congelante]: causa 159,0% de dano e inflige [Resfriamento].\n[Double Tap - Flamejante]: causa 159,0% de dano e inflige [Queimadura].\n[Double Tap - Venenosa]: causa 159,0% de dano e inflige [Veneno].\n[Double Tap - Explosiva]: causa 159,0% de dano e inflige [Queimadura].\n[Double Tap - Impacto]: causa 159,0% de dano e inflige [Resfriamento]."
+    },
+    "211402": {
+      "1": "Aprimoramento\n\nRecupera 50 de Vigor e inflige [Repulsão] ao acertar Double Tap."
+    },
+    "211403": {
+      "1": "Aprimoramento\n\nAltera o tipo de efeito negativo aplicado ao alvo ao acertar Double Tap. O tipo de flecha determina o novo efeito.\n[Double Tap - Congelante]: converte todos os acúmulos de [Veneno] em [Resfriamento] e aplica um acúmulo adicional de [Resfriamento].\n[Double Tap - Flamejante]: converte todos os acúmulos de [Resfriamento] em [Queimadura] e aplica um acúmulo adicional de [Queimadura].\n[Double Tap - Venenosa]: converte todos os acúmulos de [Queimadura] em [Veneno] e aplica um acúmulo adicional de [Veneno].\n[Double Tap - Explosiva]: converte todos os acúmulos de [Resfriamento] em [Queimadura] e aplica um acúmulo adicional de [Queimadura].\n[Double Tap - Impacto]: converte todos os acúmulos de [Veneno] em [Resfriamento] e aplica um acúmulo adicional de [Resfriamento]."
+    },
+    "211501": {
+      "1": "Ataque ativo\n\nCausa 129,5% de dano aos inimigos em um cone. Também inflige [Repulsão] aos inimigos em até 5 m.",
+      "2": "Ataque ativo\n\nCausa 148,9% de dano aos inimigos em um cone. Também inflige [Repulsão] aos inimigos em até 5 m.",
+      "3": "Ataque ativo\n\nCausa 168,4% de dano aos inimigos em um cone. Também inflige [Repulsão] aos inimigos em até 5 m."
+    },
+    "211502": {
+      "1": "Aprimoramento\n\nRecupera 50 de Vigor ao acertar Fan Shot."
+    },
+    "211503": {
+      "1": "Aprimoramento\n\nApós usar Fan Shot, aumenta o dano da próxima habilidade ativa em 80,0% por 5,0 s."
+    },
+    "211601": {
+      "1": "Ataque ativo em área\n\nConsome uma flecha para disparar uma saraivada em uma área designada, causando dano aos inimigos e aplicando efeitos conforme o tipo de flecha.\n[Curved Shot - Congelante]: dispara flechas na área designada, causando 116,4% de dano e infligindo [Resfriamento].\n[Curved Shot - Flamejante]: dispara flechas na área designada, causando 116,4% de dano e infligindo [Queimadura].\n[Curved Shot - Venenosa]: dispara flechas na área designada, causando 116,4% de dano e infligindo [Veneno].\n[Curved Shot - Explosiva]: dispara flechas na área designada, causando 116,4% de dano e infligindo [Queimadura].\n[Curved Shot - Impacto]: dispara flechas na área designada, causando 116,4% de dano e infligindo [Resfriamento].",
+      "2": "Ataque ativo em área\n\nConsome uma flecha para disparar uma saraivada em uma área designada, causando dano aos inimigos e aplicando efeitos conforme o tipo de flecha.\n[Curved Shot - Congelante]: dispara flechas na área designada, causando 133,9% de dano e infligindo [Resfriamento].\n[Curved Shot - Flamejante]: dispara flechas na área designada, causando 133,9% de dano e infligindo [Queimadura].\n[Curved Shot - Venenosa]: dispara flechas na área designada, causando 133,9% de dano e infligindo [Veneno].\n[Curved Shot - Explosiva]: dispara flechas na área designada, causando 133,9% de dano e infligindo [Queimadura].\n[Curved Shot - Impacto]: dispara flechas na área designada, causando 133,9% de dano e infligindo [Resfriamento].",
+      "3": "Ataque ativo em área\n\nConsome uma flecha para disparar uma saraivada em uma área designada, causando dano aos inimigos e aplicando efeitos conforme o tipo de flecha.\n[Curved Shot - Congelante]: dispara flechas na área designada, causando 151,3% de dano e infligindo [Resfriamento].\n[Curved Shot - Flamejante]: dispara flechas na área designada, causando 151,3% de dano e infligindo [Queimadura].\n[Curved Shot - Venenosa]: dispara flechas na área designada, causando 151,3% de dano e infligindo [Veneno].\n[Curved Shot - Explosiva]: dispara flechas na área designada, causando 151,3% de dano e infligindo [Queimadura].\n[Curved Shot - Impacto]: dispara flechas na área designada, causando 151,3% de dano e infligindo [Resfriamento]."
+    },
+    "211602": {
+      "1": "Aprimoramento em área\n\nReabastece 2 flechas ao acertar Curved Shot como Acerto Crítico."
+    },
+    "211603": {
+      "1": "Aprimoramento em área\n\nCausa dano significativo conforme o tipo de efeito negativo infligido ao alvo e remove todos os acúmulos correspondentes ao acertar Curved Shot.\n[Curved Shot - Congelante]: aumenta o dano em 49,4% por acúmulo de [Resfriamento] e remove [Resfriamento].\n[Curved Shot - Flamejante]: aumenta o dano em 49,4% por acúmulo de [Queimadura] e remove [Queimadura].\n[Curved Shot - Venenosa]: aumenta o dano em 49,4% por acúmulo de [Veneno] e remove [Veneno].\n[Curved Shot - Explosiva]: aumenta o dano em 49,4% por acúmulo de [Queimadura] e remove [Queimadura].\n[Curved Shot - Impacto]: aumenta o dano em 49,4% por acúmulo de [Resfriamento] e remove [Resfriamento]."
+    },
+    "211701": {
+      "1": "Ataque ativo\n\nDispara uma flecha enquanto salta para trás, causando 173,9% de dano e infligindo [Repulsão].",
+      "2": "Ataque ativo\n\nDispara uma flecha enquanto salta para trás, causando 200,0% de dano e infligindo [Repulsão].",
+      "3": "Ataque ativo\n\nDispara uma flecha enquanto salta para trás, causando 226,1% de dano e infligindo [Repulsão]."
+    },
+    "211702": {
+      "1": "Aprimoramento\n\nAo acertar Retreating Shot, reduz o tempo de recarga de todas as habilidades de arco em 3 s."
+    },
+    "211703": {
+      "1": "Aprimoramento\n\nReabastece todas as flechas ao acertar Retreating Shot."
+    },
+    "211801": {
+      "1": "Ataque ativo em área\n\nConsome uma flecha para disparar uma saraivada em uma área designada, causando dano e aplicando efeitos adicionais conforme o tipo de flecha.\n[Arrow Shower - Congelante]: dispara flechas na área designada, causando um total de 244,4% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Resfriamento].\n[Arrow Shower - Flamejante]: dispara flechas na área designada, causando um total de 244,4% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Queimadura].\n[Arrow Shower - Venenosa]: dispara flechas na área designada, causando um total de 244,4% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Veneno].\n[Arrow Shower - Explosiva]: dispara flechas na área designada, causando um total de 244,4% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Queimadura].\n[Arrow Shower - Impacto]: dispara flechas na área designada, causando um total de 244,4% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Resfriamento].",
+      "2": "Ataque ativo em área\n\nConsome uma flecha para disparar uma saraivada em uma área designada, causando dano e aplicando efeitos adicionais conforme o tipo de flecha.\n[Arrow Shower - Congelante]: dispara flechas na área designada, causando um total de 281,1% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Resfriamento].\n[Arrow Shower - Flamejante]: dispara flechas na área designada, causando um total de 281,1% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Queimadura].\n[Arrow Shower - Venenosa]: dispara flechas na área designada, causando um total de 281,1% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Veneno].\n[Arrow Shower - Explosiva]: dispara flechas na área designada, causando um total de 281,1% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Queimadura].\n[Arrow Shower - Impacto]: dispara flechas na área designada, causando um total de 281,1% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Resfriamento].",
+      "3": "Ataque ativo em área\n\nConsome uma flecha para disparar uma saraivada em uma área designada, causando dano e aplicando efeitos adicionais conforme o tipo de flecha.\n[Arrow Shower - Congelante]: dispara flechas na área designada, causando um total de 317,7% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Resfriamento].\n[Arrow Shower - Flamejante]: dispara flechas na área designada, causando um total de 317,7% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Queimadura].\n[Arrow Shower - Venenosa]: dispara flechas na área designada, causando um total de 317,7% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Veneno].\n[Arrow Shower - Explosiva]: dispara flechas na área designada, causando um total de 317,7% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Queimadura].\n[Arrow Shower - Impacto]: dispara flechas na área designada, causando um total de 317,7% de dano em 4 acertos; cada acerto tem 25% de chance de infligir [Resfriamento]."
+    },
+    "211802": {
+      "1": "Aprimoramento em área\n\nCria uma zona no ponto de impacto de Arrow Shower, causando dano e aplicando efeitos conforme o tipo de flecha por 10 s.\n[Zona Congelante]: causa 26,0% de dano por segundo e reduz a Velocidade de Movimento dos inimigos em 30%.\n[Zona Flamejante]: causa 26,0% de dano por segundo e aumenta em 20,0% o dano recebido pelos inimigos.\n[Zona Venenosa]: causa 26,0% de dano por segundo.\n[Zona Explosiva]: causa 26,0% de dano por segundo e aumenta em 20,0% o dano recebido pelos inimigos.\n[Zona de Impacto]: causa 26,0% de dano por segundo e reduz a Velocidade de Movimento dos inimigos em 30%."
+    },
+    "211803": {
+      "1": "Aprimoramento em área\n\nAumenta o número total de acertos de Arrow Shower para 6.\n[Arrow Shower - Congelante]: dispara flechas na área designada, causando um total de 476,6% de dano em 6 acertos; cada acerto tem 25% de chance de infligir [Resfriamento].\n[Arrow Shower - Flamejante]: dispara flechas na área designada, causando um total de 476,6% de dano em 6 acertos; cada acerto tem 25% de chance de infligir [Queimadura].\n[Arrow Shower - Venenosa]: dispara flechas na área designada, causando um total de 476,6% de dano em 6 acertos; cada acerto tem 25% de chance de infligir [Veneno].\n[Arrow Shower - Explosiva]: dispara flechas na área designada, causando um total de 476,6% de dano em 6 acertos; cada acerto tem 25% de chance de infligir [Queimadura].\n[Arrow Shower - Impacto]: dispara flechas na área designada, causando um total de 476,6% de dano em 6 acertos; cada acerto tem 25% de chance de infligir [Resfriamento]."
+    },
+    "216101": {
+      "1": "Passiva\n\nAumenta o dano de disparos mirados em 30%."
+    },
+    "216201": {
+      "1": "Passiva\n\nAtaques básicos aumentam a Taxa de Crítico em 4,0% por 10,0 s. Acumula até 5 vezes.",
+      "2": "Passiva\n\nAtaques básicos aumentam a Taxa de Crítico em 5,0% por 10,0 s. Acumula até 5 vezes.",
+      "3": "Passiva\n\nAtaques básicos aumentam a Taxa de Crítico em 6,0% por 10,0 s. Acumula até 5 vezes."
+    },
+    "216301": {
+      "1": "Passiva\n\nReabastece uma flecha adicional a cada 10 s.",
+      "2": "Passiva\n\nReabastece uma flecha adicional a cada 9 s.",
+      "3": "Passiva\n\nReabastece uma flecha adicional a cada 8 s."
+    },
+    "216401": {
+      "1": "Passiva\n\nRecupera 20 de Vigor ao atacar um inimigo a até 5 m.",
+      "2": "Passiva\n\nRecupera 24 de Vigor ao atacar um inimigo a até 5 m.",
+      "3": "Passiva\n\nRecupera 30 de Vigor ao atacar um inimigo a até 5 m."
+    },
+    "216501": {
+      "1": "Passiva\n\nReduz a geração de Ameaça em 10% ao atacar inimigos a 15 m ou mais de distância.",
+      "2": "Passiva\n\nReduz a geração de Ameaça em 14% ao atacar inimigos a 15 m ou mais de distância.",
+      "3": "Passiva\n\nReduz a geração de Ameaça em 18% ao atacar inimigos a 15 m ou mais de distância."
+    },
+    "216601": {
+      "1": "Passiva\n\nAumenta a Taxa de Crítico em 15,0% por 10,0 s ao infligir [Resfriamento], [Queimadura] ou [Veneno], ou ao atacar um alvo sob esses efeitos.",
+      "2": "Passiva\n\nAumenta a Taxa de Crítico em 18,0% por 10,0 s ao infligir [Resfriamento], [Queimadura] ou [Veneno], ou ao atacar um alvo sob esses efeitos.",
+      "3": "Passiva\n\nAumenta a Taxa de Crítico em 21,0% por 10,0 s ao infligir [Resfriamento], [Queimadura] ou [Veneno], ou ao atacar um alvo sob esses efeitos."
+    },
+    "216701": {
+      "1": "Sinergia\n\nAo trocar para o arco, aumenta o Ataque em um valor equivalente a 30% da Destreza por 10,0 s."
+    },
     "220201": "Move-se na direção indicada e dispara várias flechas contra os inimigos ao alcance, causando um total de dano. Pode ser ativada ao manter o botão de movimento especial pressionado.",
     "221101": "Causa 107,7% de dano aos inimigos e concede [Precisão]. [Precisão]: aumenta a Taxa de Crítico em 3,0% por 5,0 s. Esse efeito acumula até 10 vezes.",
     "221201": "Executa um disparo giratório, causando um total de 86,4% de dano aos inimigos em um raio de 6 m.",
@@ -244,9 +381,9 @@
   },
   "translationSchema": "per-level; legacy string entries are preserved",
   "translationProgress": {
-    "translatedUniqueDescriptions": 65,
+    "translatedUniqueDescriptions": 130,
     "totalUniqueDescriptions": 760,
-    "translatedEntries": 44,
-    "totalPendingEntries": 540
+    "translatedEntries": 152,
+    "totalEntries": 612
   }
 }
