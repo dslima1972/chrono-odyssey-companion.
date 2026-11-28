@@ -1,0 +1,123 @@
+/* Catálogos de equipamentos — padrão visual de Habilidades.
+   Aplica os mesmos filtros e cartões a Armas, Armaduras e Acessórios.
+   Mantém cores de raridade, filtros funcionais e detalhes existentes. */
+
+#equipment-view .catalog-filters{
+  display:grid!important;
+  grid-template-columns:minmax(220px,1.6fr) repeat(4,minmax(0,1fr));
+  gap:9px!important;
+  margin-bottom:18px!important;
+}
+#equipment-view #accessories-view .catalog-filters{
+  grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(0,1fr));
+}
+#equipment-view .catalog-filters .search-wrap{
+  display:flex!important;align-items:center;gap:9px;min-width:0;min-height:42px;
+  padding:0 12px!important;background:#0e1a24!important;border:1px solid #2b3b47!important;
+  border-bottom:1px solid #2b3b47!important;color:#e6e5df;
+}
+#equipment-view .catalog-filters .search-wrap:focus-within,
+#equipment-view .catalog-filters select:focus{
+  border-color:#c3a36a!important;outline:none!important;
+}
+#equipment-view .catalog-filters .search-wrap>span{font-size:19px;color:#c3a36a}
+#equipment-view .catalog-filters input,
+#equipment-view .catalog-filters select{
+  width:100%;min-width:0;min-height:40px;height:40px;padding:0 12px!important;
+  background:#0e1a24!important;border:1px solid #2b3b47!important;border-radius:0!important;
+  color:#e6e5df!important;font:12px Inter,system-ui,sans-serif!important;
+}
+#equipment-view .catalog-filters input{
+  min-height:38px;height:38px;padding:0!important;border:0!important;
+  outline:0!important;background:transparent!important;
+}
+#equipment-view .catalog-filters input::placeholder{color:#71818c}
+#equipment-view .catalog-filters select{appearance:auto}
+#equipment-view .catalog-filters select option{background:#101923;color:#e8edf0}
+
+/* Blocos únicos: o modo Lista deixa de existir nos três catálogos. */
+#equipment-view #weapons-view .weapon-list,
+#equipment-view #armor-view .weapon-list,
+#equipment-view #accessories-view .weapon-list{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+  align-content:start;align-items:start;gap:10px;
+  width:100%;min-width:0;min-height:0;max-height:none!important;overflow:visible!important;
+  padding:0!important;border:0!important;background:transparent!important;
+}
+#equipment-view .weapon-list.catalog-grid-view{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;padding:0!important;border:0!important;background:transparent!important;
+  max-height:none!important;overflow:visible!important;
+}
+#equipment-view .catalog-item-entry{
+  display:flex;flex-direction:column;gap:0;min-width:0;width:100%;border:0;
+}
+#equipment-view .catalog-card{
+  display:grid!important;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;
+  align-content:center;align-items:center;gap:3px 12px;
+  width:100%;min-width:0;min-height:88px;padding:12px!important;
+  text-align:left;border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent)!important;
+  border-left:3px solid var(--rarity)!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 25%,transparent),rgba(16,27,36,.96) 78%)!important;
+  color:#e6e5df;cursor:pointer;box-shadow:none!important;transform:none!important;
+  transition:border-color .15s,background .15s;
+}
+#equipment-view .catalog-card:hover,
+#equipment-view .catalog-card.selected{
+  border-color:var(--rarity)!important;border-left:3px solid var(--rarity)!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 42%,transparent),rgba(17,29,39,.98) 82%)!important;
+  box-shadow:none!important;transform:none!important;
+}
+#equipment-view .catalog-card-image{
+  position:relative;grid-column:1;grid-row:1/3;display:grid;place-items:center;
+  width:48px!important;height:48px!important;min-width:48px;aspect-ratio:1;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--rarity) 75%,#2b3b47)!important;
+  background:color-mix(in srgb,var(--rarity) 32%,#0e1a24)!important;
+}
+#equipment-view .catalog-card-image img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  padding:3px!important;border:0!important;background:transparent!important;
+}
+#equipment-view .catalog-card-fallback{font-size:20px;color:var(--rarity);opacity:.85}
+#equipment-view .catalog-card-copy{
+  grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:4px;min-width:0;
+}
+#equipment-view .catalog-card-copy strong{
+  display:block;color:var(--text)!important;font:700 12px/1.4 Inter,system-ui,sans-serif!important;
+  overflow-wrap:anywhere;
+}
+#equipment-view .catalog-card-copy small{
+  color:var(--muted)!important;font:400 10px/1.4 Inter,system-ui,sans-serif!important;
+  overflow-wrap:anywhere;
+}
+#equipment-view .catalog-card-copy em{
+  color:var(--rarity)!important;font:600 9px/1.3 Inter,system-ui,sans-serif!important;
+  letter-spacing:.8px;text-transform:uppercase;font-style:normal;
+}
+#equipment-view .catalog-grid-view .armor-set-group{grid-column:1/-1;width:100%;min-width:0}
+#equipment-view .catalog-grid-view .armor-set-group>div{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 0;
+}
+#equipment-view .catalog-grid-view .armor-set-group .catalog-item-entry{min-width:0}
+#equipment-view .catalog-grid-view .armor-detail-inline,
+#equipment-view .catalog-grid-view .weapon-detail-inline,
+#equipment-view .catalog-grid-view .accessory-detail-inline{grid-column:1/-1;width:100%;min-width:0}
+
+@media(max-width:1050px){
+  #equipment-view .catalog-filters,
+  #equipment-view #accessories-view .catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #equipment-view .catalog-filters .search-wrap{grid-column:1/-1}
+  #equipment-view #weapons-view .weapon-list,
+  #equipment-view #armor-view .weapon-list,
+  #equipment-view #accessories-view .weapon-list,
+  #equipment-view .weapon-list.catalog-grid-view{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #equipment-view .catalog-grid-view .armor-set-group>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #equipment-view #weapons-view .weapon-list,
+  #equipment-view #armor-view .weapon-list,
+  #equipment-view #accessories-view .weapon-list,
+  #equipment-view .weapon-list.catalog-grid-view{grid-template-columns:1fr}
+  #equipment-view .catalog-grid-view .armor-set-group>div{grid-template-columns:1fr;padding:8px 0}
+}
