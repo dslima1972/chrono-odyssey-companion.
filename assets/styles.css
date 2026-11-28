@@ -4768,3 +4768,116 @@ footer{color:#7890a0}
   transform-origin:center top!important;
  }
 }
+
+
+/* BUILD PLANNER — legibilidade dos slots, foco acessível e controles consistentes
+   Sobrescritas finais e isoladas: preservam o CSS legado até uma refatoração validada. */
+#build-view.build-planner-v2 .bp2-equipment .build-slot{
+  display:grid!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  align-content:stretch!important;
+  align-items:stretch!important;
+  gap:2px!important;
+  padding:4px!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot.has-item .build-slot-icon{
+  position:relative!important;
+  inset:auto!important;
+  grid-row:1!important;
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot.has-item .build-slot-icon img{
+  display:block!important;
+  width:88%!important;
+  height:88%!important;
+  max-width:88%!important;
+  max-height:88%!important;
+  margin:0 auto!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  align-self:center!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot-name{
+  position:static!important;
+  grid-row:2!important;
+  display:-webkit-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-height:2.4em!important;
+  margin:0!important;
+  padding:1px 2px!important;
+  overflow:hidden!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  background:transparent!important;
+  color:#e1e8ec!important;
+  text-align:center!important;
+  font:600 8px/1.2 Inter,sans-serif!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.95)!important;
+  overflow-wrap:anywhere!important;
+  pointer-events:none!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot-config{
+  top:4px!important;
+  right:4px!important;
+  bottom:auto!important;
+  width:20px!important;
+  height:20px!important;
+  font-size:11px!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot-clickable:focus-visible{
+  z-index:5!important;
+  outline:2px solid #e6d2ad!important;
+  outline-offset:2px!important;
+  box-shadow:0 0 0 4px rgba(193,166,109,.2)!important;
+  filter:brightness(1.12)!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot-config:focus-visible,
+#build-view.build-planner-v2 .bp2-config select:focus-visible,
+#build-view.build-planner-v2 .build-weapon-choice-list button:focus-visible,
+#build-view.build-planner-v2 .bp2-library-button:focus-visible,
+#build-view.build-planner-v2 .bp2-disclosure-button:focus-visible,
+#build-view.build-planner-v2 .bp2-library-controls input:focus-visible,
+#build-view.build-planner-v2 .bp2-library-controls select:focus-visible,
+#build-view.build-planner-v2 .bp2-compare-controls select:focus-visible,
+#build-view.build-planner-v2 #build-picker select:focus-visible,
+#build-view.build-planner-v2 #build-picker button:focus-visible,
+#build-view.build-planner-v2 .bp2-compare-close:focus-visible{
+  outline:2px solid #e6d2ad!important;
+  outline-offset:2px!important;
+}
+#build-view.build-planner-v2 .bp2-config select,
+#build-view.build-planner-v2 .build-weapon-choice-list button,
+#build-view.build-planner-v2 .bp2-library-controls input,
+#build-view.build-planner-v2 .bp2-library-controls select,
+#build-view.build-planner-v2 .bp2-compare-controls select,
+#build-view.build-planner-v2 .bp2-library-button,
+#build-view.build-planner-v2 .bp2-disclosure-button{
+  box-sizing:border-box!important;
+  min-height:36px!important;
+}
+#build-view.build-planner-v2 .bp2-config select,
+#build-view.build-planner-v2 .bp2-library-controls input,
+#build-view.build-planner-v2 .bp2-library-controls select,
+#build-view.build-planner-v2 .bp2-compare-controls select,
+#build-view.build-planner-v2 .bp2-library-button,
+#build-view.build-planner-v2 .bp2-disclosure-button{
+  height:36px!important;
+}
+#build-view.build-planner-v2 #build-picker select{
+  min-height:36px!important;
+  height:36px!important;
+}
+@media(max-width:650px){
+  #build-view.build-planner-v2 .bp2-equipment .build-slot-name{
+    font-size:7.5px!important;
+    line-height:1.2!important;
+  }
+}
