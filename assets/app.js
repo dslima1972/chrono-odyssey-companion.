@@ -1584,7 +1584,7 @@ function buildSkillCanLearn(skill,index){
 }
 let buildSkillSearchQuery="";
 function normalizeBuildSkillSearch(value){
- return String(value??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-BR");
+ return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR");
 }
 function buildSkillDescriptionMatchesSearch(skill){
  const query=normalizeBuildSkillSearch(buildSkillSearchQuery);
