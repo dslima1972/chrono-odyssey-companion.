@@ -358,3 +358,51 @@
     flex-basis:88px!important;width:88px!important;height:88px!important;min-height:88px!important;
   }
 }
+
+
+/* FIX — valores percentuais e listas extensas de sufixos/perks.
+   Mantém a coluna de chance em uma única linha e cria rolagem interna
+   quando o conteúdo expandido ultrapassa a área disponível. */
+#equipment-view .equipment-inspect-card .accessory-inspect-stat small,
+#weapons-view #weapon-detail .accessory-inspect-stat small,
+#armor-view #armor-detail .accessory-inspect-stat small,
+#accessories-view #accessory-detail .accessory-inspect-stat small{
+  white-space:nowrap!important;
+  min-width:max-content!important;
+  text-align:right!important;
+  justify-self:end!important;
+}
+#equipment-view .equipment-inspect-card .detail-option-list,
+#weapons-view #weapon-detail .detail-option-list,
+#armor-view #armor-detail .detail-option-list,
+#accessories-view #accessory-detail .detail-option-list,
+#equipment-view .equipment-inspect-card .accessory-inspect-options{
+  max-height:min(42vh,320px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(193,166,109,.55) rgba(120,144,160,.10);
+  padding-right:7px!important;
+}
+#equipment-view .equipment-inspect-card .detail-option-list::-webkit-scrollbar,
+#weapons-view #weapon-detail .detail-option-list::-webkit-scrollbar,
+#armor-view #armor-detail .detail-option-list::-webkit-scrollbar,
+#accessories-view #accessory-detail .detail-option-list::-webkit-scrollbar,
+#equipment-view .equipment-inspect-card .accessory-inspect-options::-webkit-scrollbar{width:7px}
+#equipment-view .equipment-inspect-card .detail-option-list::-webkit-scrollbar-thumb,
+#weapons-view #weapon-detail .detail-option-list::-webkit-scrollbar-thumb,
+#armor-view #armor-detail .detail-option-list::-webkit-scrollbar-thumb,
+#accessories-view #accessory-detail .detail-option-list::-webkit-scrollbar-thumb,
+#equipment-view .equipment-inspect-card .accessory-inspect-options::-webkit-scrollbar-thumb{
+  background:rgba(193,166,109,.48);border-radius:8px;
+}
+@media(max-width:760px){
+  #equipment-view .equipment-inspect-card .detail-option-list,
+  #weapons-view #weapon-detail .detail-option-list,
+  #armor-view #armor-detail .detail-option-list,
+  #accessories-view #accessory-detail .detail-option-list,
+  #equipment-view .equipment-inspect-card .accessory-inspect-options{
+    max-height:min(45vh,300px)!important;
+  }
+}
