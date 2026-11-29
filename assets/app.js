@@ -1174,6 +1174,7 @@ function renderBuildScreen(){
  $("build-armor-slots").innerHTML=BUILD_ARMOR_SLOTS.map(([slot,label])=>buildSlotMarkup(slot,label)).join("");
   $("build-accessory-slots").innerHTML=BUILD_ACCESSORY_SLOTS.map(([slot,label])=>buildAccessorySlotMarkup(slot,label)).join("");
  $("build-class").value=buildState.className;
+ const buildRoot=$("build-view");if(buildRoot){buildRoot.style.setProperty("--bp2-class-accent",buildSkillClassAccent());buildRoot.style.setProperty("--bp2-class-wash","color-mix(in srgb,var(--bp2-class-accent) 11%,transparent)");buildRoot.style.setProperty("--bp2-class-wash-strong","color-mix(in srgb,var(--bp2-class-accent) 17%,transparent)");}
  buildTypeOptions();buildStatsOptions("weapon",0);buildStatsOptions("weapon",1);buildStatsOptions("armor",0);buildStatsOptions("armor",1);buildStatsOptions("accessory",0);buildStatsOptions("accessory",1);
  const cls=CLASS_DATA.find(x=>x.name===buildState.className);
  $("build-character").innerHTML=cls?'<img class="build-character-idle" src="./assets/images/classes/characters/poses/'+cls.name.toLowerCase()+'/idle.png" alt="Personagem '+escapeHtml(cls.name)+'" onerror="this.onerror=null;this.style.display=\'none\'"><div class="build-character-caption"><span>PERSONAGEM</span><strong>'+escapeHtml(cls.name)+'</strong><small>THE WORLD OF SETERA</small></div>':'<div class="build-character-placeholder"><span>✧</span><strong>Seu personagem</strong><small>Selecione uma classe para começar</small></div>';
