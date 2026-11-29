@@ -1,0 +1,94 @@
+/* Provador — galeria de conjuntos completos e favoritos */
+.dressing-room-sets{
+ display:grid;
+ grid-template-columns:minmax(205px,.78fr) minmax(0,1.75fr) minmax(205px,.78fr);
+ gap:16px;
+ align-items:stretch;
+ margin-top:22px;
+}
+.dressing-room-sets>aside,.dressing-room-sets>.dressing-preview{
+ min-width:0;
+ padding:15px;
+ border:1px solid rgba(130,151,166,.2);
+ border-radius:8px;
+ background:rgba(13,20,28,.62);
+}
+.dressing-panel-title,.dressing-preview-heading{
+ display:flex;flex-direction:column;gap:5px;margin-bottom:13px;
+}
+.dressing-panel-title>span,.dressing-preview-heading>span{
+ color:var(--muted,#91a0ad);font-size:9px;font-weight:700;letter-spacing:1.2px;
+}
+.dressing-panel-title>strong,.dressing-preview-heading>strong{
+ color:#e8edf1;font-size:14px;font-weight:600;
+}
+.dressing-items{display:grid;gap:8px;max-height:720px;overflow:auto;padding-right:3px}
+.dressing-set-card{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:7px;
+ align-items:center;min-width:0;padding:6px;border:1px solid rgba(130,151,166,.18);
+ border-radius:6px;background:rgba(7,13,19,.42);transition:border-color .16s,background .16s;
+}
+.dressing-set-card.is-selected{
+ border-color:rgba(196,163,105,.78);background:rgba(177,139,76,.1);
+}
+.dressing-set-select,.dressing-favorite-open{
+ display:flex;align-items:center;gap:9px;min-width:0;width:100%;padding:0;border:0;
+ color:#e6ebef;background:transparent;text-align:left;cursor:pointer;
+}
+.dressing-set-select img{
+ width:55px;height:65px;flex:0 0 55px;object-fit:cover;object-position:top center;
+ border-radius:4px;background:rgba(255,255,255,.035);
+}
+.dressing-set-select span,.dressing-favorite-open span{
+ overflow-wrap:anywhere;font-size:11px;font-weight:600;line-height:1.35;
+}
+.dressing-favorite-toggle,.dressing-favorite-remove{
+ display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;
+ color:#9caab5;background:transparent;font-size:22px;line-height:1;cursor:pointer;
+}
+.dressing-favorite-toggle:hover,.dressing-favorite-toggle.is-favorite{color:#e5b75e}
+.dressing-preview{display:flex;flex-direction:column}
+.dressing-preview-heading{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}
+.dressing-preview-heading>strong{font-family:Cinzel,serif;font-size:16px;text-align:right}
+.dressing-preview-stage{
+ display:grid;place-items:center;flex:1;min-height:520px;overflow:hidden;
+ border-radius:6px;background:transparent;
+}
+.dressing-preview-stage img{
+ display:block;width:100%;height:100%;max-height:780px;object-fit:contain;object-position:center;
+}
+.dressing-preview-error{
+ max-width:340px;padding:24px;color:#aab5bf;text-align:center;font-size:12px;line-height:1.6;
+}
+.dressing-favorites-list{display:grid;gap:8px}
+.dressing-favorites-empty{
+ margin:0;padding:13px 3px;color:#9ba8b3;font-size:11px;line-height:1.6;
+}
+.dressing-favorite-card{
+ display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;gap:5px;
+ padding:6px;border-bottom:1px solid rgba(130,151,166,.16);
+}
+.dressing-favorite-open img{
+ width:43px;height:52px;flex:0 0 43px;object-fit:cover;object-position:top center;border-radius:4px;
+}
+.dressing-favorite-open span{font-size:10px}
+.dressing-favorite-remove{width:26px;height:26px;font-size:19px}
+.dressing-favorite-remove:hover{color:#e59a8e}
+@media(max-width:1050px){
+ .dressing-room-sets{grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr)}
+ .dressing-room-sets>.dressing-favorites{grid-column:1/-1}
+ .dressing-room-sets .dressing-favorites-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .dressing-room-sets{grid-template-columns:minmax(0,1fr);gap:12px}
+ .dressing-room-sets>.dressing-preview{grid-row:1}
+ .dressing-preview-stage{min-height:420px}
+ .dressing-preview-stage img{max-height:68vh}
+ .dressing-room-sets .dressing-items{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+ .dressing-set-card{grid-template-columns:minmax(0,1fr) 28px;gap:3px;padding:5px}
+ .dressing-set-select{gap:6px}
+ .dressing-set-select img{width:43px;height:54px;flex-basis:43px}
+ .dressing-set-select span{font-size:10px}
+ .dressing-room-sets>.dressing-favorites{grid-column:auto}
+ .dressing-room-sets .dressing-favorites-list{grid-template-columns:1fr}
+}
