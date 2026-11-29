@@ -212,15 +212,25 @@ function formatStatValue(statType,value){
  if(value===null||value===undefined||value==="")return value;
  const key=String(statType||"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const hasPercentSign=typeof value==="string"&&value.trim().endsWith("%");
- const numericText=String(hasPercentSign?value.trim().slice(0,-1).trim():value).replace(",",".");
- const numeric=Number(numericText);
+ const rawText=String(hasPercentSign?value.trim().slice(0,-1).trim():value).trim();
+ let numeric;
+ // Alguns dados chegam como "1.329.042": o último grupo de três dígitos
+ // representa casas decimais, enquanto os pontos anteriores agrupam milhares.
+ const groupedDecimal=rawText.match(/^([+-]?\d{1,3}(?:\.\d{3})+)\.(\d{3})$/);
+ if(groupedDecimal){
+  numeric=Number(groupedDecimal[1].replace(/\./g,"")+"."+groupedDecimal[2]);
+ }else{
+  numeric=Number(rawText.replace(",","."));
+ }
  if(!Number.isFinite(numeric))return value;
  const isPercent=hasPercentSign||PERCENT_STAT_TYPES.has(key)||/(chance|rate|speed|reduction|resistance|increase|factor)/.test(key);
  if(isPercent){
   const percentage=hasPercentSign?numeric:(Math.abs(numeric)>=100?numeric/100:numeric);
   return percentage.toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";
  }
- return numeric.toLocaleString("pt-BR",{maximumFractionDigits:0});
+ // Atributos absolutos são inteiros no jogo: descartar a parte fracionária,
+ // sem arredondar (ex.: 715.978 deve ser exibido como 715).
+ return Math.trunc(numeric).toLocaleString("pt-BR",{maximumFractionDigits:0});
 }
 function attributeIconKey(statType,label){
  const raw=String(statType||label||"").trim();
