@@ -5112,3 +5112,28 @@ footer{color:#7890a0}
 #build-view.build-planner-v2 .build-config-perk>span{
  min-width:0!important;align-items:center!important;
 }
+
+
+/* Build Planner — ícone do atributo do sufixo já selecionado */
+#build-view.build-planner-v2 .bp2-config-panel .roll-stat-label .attribute-line-icon-wrap,
+#build-view.build-planner-v2 .bp2-config-panel .roll-stat-label .attribute-line-icon,
+#build-view.build-planner-v2 .bp2-config-panel .roll-stat-label img.attribute-line-icon{
+ display:inline-flex!important;
+ width:14px!important;height:14px!important;
+ min-width:14px!important;min-height:14px!important;
+ max-width:14px!important;max-height:14px!important;
+ flex:0 0 14px!important;
+ object-fit:contain!important;
+ vertical-align:middle!important;
+}
+#build-view.build-planner-v2 .bp2-config-panel .roll-stat-label{
+ display:inline-flex!important;
+ align-items:center!important;
+ gap:5px!important;
+ min-width:0!important;
+ line-height:1.25!important;
+}
+#build-view.build-planner-v2 .bp2-config-panel .roll-stat-value{
+ min-width:0!important;
+ align-items:center!important;
+}
