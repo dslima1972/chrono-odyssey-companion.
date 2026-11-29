@@ -1612,7 +1612,7 @@ function renderBuildSkillTree(){
  '<section class="bp2-skill-group"><h3>Habilidades passivas</h3><div class="bp2-skill-passive-grid">'+passives.map(skill=>buildSkillNodeMarkup(skill,index,"passive")).join("")+'</div></section>';
 }
 function buildSkillClassAccent(){
- return ({Swordsman:"#8caec3",Ranger:"#83b78d",Paladin:"#c5a45e",Sorcerer:"#9a8bd0",Berserker:"#bd7168",Assassin:"#a08da9"})[buildState.className]||"#b9955e";
+ return ({Swordsman:"#8caec3",Ranger:"#83b78d",Paladin:"#c5a45e",Sorcerer:"#9a8bd0",Berserker:"#bd7168",Assassin:"#6eae9f"})[buildState.className]||"#b9955e";
 }
 function renderBuildActiveSlots(){
  const render=(index,id)=>{
