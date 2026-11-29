@@ -607,3 +607,18 @@
 #equipment-view .accessory-inspect-option>strong{flex:0 1 auto;min-width:0}
 #equipment-view .accessory-inspect-option>span:not(.attribute-line-icon-wrap){min-width:0}
 #equipment-view .detail-option-row .attribute-line-icon-wrap{align-self:center}
+
+
+/* Ícones nas linhas selecionáveis de sufixos e perks. */
+#equipment-view .detail-option-row{
+  display:flex;align-items:center;gap:8px;min-width:0;
+}
+#equipment-view .detail-option-row .attribute-line-icon-wrap{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 18px;width:18px;height:18px;min-width:18px;
+}
+#equipment-view .detail-option-row .attribute-line-icon{
+  display:block;width:18px;height:18px;max-width:18px;max-height:18px;
+  object-fit:contain;flex:0 0 18px;opacity:.92;
+}
+#equipment-view .detail-option-row .roll-choice-copy{flex:1;min-width:0}
