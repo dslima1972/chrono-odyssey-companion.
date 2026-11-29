@@ -46,7 +46,8 @@ function itemImagesMarkup(set){
  if(!items.length)return '<span class="dressing-set-items-empty">Imagens dos equipamentos indisponíveis</span>';
  return '<span class="dressing-set-item-images" aria-label="Peças do conjunto">'+items.map(item=>{
   const src=equipmentImage(item);
-  return src?'<img src="'+esc(src)+'" alt="'+esc(item.name)+'" title="'+esc(item.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'';
+  const rarityClass="rarity-"+({"Comum":"common","Incomum":"uncommon","Raro":"rare","Épico":"epic","Lendário":"legendary"}[set.rarity]||"common");
+  return src?'<img class="'+rarityClass+'" src="'+esc(src)+'" alt="'+esc(item.name)+'" title="'+esc(item.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'';
  }).join("")+'</span>';
 }
 function renderCatalog(){
