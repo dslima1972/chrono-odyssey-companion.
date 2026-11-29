@@ -4994,3 +4994,48 @@ footer{color:#7890a0}
  #build-view.build-planner-v2 .bp2-active-skill-picker{top:205px;left:6px;right:6px;max-height:230px}
  #build-view.build-planner-v2 .bp2-active-picker-options{grid-template-columns:1fr}
 }
+
+
+/* BUILD PLANNER — tonalidade ambiental dinâmica por classe */
+#build-view.build-planner-v2 .bp2-config,
+#build-view.build-planner-v2 .bp2-equipment,
+#build-view.build-planner-v2 .bp2-character,
+#build-view.build-planner-v2 .bp2-summary,
+#build-view.build-planner-v2 .bp2-skill-tree{
+ background-image:linear-gradient(145deg,var(--bp2-class-wash-strong,rgba(130,150,170,.12)),transparent 62%),linear-gradient(155deg,rgba(21,33,44,.98),rgba(13,21,30,.98))!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot{
+ background-image:linear-gradient(145deg,var(--bp2-class-wash,transparent),transparent 75%),linear-gradient(145deg,color-mix(in srgb,var(--rarity,#7890a0) 25%,#17232e),color-mix(in srgb,var(--rarity,#7890a0) 13%,#0d151e) 68%,#0b121a)!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot-icon,
+#build-view.build-planner-v2 .bp2-passive-icon,
+#build-view.build-planner-v2 .bp2-skill-node{
+ background-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 13%,#0a1118)!important;
+}
+#build-view.build-planner-v2 .bp2-skill-tree,
+#build-view.build-planner-v2 .bp2-skill-detail,
+#build-view.build-planner-v2 .bp2-skill-passives{
+ border-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 34%,var(--bp2-line))!important;
+}
+#build-view.build-planner-v2 .bp2-panel-heading,
+#build-view.build-planner-v2 .bp2-skill-group{
+ border-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 26%,var(--bp2-line))!important;
+}
+#build-view.build-planner-v2 .bp2-panel-heading span,
+#build-view.build-planner-v2 .bp2-skill-tree-toolbar h3{
+ color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 72%,#d2c7ae)!important;
+}
+#build-view.build-planner-v2 .bp2-active-skill-picker{
+ background-image:linear-gradient(145deg,var(--bp2-class-wash-strong,transparent),transparent 70%),linear-gradient(155deg,rgba(8,14,21,.99),rgba(8,14,21,.99))!important;
+ border-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 42%,var(--bp2-line))!important;
+}
+#build-view.build-planner-v2 .bp2-skill-node.is-learned,
+#build-view.build-planner-v2 .bp2-skill-tree-tabs button.active{
+ border-color:var(--bp2-class-accent,#b9955e)!important;
+ background-color:color-mix(in srgb,var(--bp2-class-accent,#b9955e) 18%,#101923)!important;
+}
+#build-view.build-planner-v2 .bp2-summary .bp2-stat-card,
+#build-view.build-planner-v2 .bp2-summary .build-stat-card{
+ background-image:linear-gradient(135deg,var(--bp2-class-wash,transparent),transparent 72%),linear-gradient(145deg,#17232e,#0d151e)!important;
+ border-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 25%,var(--bp2-line))!important;
+}
