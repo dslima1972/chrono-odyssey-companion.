@@ -1582,6 +1582,27 @@ function buildSkillCanLearn(skill,index){
  if(missing.length)return {ok:false,reason:"Aprenda primeiro os nós anteriores desta sequência."};
  return {ok:true,reason:""};
 }
+let buildSkillSearchQuery="";
+function normalizeBuildSkillSearch(value){
+ return String(value??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-BR");
+}
+function buildSkillDescriptionMatchesSearch(skill){
+ const query=normalizeBuildSkillSearch(buildSkillSearchQuery);
+ if(!query)return false;
+ const entry=buildSkillTranslations[String(skill.id)];
+ const parts=[];
+ const collect=value=>{
+  if(typeof value==="string")parts.push(value);
+  else if(value&&typeof value==="object")Object.values(value).forEach(collect);
+ };
+ collect(entry);collect(skill.descriptions);
+ return normalizeBuildSkillSearch(parts.join(" ")).includes(query);
+}
+document.addEventListener("input",event=>{
+ if(event.target?.id!=="build-skill-search")return;
+ buildSkillSearchQuery=event.target.value;
+ renderBuildSkillTree();
+});
 function buildSkillNodeMarkup(skill,index,shape){
  const id=String(skill.id),level=buildSkillLevel(id,index),kind=buildSkillKind(skill),max=Math.max(1,Number(skill.maxLevel)||1),eligibility=buildSkillCanLearn(skill,index),isLocked=!eligibility.ok&&level===0;
  const icon=buildSkillIconUrl(skill),shapeClass=shape==="passive"?"is-passive":"is-active";
@@ -1589,7 +1610,8 @@ function buildSkillNodeMarkup(skill,index,shape){
  const image=icon?'<img src="'+escapeHtml(icon)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false"><span class="bp2-skill-fallback" hidden>✦</span>':'<span class="bp2-skill-fallback">✦</span>';
  const button='<button type="button" class="bp2-skill-node '+shapeClass+(level>0?' is-learned':'')+(isLocked?' is-locked':'')+'" data-build-skill-node="'+escapeHtml(id)+'" data-weapon-index="'+index+'" aria-label="'+escapeHtml(skill.name)+' · '+escapeHtml(buildSkillTypeLabel(skill))+'" title="'+escapeHtml(skill.name)+'">'+image+counter+'</button>';
  const remove=level>0?'<button type="button" class="bp2-skill-remove" data-build-skill-remove="'+escapeHtml(id)+'" data-weapon-index="'+index+'" aria-label="Remover um ponto de '+escapeHtml(skill.name)+'" title="Remover um ponto">−</button>':"";
- return '<div class="bp2-skill-node-wrap">'+button+remove+'</div>';
+ const matches=buildSkillDescriptionMatchesSearch(skill),searchClass=buildSkillSearchQuery?(matches?" is-search-match":" is-search-dimmed"):"";
+ return '<div class="bp2-skill-node-wrap'+searchClass+'">'+button+remove+'</div>';
 }
 function renderBuildSkillTree(){
  const target=$("build-skill-tree-content"),points=$("build-skill-points");if(!target||!points)return;
