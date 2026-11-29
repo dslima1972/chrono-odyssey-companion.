@@ -1,57 +1,22 @@
 (function(){
 "use strict";
 const sets=[
-  {
-    "id": "ancestral",
-    "name": "Ancestral",
-    "src": "./assets/images/dressing-room/sets/ancestral.png"
-  },
-  {
-    "id": "arbiter-plate",
-    "name": "Arbiter Plate",
-    "src": "./assets/images/dressing-room/sets/arbiter-plate.png"
-  },
-  {
-    "id": "arcane-keeper-velvet",
-    "name": "Arcane Keeper Velvet",
-    "src": "./assets/images/dressing-room/sets/arcane-keeper-velvet.png"
-  },
-  {
-    "id": "azure-wing",
-    "name": "Azure Wing",
-    "src": "./assets/images/dressing-room/sets/azure-wing.png"
-  },
-  {
-    "id": "black-rock",
-    "name": "Black Rock",
-    "src": "./assets/images/dressing-room/sets/black-rock.png"
-  },
-  {
-    "id": "bluescale",
-    "name": "Bluescale",
-    "src": "./assets/images/dressing-room/sets/bluescale.png"
-  },
-  {
-    "id": "crescent",
-    "name": "Crescent",
-    "src": "./assets/images/dressing-room/sets/crescent.png"
-  },
-  {
-    "id": "dark-mane",
-    "name": "Dark Mane",
-    "src": "./assets/images/dressing-room/sets/dark-mane.png"
-  },
-  {
-    "id": "guardian-plate",
-    "name": "Guardian Plate",
-    "src": "./assets/images/dressing-room/sets/guardian-plate.png"
-  }
+ {id:"ancestral",name:"Ancestral",src:"./assets/images/dressing-room/sets/ancestral.png",itemIds:["11671203","11672203","11673201","11674201","11675201","11677204"]},
+ {id:"arbiter-plate",name:"Arbiter Plate",src:"./assets/images/dressing-room/sets/arbiter-plate.png",itemIds:["11271503","11272503","11273503","11274503","11275503"]},
+ {id:"arcane-keeper-velvet",name:"Arcane Keeper Velvet",src:"./assets/images/dressing-room/sets/arcane-keeper-velvet.png",itemIds:["11251510","11252510","11253510","11254510","11255510"]},
+ {id:"azure-wing",name:"Azure Wing",src:"./assets/images/dressing-room/sets/azure-wing.png",itemIds:["11251509","11252509","11253509","11254509","11255509"]},
+ {id:"black-rock",name:"Black Rock",src:"./assets/images/dressing-room/sets/black-rock.png",itemIds:["11261503","11262503","11263503","11264503","11265503"]},
+ {id:"bluescale",name:"Bluescale",src:"./assets/images/dressing-room/sets/bluescale.png",itemIds:["11251508","11252508","11253508","11254508","11255508"]},
+ {id:"crescent",name:"Crescent",src:"./assets/images/dressing-room/sets/crescent.png",itemIds:["11271501","11272501","11273501","11274501","11275501"]},
+ {id:"dark-mane",name:"Dark Mane",src:"./assets/images/dressing-room/sets/dark-mane.png",itemIds:["11271504","11272504","11273504","11274504","11275504"]},
+ {id:"guardian-plate",name:"Guardian Plate",src:"./assets/images/dressing-room/sets/guardian-plate.png",itemIds:["11271505","11272505","11273505","11274505","11275505"]}
 ];
 const favoritesKey="chronoDressingRoomFavoritesV1";
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 let selectedId="dark-mane";
 let favorites=readFavorites();
+let equipmentById=new Map();
 
 function readFavorites(){
  try{
@@ -64,14 +29,32 @@ function saveFavorites(){
  catch(error){$("dressing-status").textContent="Não foi possível salvar os favoritos neste navegador.";return false}
 }
 function selectedSet(){return sets.find(set=>set.id===selectedId)||sets[0]}
+function equipmentImage(item){
+ const path=String(item?.icon||"").trim();
+ if(!path)return "";
+ let assetPath=path;
+ if(/^https?:\/\//i.test(assetPath)){
+  try{assetPath=new URL(assetPath).pathname}catch(error){return ""}
+ }
+ assetPath=assetPath.replace(/^\/(?:chrono-odyssey\/)?/i,"").replace(/\.(?:png|jpe?g|webp)$/i,"");
+ return assetPath?"https://cdn.questlog.gg/chrono-odyssey/"+assetPath+".webp":"";
+}
+function itemImagesMarkup(set){
+ const items=set.itemIds.map(id=>equipmentById.get(id)).filter(Boolean);
+ if(!items.length)return '<span class="dressing-set-items-empty">Imagens dos equipamentos indisponíveis</span>';
+ return '<span class="dressing-set-item-images" aria-label="Peças do conjunto">'+items.map(item=>{
+  const src=equipmentImage(item);
+  return src?'<img src="'+esc(src)+'" alt="'+esc(item.name)+'" title="'+esc(item.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'';
+ }).join("")+'</span>';
+}
 function renderCatalog(){
  $("dressing-items").innerHTML=sets.map(set=>{
   const selected=set.id===selectedId;
   const favorite=favorites.includes(set.id);
   return '<article class="dressing-set-card'+(selected?' is-selected':'')+'">'+
    '<button type="button" class="dressing-set-select" data-select-set="'+esc(set.id)+'" aria-pressed="'+selected+'">'+
-    '<img src="'+esc(set.src)+'" alt="" loading="lazy" decoding="async">'+
-    '<span>'+esc(set.name)+'</span>'+
+    '<span class="dressing-set-name">'+esc(set.name)+'</span>'+
+    itemImagesMarkup(set)+
    '</button>'+
    '<button type="button" class="dressing-favorite-toggle'+(favorite?' is-favorite':'')+'" data-toggle-favorite="'+esc(set.id)+'" aria-label="'+(favorite?'Remover ':'Adicionar ')+esc(set.name)+' '+(favorite?'dos':'aos')+' favoritos" aria-pressed="'+favorite+'">'+(favorite?'★':'☆')+'</button>'+
   '</article>';
@@ -79,15 +62,17 @@ function renderCatalog(){
 }
 function renderPreview(){
  const set=selectedSet();
- $("dressing-preview-image").src=set.src;
- $("dressing-preview-image").alt="Personagem usando o conjunto "+set.name;
+ const image=$("dressing-preview-image");
+ image.hidden=false;
+ image.src=set.src;
+ image.alt="Personagem usando o conjunto "+set.name;
  $("dressing-preview-title").textContent=set.name;
- $("dressing-preview-image").onerror=()=>{
-  $("dressing-preview-image").hidden=true;
+ image.onerror=()=>{
+  image.hidden=true;
   $("dressing-preview-error").hidden=false;
  };
- $("dressing-preview-image").onload=()=>{
-  $("dressing-preview-image").hidden=false;
+ image.onload=()=>{
+  image.hidden=false;
   $("dressing-preview-error").hidden=true;
  };
 }
@@ -128,5 +113,19 @@ document.addEventListener("click",event=>{
   if(saveFavorites())render();
  }
 });
-render();
+fetch("./data/armor-export.json",{cache:"no-store"}).then(response=>{
+ if(!response.ok)throw new Error("Catálogo de equipamentos indisponível.");
+ return response.json();
+}).then(data=>{
+ const items=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
+ equipmentById=new Map(items.map(item=>[String(item.id),item]));
+ render();
+}).catch(error=>{
+ $("dressing-items").innerHTML='<p class="dressing-favorites-empty">Não foi possível carregar as imagens das peças: '+esc(error.message)+'</p>';
+ renderPreview();
+ renderFavorites();
+ $("dressing-count").textContent=sets.length+" CONJUNTOS";
+});
+renderPreview();
+renderFavorites();
 })();
