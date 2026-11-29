@@ -292,12 +292,34 @@
       <header class="bp2-panel-heading"><span>PERSONAGEM</span><strong>Sua classe</strong></header>
       <div id="build-character"><div class="build-character-placeholder"><span>✧</span><strong>Seu personagem</strong><small>Selecione uma classe para começar</small></div></div>
       <p id="build-class-summary">Escolha uma classe para liberar as opções de equipamento.</p>
+      <section class="bp2-active-skills" id="build-active-skills" aria-label="Habilidades ativas equipadas">
+        <header><span>HABILIDADES ATIVAS</span></header>
+        <div class="bp2-active-skill-row"><span>PRINCIPAL</span><div id="build-active-slots-main" class="bp2-active-skill-slots"></div></div>
+        <div class="bp2-active-skill-row"><span>SECUNDÁRIA</span><div id="build-active-slots-off" class="bp2-active-skill-slots"></div></div>
+        <div id="build-active-skill-picker" class="bp2-active-skill-picker" hidden></div>
+      </section>
     </aside>
     <section class="bp2-summary">
       <header class="bp2-panel-heading"><span>ATRIBUTOS</span><strong>Resumo da build</strong></header>
       <div id="build-selected-stats" class="build-selected-stats"><p class="build-empty">Selecione equipamentos para visualizar os atributos registrados nas fichas locais.</p></div>
+      <section class="bp2-skill-passives" id="build-skill-passives">
+        <header><span>PASSIVAS HABILITADAS</span></header>
+        <div id="build-skill-passives-content"><p class="build-empty">Nenhuma habilidade passiva habilitada.</p></div>
+      </section>
     </section>
   </div>
+  <section class="bp2-skill-tree" id="build-skill-tree" aria-label="Árvore de habilidades">
+    <header class="bp2-panel-heading"><span>PROGRESSÃO</span><strong>Árvore de habilidades</strong></header>
+    <div class="bp2-skill-tree-toolbar">
+      <div class="bp2-skill-tree-tabs">
+        <button type="button" class="active" id="build-skill-tree-main">Arma principal</button>
+        <button type="button" id="build-skill-tree-off">Arma secundária</button>
+      </div>
+      <div id="build-skill-points" class="bp2-skill-points">0 / 35 pontos · Maestria 0</div>
+    </div>
+    <div id="build-skill-tree-content"><p class="build-empty">Selecione uma classe e uma arma para carregar a árvore correspondente.</p></div>
+    <aside id="build-skill-detail" class="bp2-skill-detail" hidden aria-live="polite"></aside>
+  </section>
   <p class="bp2-data-status" id="build-data-status">Carregando fichas detalhadas para montar as sugestões por atributos…</p>
 </section>
 <section id="provador-view" class="view">
