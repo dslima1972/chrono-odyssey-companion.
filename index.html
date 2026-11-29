@@ -13,9 +13,10 @@
   <link rel="stylesheet" href="./assets/skills-catalog.css?v=20261128skills-mobile1">
   <link rel="stylesheet" href="./assets/weapons-catalog.css?v=20261128scrollfix1">
   <link rel="stylesheet" href="./assets/equipment-catalog.css?v=20261129suffix-icon-14px2">
+  <link rel="stylesheet" href="./assets/dressing-room.css?v=20261129-sets-favorites1">
   <script src="./assets/app.js?v=20261129-skill-search2" defer></script>
   <script src="./assets/skills-catalog.js?v=20261128skills-mobile5" defer></script>
-  <script src="./assets/dressing-room.js?v=20261125images1" defer></script>
+  <script src="./assets/dressing-room.js?v=20261129-sets-favorites1" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -328,63 +329,25 @@
 </section>
 <section id="provador-view" class="view">
   <div class="section-heading">
-    <div><div class="eyebrow left">PERSONALIZAÇÃO DE APARÊNCIA</div><h2>Provador 2D</h2></div>
-    <div class="catalog-count" id="dressing-count">CARREGANDO PEÇAS APROVADAS…</div>
+    <div><div class="eyebrow left">PERSONALIZAÇÃO DE APARÊNCIA</div><h2>Provador</h2></div>
+    <div class="catalog-count" id="dressing-count">CARREGANDO CONJUNTOS…</div>
   </div>
-  <p class="intro-copy">Monte seu visual com as seis peças aprovadas nos testes do conjunto Dark Mane. Cada equipamento é exibido em uma camada independente, alinhada ao manequim grafite.</p>
-  <div class="dressing-room dressing-room-approved">
+  <p class="intro-copy">Explore os conjuntos completos e visualize cada personagem com a aparência original da imagem. Marque seus preferidos para reuni-los no painel de favoritos.</p>
+  <div class="dressing-room-sets">
     <aside class="dressing-catalog">
-      <div class="dressing-panel-title"><span>CATÁLOGO INICIAL</span><strong>Peças aprovadas</strong></div>
-      <div class="dressing-slot-tabs" id="dressing-slot-tabs">
-        <button type="button" class="active" data-slot="head">Elmo</button>
-        <button type="button" data-slot="chest">Peitoral</button>
-        <button type="button" data-slot="hands">Luvas</button>
-        <button type="button" data-slot="back">Capa</button>
-        <button type="button" data-slot="legs">Calça</button>
-        <button type="button" data-slot="feet">Botas</button>
-      </div>
-      <div class="dressing-selection-filters" aria-label="Filtros das peças">
-        <label>Raridade<select id="dressing-rarity-filter"><option value="">Todas as raridades</option><option value="0">Comum</option><option value="1">Incomum</option><option value="2">Raro</option><option value="3">Épico</option><option value="4">Lendário</option></select></label>
-        <label>Conjunto<select id="dressing-set-filter"><option value="">Todos os conjuntos</option><option value="Dark Mane">Dark Mane</option><option value="Sem conjunto">Sem conjunto</option></select></label>
-      </div>
-      <div class="dressing-items" id="dressing-items"><div class="loading">Carregando peças aprovadas…</div></div>
+      <div class="dressing-panel-title"><span>GALERIA</span><strong>Conjuntos disponíveis</strong></div>
+      <div class="dressing-items" id="dressing-items" aria-label="Conjuntos disponíveis"></div>
     </aside>
-    <section class="dressing-preview">
-      <div class="dressing-preview-heading"><span>COMPOSIÇÃO</span><strong>Conjunto Dark Mane</strong></div>
-      <div id="dressing-composition-stage" class="dressing-stage dressing-composition-stage">
-        <div class="dressing-composition" id="dressing-composition" aria-label="Manequim grafite com camadas de equipamentos">
-          <img id="layer-back" class="composition-layer composition-cloak" src="./assets/images/dressing-room/overlays/void-cloak.png" alt="Void Cloak">
-          <img class="composition-layer composition-base" src="./assets/images/dressing-room/mannequin/avatar-mannequin-dark.png" alt="Manequim grafite">
-          <img id="layer-legs" class="composition-layer composition-leggings" src="./assets/images/dressing-room/overlays/dark-mane-steel-leggings.png" alt="Dark Mane Steel Leggings">
-          <div id="layer-chest" class="composition-layer-wrapper composition-chest-wrapper"><img src="./assets/images/dressing-room/overlays/dark-mane-plate-armor.png" alt="Dark Mane Plate Armor"></div>
-          <div id="layer-feet" class="composition-layer-wrapper composition-boots-wrapper"><img src="./assets/images/dressing-room/overlays/dark-mane-plate-boots.png" alt="Dark Mane Plate Boots"></div>
-          <div id="layer-hands" class="composition-layer-wrapper composition-gloves-wrapper"><img src="./assets/images/dressing-room/overlays/dark-mane-gauntlets.png" alt="Dark Mane Gauntlets"></div>
-          <div id="layer-head" class="composition-layer-wrapper composition-helm-wrapper"><img src="./assets/images/dressing-room/overlays/dark-mane-full-helm.png" alt="Dark Mane Full Helm"></div>
-        </div>
+    <section class="dressing-preview" aria-label="Visualização do conjunto selecionado">
+      <div class="dressing-preview-heading"><span>VISUALIZAÇÃO</span><strong id="dressing-preview-title">Dark Mane</strong></div>
+      <div class="dressing-preview-stage">
+        <img id="dressing-preview-image" src="./assets/images/dressing-room/sets/dark-mane.png" alt="Personagem usando o conjunto Dark Mane" decoding="async">
+        <p id="dressing-preview-error" class="dressing-preview-error" hidden>Não foi possível carregar esta imagem. Confira o nome e o formato do arquivo na pasta de conjuntos.</p>
       </div>
-      <div class="dressing-background-picker" role="group" aria-label="Escolher cor de fundo da composição">
-        <div class="dressing-background-heading"><strong>Fundo de visualização</strong><span>Teste o contraste em ambientes claros e escuros</span></div>
-        <div class="dressing-background-swatches">
-          <button type="button" class="stage-bg-swatch active" data-stage-background="graphite" aria-label="Grafite atual" aria-pressed="true"><span></span><small>Grafite</small></button>
-          <button type="button" class="stage-bg-swatch" data-stage-background="black" aria-label="Preto" aria-pressed="false"><span></span><small>Preto</small></button>
-          <button type="button" class="stage-bg-swatch" data-stage-background="navy" aria-label="Azul escuro" aria-pressed="false"><span></span><small>Azul</small></button>
-          <button type="button" class="stage-bg-swatch" data-stage-background="gray" aria-label="Cinza médio" aria-pressed="false"><span></span><small>Cinza</small></button>
-          <button type="button" class="stage-bg-swatch" data-stage-background="silver" aria-label="Cinza claro" aria-pressed="false"><span></span><small>Prata</small></button>
-          <button type="button" class="stage-bg-swatch" data-stage-background="sand" aria-label="Areia clara" aria-pressed="false"><span></span><small>Areia</small></button>
-          <button type="button" class="stage-bg-swatch" data-stage-background="white" aria-label="Branco" aria-pressed="false"><span></span><small>Branco</small></button>
-        </div>
-      </div>
-      <p class="composition-note">As peças usam os encaixes aprovados nos previews. A capa permanece atrás do manequim; as demais camadas seguem a ordem de sobreposição validada.</p>
-      <div class="dressing-actions">
-        <button type="button" id="dressing-clear" class="secondary-action">Remover todas as peças</button>
-        <button type="button" id="dressing-save" class="primary-action">Salvar combinação</button>
-      </div>
-      <div class="dressing-status" id="dressing-status" aria-live="polite">Carregando o conjunto inicial…</div>
     </section>
-    <aside class="dressing-equipped">
-      <div class="dressing-panel-title"><span>LOADOUT</span><strong>Peças equipadas</strong></div>
-      <div id="dressing-equipped-list" class="dressing-equipped-list"><p>Nenhuma peça selecionada.</p></div>
-      <div class="dressing-saved"><strong>Combinações salvas</strong><div id="dressing-saved-list">Nenhuma combinação salva.</div></div>
+    <aside class="dressing-favorites">
+      <div class="dressing-panel-title"><span>SUA COLEÇÃO</span><strong>Favoritos</strong></div>
+      <div class="dressing-favorites-list" id="dressing-favorites-list" aria-live="polite"></div>
     </aside>
   </div>
 </section>
