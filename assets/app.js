@@ -212,9 +212,10 @@ function formatStatValue(statType,value){
  if(value===null||value===undefined||value==="")return value;
  const key=String(statType||"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const hasPercentSign=typeof value==="string"&&value.trim().endsWith("%");
- const numeric=Number(hasPercentSign?value.trim().slice(0,-1).trim():value);
+ const numericText=String(hasPercentSign?value.trim().slice(0,-1).trim():value).replace(",",".");
+ const numeric=Number(numericText);
  if(!Number.isFinite(numeric))return value;
- const isPercent=hasPercentSign||PERCENT_STAT_TYPES.has(key);
+ const isPercent=hasPercentSign||PERCENT_STAT_TYPES.has(key)||/(chance|rate|speed|reduction|resistance|increase|factor)/.test(key);
  if(isPercent){
   const percentage=hasPercentSign?numeric:(Math.abs(numeric)>=100?numeric/100:numeric);
   return percentage.toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";
