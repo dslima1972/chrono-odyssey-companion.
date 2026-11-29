@@ -622,3 +622,42 @@
   object-fit:contain;flex:0 0 18px;opacity:.92;
 }
 #equipment-view .detail-option-row .roll-choice-copy{flex:1;min-width:0}
+
+
+/* Ícone junto ao nome da estatística (segunda coluna), sem ocupar coluna própria. */
+#equipment-view .roll-stat-values{
+  display:inline-flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:4px 12px!important;min-width:0!important;
+}
+#equipment-view .roll-stat-value{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  min-width:0!important;white-space:nowrap!important;
+}
+#equipment-view .roll-stat-value .roll-stat-label{
+  display:inline-flex!important;align-items:center!important;gap:5px!important;
+  min-width:0!important;white-space:nowrap!important;
+}
+#equipment-view .roll-stat-value .attribute-line-icon-wrap{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 16px!important;width:16px!important;height:16px!important;min-width:16px!important;
+}
+#equipment-view .roll-stat-value .attribute-line-icon{
+  display:block!important;width:16px!important;height:16px!important;
+  max-width:16px!important;max-height:16px!important;object-fit:contain!important;
+}
+#equipment-view .roll-stat-value>strong{white-space:nowrap!important;flex:0 0 auto!important}
+#equipment-view .roll-choice-copy>small{
+  display:block!important;min-width:0!important;
+}
+#equipment-view .accessory-inspect-option{
+  display:grid!important;grid-template-columns:minmax(105px,auto) minmax(0,1fr)!important;
+  align-items:center!important;gap:8px 12px!important;min-width:0!important;
+}
+#equipment-view .accessory-inspect-option>strong{min-width:0!important}
+#equipment-view .accessory-inspect-stat-value{display:block!important;min-width:0!important}
+@media(max-width:600px){
+  #equipment-view .accessory-inspect-option{
+    grid-template-columns:minmax(90px,auto) minmax(0,1fr)!important;
+    gap:6px 8px!important;
+  }
+}
