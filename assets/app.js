@@ -223,6 +223,10 @@ function formatStatValue(statType,value){
   numeric=Number(rawText.replace(",","."));
  }
  if(!Number.isFinite(numeric))return value;
+ // Defesa Física e Mágica chegam em milésimos no conjunto de dados.
+ // Ex.: 1329042 representa 1329.042 e deve ser exibido como 1329.
+ const identity=normalizeStatIdentity(statType);
+ if(identity==="physicaldefense"||identity==="magicdefense")numeric/=1000;
  const isPercent=hasPercentSign||PERCENT_STAT_TYPES.has(key)||/(chance|rate|speed|reduction|resistance|increase|factor)/.test(key);
  if(isPercent){
   const percentage=hasPercentSign?numeric:(Math.abs(numeric)>=100?numeric/100:numeric);
