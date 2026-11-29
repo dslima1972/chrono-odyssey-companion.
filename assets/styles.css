@@ -5193,7 +5193,9 @@ footer{color:#7890a0}
 #build-view.build-planner-v2 .bp2-skill-search input:focus{
  border-color:var(--bp2-class-accent,#b9955e);box-shadow:0 0 0 2px color-mix(in srgb,var(--bp2-class-accent,#b9955e) 16%,transparent);
 }
-#build-view.build-planner-v2 .bp2-skill-node-wrap.is-search-dimmed{opacity:.28;filter:saturate(.45)}
+#build-view.build-planner-v2 .bp2-skill-node-wrap.is-search-dimmed{opacity:.42;filter:saturate(.55);pointer-events:auto}
+#build-view.build-planner-v2 .bp2-skill-node-wrap.is-search-dimmed .bp2-skill-node,
+#build-view.build-planner-v2 .bp2-skill-node-wrap.is-search-dimmed .bp2-skill-remove{pointer-events:auto;cursor:pointer}
 #build-view.build-planner-v2 .bp2-skill-node-wrap.is-search-match .bp2-skill-node{
  border-color:var(--bp2-class-accent,#d0ad70)!important;
  box-shadow:0 0 0 2px color-mix(in srgb,var(--bp2-class-accent,#d0ad70) 38%,transparent),0 0 12px color-mix(in srgb,var(--bp2-class-accent,#d0ad70) 28%,transparent);
