@@ -11,7 +11,8 @@ Esta pasta reúne as imagens utilizadas pelo Chrono Odyssey Companion. As pastas
 - `classes/weapons/details/`: imagens maiores usadas nas fichas e detalhes das armas.
 - `avatars/`: avatares-base usados em referências e protótipos do Provador.
 - `dressing-room/mannequin/`: manequins-base usados na composição.
-- `dressing-room/overlays/`: PNGs transparentes de equipamentos sobrepostos ao manequim.
+- `dressing-room/overlays/`: PNGs transparentes de equipamentos sobrepostos ao manequim (estrutura anterior, mantida como referência).
+- `dressing-room/sets/`: imagens completas de personagens vestindo conjuntos inteiros de armadura, usadas na nova direção do Provador.
 - `armor/`, `materials/` e `map/`: espaços reservados para imagens dessas seções conforme forem desenvolvidas.
 - `shared/`: imagens utilizadas por mais de uma seção.
 
