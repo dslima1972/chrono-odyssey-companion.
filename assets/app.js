@@ -914,8 +914,16 @@ function findAccessoryGearScore(item){
  return null;
 }
 function renderAccessoryStats(item){
- const entries=dedupeStatEntries(getItemStatEntries(item));
  const progression=findAccessoryGearScore(item);
+ // O valor de capacidade de peso é armazenado em décimos: 5 representa 50.
+ const entries=dedupeStatEntries(getItemStatEntries(item)).map(entry=>{
+  const identity=normalizeStatIdentity(entry.key);
+  if(identity==="bagweightincrease"||identity==="bagweightcapacityboost"){
+   const numeric=Number(String(entry.value).replace(",", "."));
+   if(Number.isFinite(numeric))return {...entry,value:numeric*10};
+  }
+  return entry;
+ }).filter(entry=>!progression||normalizeStatIdentity(entry.key)!==normalizeStatIdentity(progression.statType));
  const score=progression?defaultGearScore(item,progression.levels):null;
  let rows="";
  if(progression){
