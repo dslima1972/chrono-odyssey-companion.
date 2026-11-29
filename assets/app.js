@@ -1553,7 +1553,7 @@ function buildSkillLevel(id,index){return Math.max(0,Number(buildSkillState(inde
 function buildSkillMastery(index){return buildSkillPointCount(index)}
 function buildSkillIconUrl(skill){
  if(!skill?.icon)return "";
- const path=String(skill.icon).replace(/\\.([^./]+)$/,"");
+ const path=String(skill.icon).replace(/\.([^./]+)$/,"");
  return "https://cdn.questlog.gg/chrono-odyssey"+path+".webp";
 }
 function buildSkillTranslation(skill,level){
