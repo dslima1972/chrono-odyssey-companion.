@@ -226,7 +226,20 @@ function attributeIconKey(statType,label){
  const raw=String(statType||label||"").trim();
  if(!raw)return "";
  const normalized=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
- const aliases={forca:"strength",strength:"strength",destreza:"dexterity",dexterity:"dexterity",inteligencia:"intelligence",intelligence:"intelligence",vitalidade:"vitality",vitality:"vitality",sabedoria:"wisdom",wisdom:"wisdom"};
+ const aliases={
+  forca:"strength",strength:"strength",destreza:"dexterity",dexterity:"dexterity",
+  inteligencia:"intellect",intelligence:"intellect",intellect:"intellect",vitalidade:"vitality",vitality:"vitality",sabedoria:"wisdom",wisdom:"wisdom",
+  chanceacertocritico:"crit-rate",criticalchance:"crit-rate",criticalhitchance:"crit-rate",critrate:"crit-rate",
+  criticaldamage:"crit-damage-boost",criticalhitdamage:"crit-damage-boost",critdamageboost:"crit-damage-boost",
+  criticaldamagereduction:"crit-damage-reduction",criticalhitdamagereduction:"crit-damage-reduction",critdamagereduction:"crit-damage-reduction",
+  criticalresistance:"crit-resistance",criticalhitresistance:"crit-resistance",critresistance:"crit-resistance",
+  damageboost:"damage-boost",damageboostboss:"damage-boost- boss",damageboostmonster:"damage-boost- monster",damageboostpvp:"damage-boost- pvp",
+  damagereduction:"damage-reduction",damagereductionboss:"damage-reduction-boss",damagereductionmonster:"damage-reduction-monster",damagereductionpvp:"damage-reduction-pvp",
+  damageovertimeattack:"damage-over-time-attack",hprecoverypersecond:"hp-recovery-per-second",
+  maxstamina:"max-stamina",movementspeed:"movement-speed",potionrecoveryboost:"potion-recovery-boost",
+  staggerboostadditional:"stagger-boost-additional",staggerdamage:"stagger-damage",
+  staminarecovery:"stamina-recovery",staminareduction:"stamina-reduction"
+ };
  if(aliases[normalized])return aliases[normalized];
  return raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/([A-Z]+)([A-Z][a-z])/g,"$1-$2").replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
@@ -415,7 +428,7 @@ function renderSuffixes(item){
  suffixes.forEach((suffix,index)=>{
   const value=gearScoreValueMarkup(suffix,score,suffix.statType??suffix.type);
   const chance=Number.isFinite(Number(suffix.chancePercentage))?' · '+Number(suffix.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'% de chance':"";
-  rows.push('<label class="suffix-row detail-option-row roll-choice"><input type="radio" name="'+escapeHtml(group)+'" data-suffix-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" value="'+index+'" '+(chosenSuffix===String(index)?'checked':'')+'><span class="roll-choice-copy"><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><small>'+value+escapeHtml(chance)+'</small></span></label>');
+  rows.push('<label class="suffix-row detail-option-row roll-choice"><input type="radio" name="'+escapeHtml(group)+'" data-suffix-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" value="'+index+'" '+(chosenSuffix===String(index)?'checked':'')+'><span class="attribute-line-icon-wrap">'+attributeIconMarkup(suffix.statType??suffix.type??suffix.name,suffix.name||"Sufixo")+'</span><span class="roll-choice-copy"><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><small>'+value+escapeHtml(chance)+'</small></span></label>');
  });
  return optionListMarkup("Sufixo · escolha 1",rows,"suffix-options");
 }
@@ -446,7 +459,7 @@ function renderPerks(item){
   const chance=Number.isFinite(Number(perk.chancePercentage))?' · '+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'% de chance':"";
   const meta="";
   const selectedPerks=equipmentRollSelection(item).perks||[];
-  rows.push('<label class="perk-row detail-option-row roll-choice"><input type="checkbox" data-perk-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+(Number.isFinite(limit)?Math.max(0,limit):0)+'" '+(selectedPerks.includes(key)?'checked ':'')+(!(Number.isFinite(limit)&&limit>0)?'disabled':'')+'><span class="roll-choice-copy"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><small>'+escapeHtml(meta)+(meta?' · ':'')+value+escapeHtml(chance)+'</small></span></label>');
+  rows.push('<label class="perk-row detail-option-row roll-choice"><input type="checkbox" data-perk-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+(Number.isFinite(limit)?Math.max(0,limit):0)+'" '+(selectedPerks.includes(key)?'checked ':'')+(!(Number.isFinite(limit)&&limit>0)?'disabled':'')+'><span class="attribute-line-icon-wrap">'+attributeIconMarkup(perk.statType??perk.type??perk.name,perk.name||"Perk")+'</span><span class="roll-choice-copy"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><small>'+escapeHtml(meta)+(meta?' · ':'')+value+escapeHtml(chance)+'</small></span></label>');
  }
  const unique=info.uniquePerk??stats.uniquePerk;
  for(const perk of perkEntries(unique)){const key=String(perk.id||perk.name||perk.description||"").toLowerCase();if(!key||seen.has("unique:"+key))continue;seen.add("unique:"+key);rows.push('<div class="perk-row detail-option-row unique-perk"><strong>'+escapeHtml(perk.name||"Perk exclusivo")+' <small>Exclusivo</small></strong><span>'+escapeHtml(perk.description||"Efeito descrito na ficha do item")+'</span></div>')}
