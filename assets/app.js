@@ -402,7 +402,7 @@ function optionStatEntries(option,score){
 function optionStatsMarkup(option,score){
  const entries=optionStatEntries(option,score);
  if(!entries.length)return '<span class="roll-value">Valor não informado</span>';
- return '<span class="roll-stat-values">'+entries.map(entry=>'<span class="roll-stat-value"><small>'+escapeHtml(entry.label)+'</small><strong '+(entry.levels?'data-gear-score-map="'+escapeHtml(JSON.stringify(entry.levels))+'" data-stat-type="'+escapeHtml(entry.key)+'" data-stat-field="'+escapeHtml(entry.field||"")+'"':'')+'>'+escapeHtml(formatStatValue(entry.key,entry.value))+'</strong></span>').join("")+'</span>';
+ return '<span class="roll-stat-values">'+entries.map(entry=>'<span class="roll-stat-value"><small class="roll-stat-label"><span class="attribute-line-icon-wrap">'+attributeIconMarkup(entry.key,entry.label)+'</span>'+escapeHtml(entry.label)+'</small><strong '+(entry.levels?'data-gear-score-map="'+escapeHtml(JSON.stringify(entry.levels))+'" data-stat-type="'+escapeHtml(entry.key)+'" data-stat-field="'+escapeHtml(entry.field||"")+'"':'')+'>'+escapeHtml(formatStatValue(entry.key,entry.value))+'</strong></span>').join("")+'</span>';
 }
 function gearScoreValueMarkup(option,score,statType){return optionStatsMarkup(option,score)}
 function itemCurrentGearScore(item){
@@ -428,7 +428,7 @@ function renderSuffixes(item){
  suffixes.forEach((suffix,index)=>{
   const value=gearScoreValueMarkup(suffix,score,suffix.statType??suffix.type);
   const chance=Number.isFinite(Number(suffix.chancePercentage))?' · '+Number(suffix.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'% de chance':"";
-  rows.push('<label class="suffix-row detail-option-row roll-choice"><input type="radio" name="'+escapeHtml(group)+'" data-suffix-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" value="'+index+'" '+(chosenSuffix===String(index)?'checked':'')+'><span class="attribute-line-icon-wrap">'+attributeIconMarkup(suffix.statType??suffix.type??suffix.name,suffix.name||"Sufixo")+'</span><span class="roll-choice-copy"><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><small>'+value+escapeHtml(chance)+'</small></span></label>');
+  rows.push('<label class="suffix-row detail-option-row roll-choice"><input type="radio" name="'+escapeHtml(group)+'" data-suffix-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" value="'+index+'" '+(chosenSuffix===String(index)?'checked':'')+'><span class="roll-choice-copy"><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><small>'+value+escapeHtml(chance)+'</small></span></label>');
  });
  return optionListMarkup("Sufixo · escolha 1",rows,"suffix-options");
 }
@@ -459,7 +459,7 @@ function renderPerks(item){
   const chance=Number.isFinite(Number(perk.chancePercentage))?' · '+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'% de chance':"";
   const meta="";
   const selectedPerks=equipmentRollSelection(item).perks||[];
-  rows.push('<label class="perk-row detail-option-row roll-choice"><input type="checkbox" data-perk-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+(Number.isFinite(limit)?Math.max(0,limit):0)+'" '+(selectedPerks.includes(key)?'checked ':'')+(!(Number.isFinite(limit)&&limit>0)?'disabled':'')+'><span class="attribute-line-icon-wrap">'+attributeIconMarkup(perk.statType??perk.type??perk.name,perk.name||"Perk")+'</span><span class="roll-choice-copy"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><small>'+escapeHtml(meta)+(meta?' · ':'')+value+escapeHtml(chance)+'</small></span></label>');
+  rows.push('<label class="perk-row detail-option-row roll-choice"><input type="checkbox" data-perk-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+(Number.isFinite(limit)?Math.max(0,limit):0)+'" '+(selectedPerks.includes(key)?'checked ':'')+(!(Number.isFinite(limit)&&limit>0)?'disabled':'')+'><span class="roll-choice-copy"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><small>'+escapeHtml(meta)+(meta?' · ':'')+value+escapeHtml(chance)+'</small></span></label>');
  }
  const unique=info.uniquePerk??stats.uniquePerk;
  for(const perk of perkEntries(unique)){const key=String(perk.id||perk.name||perk.description||"").toLowerCase();if(!key||seen.has("unique:"+key))continue;seen.add("unique:"+key);rows.push('<div class="perk-row detail-option-row unique-perk"><strong>'+escapeHtml(perk.name||"Perk exclusivo")+' <small>Exclusivo</small></strong><span>'+escapeHtml(perk.description||"Efeito descrito na ficha do item")+'</span></div>')}
@@ -916,7 +916,7 @@ function renderAccessoryReadOnlyOptions(item){
  const suffixRows=suffixes.map(suffix=>{
   const value=gearScoreValueMarkup(suffix,score,suffix.statType??suffix.type);
   const chance=Number.isFinite(Number(suffix.chancePercentage))?'<small>'+Number(suffix.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
-  return '<div class="accessory-inspect-option"><span class="attribute-line-icon-wrap">'+attributeIconMarkup(suffix.statType??suffix.type??suffix.name,suffix.name||"Sufixo")+'</span><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><span>'+value+'</span>'+chance+'</div>';
+  return '<div class="accessory-inspect-option"><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><span class="accessory-inspect-stat-value">'+value+chance+'</span></div>';
  }).join("");
  const suffixSection=suffixAllowed&&(suffixRows||grade.suffix===true)
   ?'<details class="accessory-inspect-accordion"><summary><span>Possible Suffixes</span><em>'+(suffixes.length||"—")+'</em></summary><div class="accessory-inspect-options">'+(suffixRows||'<p class="detail-muted">Nenhuma opção retornada pela ficha.</p>')+'</div></details>':"";
@@ -927,7 +927,7 @@ function renderAccessoryReadOnlyOptions(item){
   const value=gearScoreValueMarkup(perk,score,perk.statType);
   const chance=Number.isFinite(Number(perk.chancePercentage))?'<small>'+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
   
-  perkRows.push('<div class="accessory-inspect-option"><span class="attribute-line-icon-wrap">'+attributeIconMarkup(perk.statType??perk.type??perk.name,perk.name||"Perk")+'</span><strong>'+escapeHtml(perk.name||"Perk")+'</strong><span>'+value+'</span>'+chance+'</div>');
+  perkRows.push('<div class="accessory-inspect-option"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><span class="accessory-inspect-stat-value">'+value+chance+'</span></div>');
  }
  const unique=[...perkEntries(info.uniquePerk??stats.uniquePerk),...perkEntries(info.specialPerks??stats.specialPerks)];
  for(const perk of unique){
