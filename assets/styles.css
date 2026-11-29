@@ -5070,3 +5070,45 @@ footer{color:#7890a0}
 #build-view.build-planner-v2 .bp2-active-skill-slot.is-filled{
  background:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 30%,#171316)!important;
 }
+
+
+/* BUILD PLANNER — estado visual dos slots: classe vazio, raridade equipado */
+#build-view.build-planner-v2 .bp2-equipment .build-slot.is-empty{
+ background:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 18%,#111923)!important;
+ border-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 48%,#344858)!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot.is-empty .build-slot-icon{
+ background:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 28%,#0b1219)!important;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bp2-class-accent,#8caec3) 40%,transparent)!important;
+ color:var(--bp2-class-accent,#8caec3)!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot.has-item{
+ background:linear-gradient(145deg,
+   color-mix(in srgb,var(--rarity,#aab2b9) 42%,#111923),
+   color-mix(in srgb,var(--rarity,#aab2b9) 25%,#0b121a))!important;
+ border-color:color-mix(in srgb,var(--rarity,#aab2b9) 76%,#344858)!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot.has-item .build-slot-icon{
+ background:color-mix(in srgb,var(--rarity,#aab2b9) 34%,#0b121a)!important;
+ background-image:none!important;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rarity,#aab2b9) 58%,transparent)!important;
+ border-color:color-mix(in srgb,var(--rarity,#aab2b9) 58%,transparent)!important;
+}
+#build-view.build-planner-v2 .bp2-equipment .build-slot.has-item .build-slot-icon img{
+ background:transparent!important;
+}
+
+/* Ícones de atributos dentro das linhas de sufixos e perks */
+#build-view.build-planner-v2 .build-config-perk .attribute-line-icon-wrap,
+#build-view.build-planner-v2 .build-config-perk .attribute-line-icon-wrap img,
+#build-view.build-planner-v2 .build-config-perk .attribute-line-icon-wrap svg{
+ width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;
+ min-width:16px!important;min-height:16px!important;flex:0 0 16px!important;
+ object-fit:contain!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+#build-view.build-planner-v2 .build-config-perk img{
+ max-width:16px!important;max-height:16px!important;object-fit:contain!important;
+}
+#build-view.build-planner-v2 .build-config-perk>span{
+ min-width:0!important;align-items:center!important;
+}
