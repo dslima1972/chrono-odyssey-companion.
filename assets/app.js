@@ -231,14 +231,16 @@ function attributeIconKey(statType,label){
   inteligencia:"intellect",intelligence:"intellect",intellect:"intellect",vitalidade:"vitality",vitality:"vitality",sabedoria:"wisdom",wisdom:"wisdom",
   chanceacertocritico:"crit-rate",criticalchance:"crit-rate",criticalhitchance:"crit-rate",critrate:"crit-rate",
   criticaldamage:"crit-damage-boost",criticalhitdamage:"crit-damage-boost",critdamageboost:"crit-damage-boost",
-  criticaldamagereduction:"crit-damage-reduction",criticalhitdamagereduction:"crit-damage-reduction",critdamagereduction:"crit-damage-reduction",
+  criticaldamagereduction:"crit-damage-reduction",criticalhitdamagereduction:"crit-damage-reduction",criticalhitdamagereduce:"crit-damage-reduction",critdamagereduction:"crit-damage-reduction",
   criticalresistance:"crit-resistance",criticalhitresistance:"crit-resistance",critresistance:"crit-resistance",
   damageboost:"damage-boost",damageboostboss:"damage-boost- boss",damageboostmonster:"damage-boost- monster",damageboostpvp:"damage-boost- pvp",
+  increasedamage:"damage-boost",increasedamageboss:"damage-boost- boss",increasedamagenormalmob:"damage-boost- monster",increasedamagehero:"damage-boost- pvp",
   damagereduction:"damage-reduction",damagereductionboss:"damage-reduction-boss",damagereductionmonster:"damage-reduction-monster",damagereductionpvp:"damage-reduction-pvp",
-  damageovertimeattack:"damage-over-time-attack",hprecoverypersecond:"hp-recovery-per-second",
-  maxstamina:"max-stamina",movementspeed:"movement-speed",potionrecoveryboost:"potion-recovery-boost",
-  staggerboostadditional:"stagger-boost-additional",staggerdamage:"stagger-damage",
-  staminarecovery:"stamina-recovery",staminareduction:"stamina-reduction"
+  reducedamage:"damage-reduction",reducedamageboss:"damage-reduction-boss",reducedamagenormalmob:"damage-reduction-monster",reducedamagehero:"damage-reduction-pvp",
+  damageovertimeattack:"damage-over-time-attack",dotattackpower:"damage-over-time-attack",hprecoverypersecond:"hp-recovery-per-second",liferegenpersecond:"hp-recovery-per-second",
+  maxstamina:"max-stamina",maximumstamina:"max-stamina",movementspeed:"movement-speed",movementspeedfactor:"movement-speed",potionrecoveryboost:"potion-recovery-boost",increasepotionliferecovery:"potion-recovery-boost",
+  staggerboostadditional:"stagger-boost-additional",staggerenforce:"stagger-boost-additional",staggerdamage:"stagger-damage",damageonstagger:"stagger-damage",
+  staminarecovery:"stamina-recovery",staminaregenpersecond:"stamina-recovery",staminareduction:"stamina-reduction",decreasestaminacostfactor:"stamina-reduction"
  };
  if(aliases[normalized])return aliases[normalized];
  return raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/([A-Z]+)([A-Z][a-z])/g,"$1-$2").replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -442,11 +444,10 @@ function perkValueRange(perk){
 }
 function perkEntries(source){
  if(!source)return [];
- if(Array.isArray(source))return source.filter(x=>x&&typeof x==="object");
+ if(Array.isArray(source))return source.flatMap(perkEntries);
  if(typeof source!=="object")return [];
- if(source.perks&&typeof source.perks==="object")return perkEntries(source.perks);
  if(source.name||source.description)return [source];
- return Object.values(source).filter(x=>x&&typeof x==="object"&&(x.name||x.description));
+ return Object.values(source).flatMap(perkEntries);
 }
 function renderPerks(item){
  const stats=item?.itemStats||{},info=item?.itemInfo||{},grade=itemGradeInfo(item);
