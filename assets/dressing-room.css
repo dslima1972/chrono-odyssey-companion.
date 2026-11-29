@@ -244,24 +244,24 @@
  .dressing-set-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 
-/* Provador — fundo das miniaturas conforme a raridade do equipamento */
+/* Provador — fundos sólidos por raridade, sem transparência azulada */
 .dressing-room-sets .dressing-set-item-images img.rarity-common{
- background:linear-gradient(145deg,rgba(145,153,160,.28),rgba(92,101,110,.18));
- border:1px solid rgba(165,174,182,.52);
+ background:linear-gradient(145deg,#8b9299,#5d646b)!important;
+ border:1px solid #b5bdc4!important;
 }
 .dressing-room-sets .dressing-set-item-images img.rarity-uncommon{
- background:linear-gradient(145deg,rgba(75,151,91,.32),rgba(43,104,60,.2));
- border:1px solid rgba(105,190,121,.58);
+ background:linear-gradient(145deg,#347c45,#20542e)!important;
+ border:1px solid #65ad72!important;
 }
 .dressing-room-sets .dressing-set-item-images img.rarity-rare{
- background:linear-gradient(145deg,rgba(65,124,198,.34),rgba(39,78,139,.2));
- border:1px solid rgba(105,160,231,.62);
+ background:linear-gradient(145deg,#2864aa,#193e72)!important;
+ border:1px solid #6b9fe0!important;
 }
 .dressing-room-sets .dressing-set-item-images img.rarity-epic{
- background:linear-gradient(145deg,rgba(139,83,190,.36),rgba(86,48,131,.22));
- border:1px solid rgba(177,119,225,.66);
+ background:linear-gradient(145deg,#7842a6,#49266f)!important;
+ border:1px solid #b17ad7!important;
 }
 .dressing-room-sets .dressing-set-item-images img.rarity-legendary{
- background:linear-gradient(145deg,rgba(194,143,48,.38),rgba(126,83,25,.22));
- border:1px solid rgba(224,177,83,.7);
+ background:linear-gradient(145deg,#b98224,#795016)!important;
+ border:1px solid #e4bb62!important;
 }
