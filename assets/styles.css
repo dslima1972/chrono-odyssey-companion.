@@ -5203,3 +5203,17 @@ footer{color:#7890a0}
 @media(max-width:560px){
  #build-view.build-planner-v2 .bp2-skill-search{grid-template-columns:1fr;gap:5px}
 }
+
+
+/* BUILD PLANNER — reposiciona a arte Idle no painel central Personagem */
+#build-view.build-planner-v2 .bp2-character #build-character img.build-character-idle{
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:translateY(4%) scale(.74)!important;
+  transform-origin:center center!important;
+}
+@media(max-width:760px){
+  #build-view.build-planner-v2 .bp2-character #build-character img.build-character-idle{
+    transform:translateY(2%) scale(.72)!important;
+  }
+}
