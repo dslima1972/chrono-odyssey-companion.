@@ -917,7 +917,7 @@ function renderAccessoryReadOnlyOptions(item){
  const suffixRows=suffixes.map(suffix=>{
   const value=gearScoreValueMarkup(suffix,score,suffix.statType??suffix.type);
   const chance=Number.isFinite(Number(suffix.chancePercentage))?'<small>'+Number(suffix.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
-  return '<div class="accessory-inspect-option"><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><span class="accessory-inspect-stat-value">'+value+chance+'</span></div>';
+  return '<div class="accessory-inspect-option"><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><span class="accessory-inspect-stat-value">'+value+'</span>'+ (chance?'<small class="accessory-inspect-chance">'+Number(suffix.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"")+'</div>';
  }).join("");
  const suffixSection=suffixAllowed&&(suffixRows||grade.suffix===true)
   ?'<details class="accessory-inspect-accordion"><summary><span>Possible Suffixes</span><em>'+(suffixes.length||"—")+'</em></summary><div class="accessory-inspect-options">'+(suffixRows||'<p class="detail-muted">Nenhuma opção retornada pela ficha.</p>')+'</div></details>':"";
@@ -928,12 +928,12 @@ function renderAccessoryReadOnlyOptions(item){
   const value=gearScoreValueMarkup(perk,score,perk.statType);
   const chance=Number.isFinite(Number(perk.chancePercentage))?'<small>'+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
   
-  perkRows.push('<div class="accessory-inspect-option"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><span class="accessory-inspect-stat-value">'+value+chance+'</span></div>');
+  perkRows.push('<div class="accessory-inspect-option"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><span class="accessory-inspect-stat-value">'+value+'</span>'+ (chance?'<small class="accessory-inspect-chance">'+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"")+'</div>');
  }
  const unique=[...perkEntries(info.uniquePerk??stats.uniquePerk),...perkEntries(info.specialPerks??stats.specialPerks)];
  for(const perk of unique){
   const key=String(perk.id||perk.name||perk.description||"").toLowerCase();if(!key||seen.has("unique:"+key))continue;seen.add("unique:"+key);
-  perkRows.push('<div class="accessory-inspect-option accessory-inspect-unique"><strong>'+escapeHtml(perk.name||"Perk especial")+'</strong><span>'+escapeHtml(perk.description||"")+'</span></div>');
+  perkRows.push('<div class="accessory-inspect-option accessory-inspect-unique"><strong>'+escapeHtml(perk.name||"Perk especial")+'</strong><span class="accessory-inspect-description">'+escapeHtml(perk.description||"")+'</span></div>');
  }
  const perkSection=perkRows.length?'<details class="accessory-inspect-accordion"><summary><span>Possible Perks</span><em>'+perkRows.length+(Number.isFinite(limit)?' · até '+Math.max(0,limit):"")+'</em></summary><div class="accessory-inspect-options">'+perkRows.join("")+'</div></details>':"";
  return '<section class="accessory-inspect-rolls">'+suffixSection+perkSection+'</section>';
