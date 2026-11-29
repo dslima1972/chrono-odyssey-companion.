@@ -5041,24 +5041,24 @@ footer{color:#7890a0}
 }
 
 
-/* BUILD PLANNER — superfícies com tonalidade direta da classe (sem sobreposição de washes) */
+/* BUILD PLANNER — fundos de classe alinhados ao painel da página Classes */
 #build-view.build-planner-v2 .bp2-config,
 #build-view.build-planner-v2 .bp2-equipment,
 #build-view.build-planner-v2 .bp2-character,
 #build-view.build-planner-v2 .bp2-summary,
 #build-view.build-planner-v2 .bp2-skill-tree{
  background:linear-gradient(145deg,
-   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 17%,#1a2632),
-   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 10%,#111923) 58%,
-   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 7%,#0d151e))!important;
+   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 19%,#211719),
+   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 13%,#171316) 58%,
+   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 9%,#100f12))!important;
  background-image:none!important;
 }
 #build-view.build-planner-v2 #build-character{
  background:radial-gradient(ellipse at 50% 42%,
-   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 30%,#344858) 0%,
-   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 18%,#1a2632) 48%,
-   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 9%,#111923) 100%)!important;
- border-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 34%,#344858)!important;
+   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 38%,#302022) 0%,
+   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 25%,#211719) 48%,
+   color-mix(in srgb,var(--bp2-class-accent,#8caec3) 13%,#100f12) 100%)!important;
+ border-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 38%,#392629)!important;
 }
 #build-view.build-planner-v2 .bp2-equipment,
 #build-view.build-planner-v2 .bp2-character,
@@ -5068,5 +5068,5 @@ footer{color:#7890a0}
  border-color:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 30%,var(--bp2-line))!important;
 }
 #build-view.build-planner-v2 .bp2-active-skill-slot.is-filled{
- background:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 30%,#111923)!important;
+ background:color-mix(in srgb,var(--bp2-class-accent,#8caec3) 30%,#171316)!important;
 }
