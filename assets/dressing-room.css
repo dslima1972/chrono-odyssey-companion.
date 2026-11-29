@@ -267,10 +267,7 @@
 }
 
 
-/* Provador — moldura de exposição para a imagem completa do conjunto */
-.dressing-room-sets .dressing-preview{
- background:rgba(13,20,28,.62);
-}
+/* Provador — moldura ajustada à proporção nativa das imagens (1024 × 1536) */
 .dressing-room-sets .dressing-preview-stage{
  position:relative;
  display:grid;
@@ -287,72 +284,75 @@
 }
 .dressing-room-sets .dressing-preview-frame{
  position:relative;
- display:flex;
- flex-direction:column;
- width:100%;
+ display:block;
+ width:auto;
  height:100%;
- min-height:490px;
+ max-width:100%;
  max-height:780px;
- padding:9px;
+ min-height:0;
+ aspect-ratio:2 / 3;
+ padding:0;
  overflow:hidden;
- border:1px solid rgba(151,164,173,.42);
+ border:1px solid rgba(151,164,173,.48);
  border-radius:5px;
- background:
-  linear-gradient(135deg,rgba(192,204,211,.08),transparent 18%,transparent 82%,rgba(192,204,211,.06)),
-  linear-gradient(155deg,#202b35 0%,#111a23 48%,#0b1219 100%);
+ background:#101820;
  box-shadow:
   0 12px 28px rgba(0,0,0,.32),
   inset 0 1px 0 rgba(255,255,255,.09),
-  inset 0 0 0 3px rgba(5,10,15,.52),
-  inset 0 0 22px rgba(0,0,0,.25);
+  0 0 0 3px rgba(5,10,15,.52);
 }
 .dressing-room-sets .dressing-preview-frame::before{
  content:"";
  position:absolute;
  z-index:2;
  inset:5px;
- border:1px solid rgba(194,160,101,.22);
+ border:1px solid rgba(194,160,101,.28);
  border-radius:2px;
  pointer-events:none;
 }
 .dressing-room-sets .dressing-preview-heading{
- position:relative;
- z-index:1;
+ position:absolute;
+ z-index:3;
+ top:7px;
+ left:7px;
+ right:7px;
  display:flex;
- flex-direction:row;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- min-height:43px;
- margin:0 2px 8px;
- padding:3px 9px 9px;
- border-bottom:1px solid rgba(166,151,119,.25);
+ flex-direction:column;
+ align-items:flex-start;
+ justify-content:center;
+ gap:3px;
+ min-height:0;
+ margin:0;
+ padding:10px 12px 12px;
+ border:0;
+ border-radius:2px 2px 0 0;
+ background:linear-gradient(180deg,rgba(5,10,15,.78),rgba(5,10,15,.42) 72%,transparent);
 }
 .dressing-room-sets .dressing-preview-heading>span{
- color:#aeb9c2;
- font-size:9px;
+ color:#d1d8dd;
+ font-size:8px;
  letter-spacing:1.35px;
 }
 .dressing-room-sets .dressing-preview-heading>strong{
- color:#e7d2a5;
+ color:#f0d9a8;
  font-family:Cinzel,serif;
  font-size:15px;
  font-weight:600;
- text-align:right;
- text-shadow:0 1px 8px rgba(196,163,105,.16);
+ text-align:left;
+ text-shadow:0 1px 8px rgba(0,0,0,.8);
 }
 .dressing-room-sets .dressing-preview-frame>img{
- position:relative;
+ position:absolute;
  z-index:1;
+ inset:0;
  display:block;
- flex:1 1 auto;
  width:100%;
- height:0;
- min-height:0;
+ height:100%;
  max-height:none;
- object-fit:contain;
+ object-fit:cover;
  object-position:center;
- border-radius:2px;
+ border:0;
+ border-radius:0;
 }
 .dressing-room-sets .dressing-preview-error{
  position:absolute;
@@ -360,8 +360,7 @@
 }
 @media(max-width:700px){
  .dressing-room-sets .dressing-preview-stage{min-height:420px;padding:8px}
- .dressing-room-sets .dressing-preview-frame{min-height:400px;padding:7px}
- .dressing-room-sets .dressing-preview-heading{min-height:39px;padding-bottom:7px}
+ .dressing-room-sets .dressing-preview-frame{height:100%;max-height:68vh}
+ .dressing-room-sets .dressing-preview-heading{top:6px;left:6px;right:6px;padding:9px 10px 11px}
  .dressing-room-sets .dressing-preview-heading>strong{font-size:13px}
- .dressing-room-sets .dressing-preview-frame>img{max-height:68vh}
 }
