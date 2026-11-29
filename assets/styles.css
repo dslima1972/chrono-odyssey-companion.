@@ -3707,7 +3707,7 @@ footer{color:#7890a0}
 #build-view.build-planner-v2 .build-character-placeholder strong{font:500 13px Cinzel,Georgia,serif;color:var(--bp2-text)}
 #build-view.build-planner-v2 .build-character-placeholder small{font:10px Inter,sans-serif;color:var(--bp2-muted)}
 #build-view.build-planner-v2 #build-class-summary{margin:0;color:var(--bp2-muted);font:10px/1.4 Inter,sans-serif;text-align:center}
-#build-view.build-planner-v2 .bp2-summary{display:flex;flex-direction:column;gap:9px;overflow:hidden}
+#build-view.build-planner-v2 .bp2-summary{display:flex;flex-direction:column;gap:9px;overflow-y:auto!important;overflow-x:hidden}
 #build-view.build-planner-v2 .build-selected-stats{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-height:0;overflow:auto}
 #build-view.build-planner-v2 .build-stat-summary-card{padding:7px!important;background:linear-gradient(145deg,rgba(26,38,50,.95),rgba(13,21,30,.98))!important;border:1px solid var(--bp2-line)!important;border-radius:2px}
 #build-view.build-planner-v2 .build-stat-summary-card>header{gap:7px;margin:0 0 5px}
