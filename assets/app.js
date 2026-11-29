@@ -227,7 +227,7 @@ function attributeIconKey(statType,label){
  const normalized=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const aliases={forca:"strength",strength:"strength",destreza:"dexterity",dexterity:"dexterity",inteligencia:"intelligence",intelligence:"intelligence",vitalidade:"vitality",vitality:"vitality",sabedoria:"wisdom",wisdom:"wisdom"};
  if(aliases[normalized])return aliases[normalized];
- return raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ return raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/([A-Z]+)([A-Z][a-z])/g,"$1-$2").replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
 function attributeIconMarkup(statType,label){
  const key=attributeIconKey(statType,label);
