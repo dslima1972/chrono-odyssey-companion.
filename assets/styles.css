@@ -5165,7 +5165,7 @@ footer{color:#7890a0}
 #build-view.build-planner-v2 .build-config-suffix .build-config-option-stats{
  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
  gap:7px 16px!important;min-width:0!important;width:100%!important;
- padding:7px 9px!important;background:rgba(5,12,18,.32)!important;
+ padding:7px 9px!important;background:transparent!important;
  border-left:2px solid rgba(193,166,109,.48)!important;
 }
 #build-view.build-planner-v2 .build-config-suffix .roll-stat-values{
