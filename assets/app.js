@@ -211,12 +211,28 @@ const PERCENT_STAT_TYPES=new Set(["increasedamage","damageincrease","damageboost
 function formatStatValue(statType,value){
  if(value===null||value===undefined||value==="")return value;
  const key=String(statType||"").toLowerCase().replace(/[^a-z0-9]/g,"");
- if(!PERCENT_STAT_TYPES.has(key))return value;
- if(typeof value==="string"&&value.trim().endsWith("%"))return value;
- const numeric=Number(value);
+ const hasPercentSign=typeof value==="string"&&value.trim().endsWith("%");
+ const numeric=Number(hasPercentSign?value.trim().slice(0,-1).trim():value);
  if(!Number.isFinite(numeric))return value;
- const percentage=Math.abs(numeric)>=100?numeric/100:numeric;
- return percentage.toLocaleString("pt-BR",{minimumFractionDigits:3,maximumFractionDigits:3})+"%";
+ const isPercent=hasPercentSign||PERCENT_STAT_TYPES.has(key);
+ if(isPercent){
+  const percentage=hasPercentSign?numeric:(Math.abs(numeric)>=100?numeric/100:numeric);
+  return percentage.toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";
+ }
+ return numeric.toLocaleString("pt-BR",{maximumFractionDigits:0});
+}
+function attributeIconKey(statType,label){
+ const raw=String(statType||label||"").trim();
+ if(!raw)return "";
+ const normalized=raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const aliases={forca:"strength",strength:"strength",destreza:"dexterity",dexterity:"dexterity",inteligencia:"intelligence",intelligence:"intelligence",vitalidade:"vitality",vitality:"vitality",sabedoria:"wisdom",wisdom:"wisdom"};
+ if(aliases[normalized])return aliases[normalized];
+ return raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+}
+function attributeIconMarkup(statType,label){
+ const key=attributeIconKey(statType,label);
+ if(!key)return "";
+ return '<img class="attribute-line-icon" src="./assets/images/attributes/'+escapeHtml(key)+'.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">';
 }
 function detailField(label,value){if(value===undefined||value===null||value==="")return "";return '<div class="detail-field"><small>'+escapeHtml(label)+'</small><strong>'+escapeHtml(Array.isArray(value)?value.join(", "):String(value))+'</strong></div>'}
 function resolveItemStatValue(raw,item){
@@ -886,7 +902,7 @@ function renderAccessoryReadOnlyOptions(item){
  const suffixRows=suffixes.map(suffix=>{
   const value=gearScoreValueMarkup(suffix,score,suffix.statType??suffix.type);
   const chance=Number.isFinite(Number(suffix.chancePercentage))?'<small>'+Number(suffix.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
-  return '<div class="accessory-inspect-option"><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><span>'+value+'</span>'+chance+'</div>';
+  return '<div class="accessory-inspect-option"><span class="attribute-line-icon-wrap">'+attributeIconMarkup(suffix.statType??suffix.type??suffix.name,suffix.name||"Sufixo")+'</span><strong>'+escapeHtml(suffix.name||"Sufixo")+'</strong><span>'+value+'</span>'+chance+'</div>';
  }).join("");
  const suffixSection=suffixAllowed&&(suffixRows||grade.suffix===true)
   ?'<details class="accessory-inspect-accordion"><summary><span>Possible Suffixes</span><em>'+(suffixes.length||"—")+'</em></summary><div class="accessory-inspect-options">'+(suffixRows||'<p class="detail-muted">Nenhuma opção retornada pela ficha.</p>')+'</div></details>':"";
@@ -897,7 +913,7 @@ function renderAccessoryReadOnlyOptions(item){
   const value=gearScoreValueMarkup(perk,score,perk.statType);
   const chance=Number.isFinite(Number(perk.chancePercentage))?'<small>'+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
   
-  perkRows.push('<div class="accessory-inspect-option"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><span>'+value+'</span>'+chance+'</div>');
+  perkRows.push('<div class="accessory-inspect-option"><span class="attribute-line-icon-wrap">'+attributeIconMarkup(perk.statType??perk.type??perk.name,perk.name||"Perk")+'</span><strong>'+escapeHtml(perk.name||"Perk")+'</strong><span>'+value+'</span>'+chance+'</div>');
  }
  const unique=[...perkEntries(info.uniquePerk??stats.uniquePerk),...perkEntries(info.specialPerks??stats.specialPerks)];
  for(const perk of unique){
