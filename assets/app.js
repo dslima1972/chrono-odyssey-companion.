@@ -1610,15 +1610,18 @@ function renderBuildSkillTree(){
  '<section class="bp2-skill-group"><h3>Habilidades ativas e aprimoramentos</h3><div class="bp2-skill-chains">'+chains+'</div></section>'+
  '<section class="bp2-skill-group"><h3>Habilidades passivas</h3><div class="bp2-skill-passive-grid">'+passives.map(skill=>buildSkillNodeMarkup(skill,index,"passive")).join("")+'</div></section>';
 }
+function buildSkillClassAccent(){
+ return ({Swordsman:"#8caec3",Ranger:"#83b78d",Paladin:"#c5a45e",Sorcerer:"#9a8bd0",Berserker:"#bd7168",Assassin:"#a08da9"})[buildState.className]||"#b9955e";
+}
 function renderBuildActiveSlots(){
  const render=(index,id)=>{
   const target=$(id);if(!target)return;
-  const state=buildSkillState(index),weapon=buildSkillWeaponType(index);
+  const state=buildSkillState(index),weapon=buildSkillWeaponType(index),accent=buildSkillClassAccent();
   target.innerHTML=Array.from({length:4},(_,slot)=>{
    const skillId=state.equipped[slot],skill=buildSkillIndex.get(String(skillId)),valid=skill&&buildSkillLevel(skillId,index)>0;
    if(skillId&&!valid)state.equipped[slot]="";
    const icon=valid?buildSkillIconUrl(skill):"",image=icon?'<img src="'+escapeHtml(icon)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':"";
-   return '<button type="button" class="bp2-active-skill-slot'+(valid?' is-filled':'')+'" data-build-active-slot="'+index+'" data-slot-index="'+slot+'" aria-label="'+escapeHtml((index?'Arma secundária':'Arma principal')+' · espaço '+(slot+1)+(valid?' · '+skill.name:' vazio'))+'" title="'+escapeHtml(valid?skill.name:'Selecionar habilidade ativa')+'">'+image+(valid?'':'<span>＋</span>')+'</button>';
+   return '<button type="button" class="bp2-active-skill-slot'+(valid?' is-filled':'')+'" style="--skill-class-accent:'+accent+'" data-build-active-slot="'+index+'" data-slot-index="'+slot+'" aria-label="'+escapeHtml((index?'Arma secundária':'Arma principal')+' · espaço '+(slot+1)+(valid?' · '+skill.name:' vazio'))+'" title="'+escapeHtml(valid?skill.name:'Selecionar habilidades ativas')+'">'+image+(valid?'':'<span>＋</span>')+'</button>';
   }).join("");
   target.parentElement.hidden=!weapon;
  };
@@ -1671,11 +1674,16 @@ function removeBuildSkillPoint(id,index){
  if(buildSkillKind(skill)==="active"&&buildSkillLevel(id,index)===0)state.equipped=state.equipped.map(value=>String(value)===String(id)?"":value);
  renderBuildSkillsUI();
 }
-function openBuildActiveSkillPicker(index,slot){
- const target=$("build-active-skill-picker");if(!target)return;
- buildSkillPickerState={index,slot};const records=buildSkillsForWeapon(index).filter(skill=>buildSkillKind(skill)==="active"&&buildSkillLevel(skill.id,index)>0);
+function renderBuildActiveSkillPicker(){
+ const target=$("build-active-skill-picker");if(!target||!buildSkillPickerState)return;
+ const {index}=buildSkillPickerState,state=buildSkillState(index),selected=state.equipped.filter(Boolean);
+ const records=buildSkillsForWeapon(index).filter(skill=>buildSkillKind(skill)==="active"&&buildSkillLevel(skill.id,index)>0);
  target.hidden=false;
- target.innerHTML='<div class="bp2-active-picker-head"><strong>Selecionar habilidade · '+escapeHtml(index?'Arma secundária':'Arma principal')+'</strong><button type="button" data-build-active-picker-close>Fechar ×</button></div><div class="bp2-active-picker-options">'+(records.length?records.map(skill=>{const icon=buildSkillIconUrl(skill);return '<button type="button" data-build-active-choose="'+escapeHtml(skill.id)+'" title="'+escapeHtml(skill.name)+'">'+(icon?'<img src="'+escapeHtml(icon)+'" alt="">':'✦')+'<span>'+escapeHtml(skill.name)+'</span></button>'}).join(""):'<p class="build-empty">Aprenda uma habilidade ativa na árvore antes de equipá-la.</p>')+'</div><button type="button" class="bp2-active-clear" data-build-active-clear>Limpar este espaço</button>';
+ target.innerHTML='<div class="bp2-active-picker-head"><strong>Escolher habilidades · '+escapeHtml(index?'Arma secundária':'Arma principal')+' <small>('+selected.length+'/4)</small></strong><button type="button" data-build-active-picker-close>Fechar ×</button></div><p class="bp2-active-picker-hint">Selecione até quatro habilidades. Clique novamente em uma selecionada para removê-la.</p><div class="bp2-active-picker-options">'+(records.length?records.map(skill=>{const icon=buildSkillIconUrl(skill),position=state.equipped.indexOf(String(skill.id)),active=position>=0;return '<button type="button" class="'+(active?'is-selected':'')+'" data-build-active-choose="'+escapeHtml(skill.id)+'" aria-pressed="'+String(active)+'" title="'+escapeHtml(skill.name)+'">'+(icon?'<img src="'+escapeHtml(icon)+'" alt="">':'✦')+'<span>'+escapeHtml(skill.name)+'</span>'+(active?'<b>'+(position+1)+'</b>':'')+'</button>'}).join(""):'<p class="build-empty">Aprenda uma habilidade ativa na árvore antes de equipá-la.</p>')+'</div><div class="bp2-active-picker-foot"><span>'+selected.length+' de 4 espaços preenchidos</span><button type="button" class="bp2-active-clear" data-build-active-clear>Limpar seleção</button><button type="button" class="bp2-active-done" data-build-active-picker-close>Concluir</button></div>';
+}
+function openBuildActiveSkillPicker(index){
+ const target=$("build-active-skill-picker");if(!target)return;
+ buildSkillPickerState={index};renderBuildActiveSkillPicker();
 }
 async function initBuildSkillsIntegration(){
  ensureBuildSkillState();
@@ -1703,11 +1711,16 @@ function handleBuildSkillTreeClick(event){
   learnBuildSkill(skill,index);return;
  }
  const slot=event.target.closest("[data-build-active-slot]");
- if(slot){openBuildActiveSkillPicker(Number(slot.dataset.buildActiveSlot),Number(slot.dataset.slotIndex));return}
+ if(slot){openBuildActiveSkillPicker(Number(slot.dataset.buildActiveSlot));return}
  const choose=event.target.closest("[data-build-active-choose]");
- if(choose&&buildSkillPickerState){const {index,slot}=buildSkillPickerState;buildSkillState(index).equipped[slot]=String(choose.dataset.buildActiveChoose);$("build-active-skill-picker").hidden=true;renderBuildActiveSlots();return}
- if(event.target.closest("[data-build-active-clear]")&&buildSkillPickerState){const {index,slot}=buildSkillPickerState;buildSkillState(index).equipped[slot]="";$("build-active-skill-picker").hidden=true;renderBuildActiveSlots();return}
- if(event.target.closest("[data-build-active-picker-close]")){$("build-active-skill-picker").hidden=true;return}
+ if(choose&&buildSkillPickerState){
+  const {index}=buildSkillPickerState,state=buildSkillState(index),id=String(choose.dataset.buildActiveChoose),position=state.equipped.indexOf(id);
+  if(position>=0)state.equipped[position]="";
+  else {const empty=state.equipped.findIndex(value=>!value);if(empty>=0)state.equipped[empty]=id;}
+  renderBuildActiveSlots();renderBuildActiveSkillPicker();return;
+ }
+ if(event.target.closest("[data-build-active-clear]")&&buildSkillPickerState){buildSkillState(buildSkillPickerState.index).equipped=["","","",""];renderBuildActiveSlots();renderBuildActiveSkillPicker();return}
+ if(event.target.closest("[data-build-active-picker-close]")){const picker=$("build-active-skill-picker");if(picker)picker.hidden=true;buildSkillPickerState=null;return}
  if(event.target.closest("[data-build-skill-detail-close]")){$("build-skill-detail").hidden=true;return}
 }
 
