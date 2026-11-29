@@ -716,7 +716,7 @@
    em vez de disputar espaço dentro da coluna do atributo. */
 #equipment-view .equipment-inspect-card .accessory-inspect-option{
   display:grid!important;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 54px!important;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) 54px!important;
   align-items:center!important;
   column-gap:10px!important;
   row-gap:3px!important;
