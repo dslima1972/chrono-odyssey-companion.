@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-11-30T21:46:48.090Z",
+  "summary": {
+    "pageCount": 24,
+    "totalListRecords": 926,
+    "uniqueRecipeCount": 926,
+    "successfulDetails": 926,
+    "failedDetails": 0,
+    "duplicateIdCount": 0,
+    "repeatedNameCount": 20,
+    "incompleteRecipeCount": 13,
+    "invalidIngredientOrOutputCount": 0
+  },
+  "duplicateIds": [],
+  "repeatedNames": [
+    {
+      "name": "Processed Lumber",
+      "count": 2
+    },
+    {
+      "name": "Sturdy Lumber",
+      "count": 2
+    },
+    {
+      "name": "Red Lumber",
+      "count": 2
+    },
+    {
+      "name": "Arche Lumber",
+      "count": 2
+    },
+    {
+      "name": "Golden Arche Lumber",
+      "count": 2
+    },
+    {
+      "name": "Ramie Cloth",
+      "count": 2
+    },
+    {
+      "name": "Linen Cloth",
+      "count": 2
+    },
+    {
+      "name": "Cotton Cloth",
+      "count": 2
+    },
+    {
+      "name": "Silk Cloth",
+      "count": 2
+    },
+    {
+      "name": "Arche Silk Cloth",
+      "count": 2
+    },
+    {
+      "name": "Thin Leather",
+      "count": 2
+    },
+    {
+      "name": "Leather",
+      "count": 2
+    },
+    {
+      "name": "Thick Leather",
+      "count": 2
+    },
+    {
+      "name": "Sturdy Leather",
+      "count": 2
+    },
+    {
+      "name": "Arche Leather",
+      "count": 2
+    },
+    {
+      "name": "Thin Solvent Reagent",
+      "count": 3
+    },
+    {
+      "name": "Health Potion",
+      "count": 3
+    },
+    {
+      "name": "Hearty Pottage",
+      "count": 3
+    },
+    {
+      "name": "Graverobber Scale Coif",
+      "count": 2
+    },
+    {
+      "name": "Royal Knight Helm",
+      "count": 2
+    }
+  ],
+  "failures": [],
+  "incompleteRecipes": [
+    {
+      "id": "103",
+      "name": "Hearty Pottage",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1056",
+      "name": "Uncommon Hearty Pottage",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1055",
+      "name": "Hearty Pottage",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1059",
+      "name": "Prime Hearty Pottage",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1058",
+      "name": "Superior Hearty Pottage",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1057",
+      "name": "Advanced Hearty Pottage",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1070",
+      "name": "Guardian's Grilled Fish",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1072",
+      "name": "Advanced Guardian's Grilled Fish",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1071",
+      "name": "Uncommon Guardian's Grilled Fish",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1073",
+      "name": "Superior Guardian's Grilled Fish",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1074",
+      "name": "Prime Guardian's Grilled Fish",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "1089",
+      "name": "Grilled Mushrooms",
+      "hasInputs": false,
+      "hasOutputs": true
+    },
+    {
+      "id": "203",
+      "name": "Hearty Pottage",
+      "hasInputs": false,
+      "hasOutputs": true
+    }
+  ],
+  "invalidCounts": []
+}
