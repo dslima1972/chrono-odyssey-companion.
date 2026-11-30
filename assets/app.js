@@ -574,7 +574,7 @@ $("search").addEventListener("input",renderList);$("class-filter").addEventListe
 
 let armors=[],selectedArmor=null,armorMode="pieces",armorDetailsPromise=null;
 let accessories=[],selectedAccessory=null,accessoryDetailsPromise=null;
-let materials=[],chronotectors=[],selectedMaterial=null,selectedChronotector=null;
+let materials=[],chronotectors=[],selectedMaterial=null,selectedChronotector=null,resourceDetails={};
 const ARMOR_TYPES={head:"Elmo",helmet:"Elmo",shoulder:"Ombros",shoulders:"Ombros",chest:"Peitoral",body:"Peitoral",hands:"Luvas",gloves:"Luvas",waist:"Cintura",legs:"Calça",pants:"Calça",feet:"Botas",boots:"Botas",back:"Capa",cloak:"Capa"};
 const ARMOR_TYPE_ICONS={head:"♜",helmet:"♜",shoulder:"♢",shoulders:"♢",chest:"⬡",body:"⬡",hands:"✥",gloves:"✥",waist:"⌁",legs:"♧",pants:"♧",feet:"⌑",boots:"⌑",back:"✧",cloak:"✧"};
 const statIndexData={weapon:null,armor:null,accessory:null};
@@ -1794,11 +1794,27 @@ const MATERIAL_CATEGORY_LABELS={
 };
 function materialCategoryLabel(item){const key=String(item?.subCategory||"").toLowerCase();return MATERIAL_CATEGORY_LABELS[key]||key||"Categoria não identificada"}
 
+function resourceRelationSection(title,rows){
+ if(!Array.isArray(rows)||!rows.length)return "";
+ return '<section class="resource-detail-section"><h4>'+escapeHtml(title)+'</h4><ul>'+rows.map(row=>'<li>'+escapeHtml(row.name||row.title||"Registro")+'</li>').join("")+'</ul></section>';
+}
 function resourceDetailMarkup(item,kind){
+ const detail=resourceDetails[String(item.id||item.compoundId||"")]||{};
  const category=materialCategoryLabel(item),grade=rarity(item),image=accessoryImageMarkup(item,"accessory-inspect-image");
- const name=item.name||"Item",nameSize=name.length>54?19:name.length>40?22:name.length>28?26:name.length>18?31:38;
+ const name=item.name||detail.name||"Item",nameSize=name.length>54?19:name.length>40?22:name.length>28?26:name.length>18?31:38;
  const heading=kind==="chronotector"?"CHRONOTECTOR":"MATERIAL E RECURSO";
- return '<article class="detail-panel accessory-inspect-card equipment-inspect-card resource-inspect-card" style="--rarity:'+rarityStyle(item)+';--item-name-size:'+nameSize+'px"><header class="accessory-inspect-header"><div class="accessory-inspect-heading"><div class="accessory-inspect-meta detail-header-meta"><span class="accessory-inspect-meta-value">'+escapeHtml(heading)+'</span><span class="accessory-inspect-meta-value rarity-value">'+escapeHtml(grade)+'</span><span class="accessory-inspect-meta-value">'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(name)+'</h3></div><div class="accessory-inspect-art">'+image+'</div></header><div class="detail-live"><p class="detail-muted">O export do Questlog não inclui descrição, atributos ou local de obtenção para este registro. Nenhuma informação adicional foi presumida.</p><div class="resource-detail-id">ID: '+escapeHtml(item.id||item.compoundId||"—")+'</div></div></article>';
+ const description=String(detail.description||"").trim();
+ const descriptionHtml=description?escapeHtml(description).replaceAll("&lt;br&gt;","<br>").replaceAll("&lt;br/&gt;","<br>").replaceAll("&lt;br /&gt;","<br>"):'<span class="detail-muted">O Questlog não disponibilizou uma descrição para este registro.</span>';
+ const info=detail.itemInfo||{};
+ const infoRows=[["Tier",info.tier],["Peso",info.weight],["Nível necessário",Number(info.requiredLevel)>0?info.requiredLevel:null],["Preço de venda",info.sellPrice]].filter(entry=>entry[1]!==null&&entry[1]!==undefined);
+ const infoMarkup=infoRows.length?'<section class="resource-detail-section"><h4>INFORMAÇÕES DO ITEM</h4><div class="resource-detail-properties">'+infoRows.map(([label,value])=>'<div><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(String(value))+'</strong></div>').join("")+'</div></section>':"";
+ const relations=[
+  resourceRelationSection("Utilizado em receitas",detail.itemIsIngredientOfRecipes),
+  resourceRelationSection("Obtido como resultado de receitas",detail.itemIsResultOfRecipes),
+  resourceRelationSection("Vendido por NPCs",detail.itemIsSoldByNpcs),
+  resourceRelationSection("Recompensa de missões",detail.itemIsRewardOfQuests)
+ ].join("");
+ return '<article class="detail-panel accessory-inspect-card equipment-inspect-card resource-inspect-card" style="--rarity:'+rarityStyle(item)+';--item-name-size:'+nameSize+'px"><header class="accessory-inspect-header"><div class="accessory-inspect-heading"><div class="accessory-inspect-meta detail-header-meta"><span class="accessory-inspect-meta-value">'+escapeHtml(heading)+'</span><span class="accessory-inspect-meta-value rarity-value">'+escapeHtml(grade)+'</span><span class="accessory-inspect-meta-value">'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(name)+'</h3></div><div class="accessory-inspect-art">'+image+'</div></header><div class="detail-live"><section class="resource-detail-section"><h4>DESCRIÇÃO</h4><p>'+descriptionHtml+'</p></section>'+infoMarkup+relations+'<div class="resource-detail-id">ID: '+escapeHtml(item.id||item.compoundId||"—")+'</div></div></article>';
 }
 function mountResourceDetail(kind){
  const prefix=kind==="chronotector"?"chronotector":"materials";
@@ -1875,14 +1891,12 @@ window.addEventListener("resize",()=>{
 },{passive:true});
 async function loadMaterialsData(){
  try{
-  const response=await fetch("./data/materials-export.json.gz.b64?v=20261130materials1",{cache:"no-store"});
-  if(!response.ok)throw new Error("Arquivo de materiais não encontrado.");
-  const encoded=await response.text();
-  const binary=atob(encoded),bytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
-  if(typeof DecompressionStream==="undefined")throw new Error("Este navegador não oferece suporte à leitura do arquivo compactado.");
-  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-  const records=await new Response(stream).json();
+  const response=await fetch("./data/materials-and-chronotector-details.json?v=20261130details1",{cache:"no-store"});
+  if(!response.ok)throw new Error("Arquivo de detalhes de materiais não encontrado.");
+  const payload=await response.json();
+  const catalog=payload.catalog||{};
+  resourceDetails=payload.items||{};
+  const records=Object.values(catalog);
   materials=records.filter(item=>!item.isDisabled&&item.subCategory!=="chronotector");
   chronotectors=records.filter(item=>!item.isDisabled&&item.subCategory==="chronotector");
   const categorySelect=$("materials-category-filter");
@@ -1892,13 +1906,13 @@ async function loadMaterialsData(){
   }
   fillRarityOptions("materials-rarity-filter");fillRarityOptions("chronotector-rarity-filter");
   renderResourceCatalog("materials");renderResourceCatalog("chronotector");
-  $("materials-data-status").textContent=materials.length+" registros carregados em "+new Set(materials.map(item=>item.subCategory)).size+" categorias. Gemas incluídas; Chronotectors apresentados em seção separada.";
+  $("materials-data-status").textContent=materials.length+" registros carregados em "+new Set(materials.map(item=>item.subCategory)).size+" categorias. Descrições e relações disponíveis no Questlog incluídas.";
   $("chronotector-data-status").textContent=chronotectors.length+" registros de Chronotector carregados separadamente.";
  }catch(error){
   console.error("Materiais e Recursos:",error);
   ["materials","chronotector"].forEach(prefix=>{
    const status=$(prefix+"-data-status"),list=$(prefix+"-list");
-   if(status)status.textContent="Não foi possível carregar os dados locais. Verifique o arquivo compactado do catálogo.";
+   if(status)status.textContent="Não foi possível carregar os dados detalhados. Verifique o arquivo JSON do catálogo.";
    if(list)list.innerHTML='<div class="empty-state">O catálogo não pôde ser carregado.</div>';
   });
  }
