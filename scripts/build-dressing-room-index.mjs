@@ -69,7 +69,7 @@ for (const family of families) {
     const suffix = String(index + 1).padStart(2, "0");
     const itemIds = [];
     for (const slot of ["1", "2", "3", "4", "5"]) {
-      const itemId = family.prefix + slot + suffix;
+      const itemId = family.prefix + slot + "5" + suffix;
       if (byId.has(itemId)) itemIds.push(itemId);
     }
     if (itemIds.length < 3) return;
