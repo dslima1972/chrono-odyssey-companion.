@@ -9,27 +9,27 @@ const rarityByGrade = { 0: "Comum", 1: "Incomum", 2: "Raro", 3: "Épico", 4: "Le
 const imageExtensions = new Set([".webp", ".png", ".jpg", ".jpeg"]);
 const ARMOR_SET_SLOTS = new Set(["head", "chest", "hands", "legs", "feet"]);
 const ARMOR_SET_SUFFIXES = {
-  head: /\\s+(?:(?:masked|horned|skull|feathered|witch|wreath|full|great|leather|verdant|ebony|arming)\\s+)*(?:masked coif|coif|helm|helmet|hat|hood|cap|beret|circlet|hornhelm|skull cap|arming cap|headpiece|headgear|crown)$/i,
-  chest: /\\s+(?:upper garment|combat suit|chain mail|armor|armour|brigandine|tunic|robe|cuirass|chestpiece|vest|jacket|mail)$/i,
-  hands: /\\s+(?:bracers?|armguards?|gauntlets?|gloves?|vambraces?|handguards?)$/i,
-  legs: /\\s+(?:bases leggings|leg guards|leggings?|legguards?|pants|trousers|breeches|bases|kilt|greaves|legwear)$/i,
-  feet: /\\s+(?:boots|shoes|footwear)$/i
+  head: /\s+(?:(?:masked|horned|skull|feathered|witch|wreath|full|great|leather|verdant|ebony|arming)\s+)*(?:masked coif|coif|helm|helmet|hat|hood|cap|beret|circlet|hornhelm|skull cap|arming cap|headpiece|headgear|crown)$/i,
+  chest: /\s+(?:upper garment|combat suit|chain mail|armor|armour|brigandine|tunic|robe|cuirass|chestpiece|vest|jacket|mail)$/i,
+  hands: /\s+(?:bracers?|armguards?|gauntlets?|gloves?|vambraces?|handguards?)$/i,
+  legs: /\s+(?:bases leggings|leg guards|leggings?|legguards?|pants|trousers|breeches|bases|kilt|greaves|legwear)$/i,
+  feet: /\s+(?:boots|shoes|footwear)$/i
 };
 
 function armorSetBase(item) {
-  const original = String(item?.name || "").replace(/\\s*\\([^)]*\\)\\s*$/, "").trim();
-  if (!original || /^Ragged\\b/i.test(original)) return "";
+  const original = String(item?.name || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (!original || /^Ragged\b/i.test(original)) return "";
   const pattern = ARMOR_SET_SUFFIXES[String(item?.subCategory || "").toLowerCase()];
   if (!pattern) return "";
-  const base = original.replace(pattern, "").replace(/[\\s:–—-]+$/, "").trim();
+  const base = original.replace(pattern, "").replace(/[\s:–—-]+$/, "").trim();
   return base && base !== original ? base : "";
 }
 
 function armorSetGroupKey(item) {
   if (!ARMOR_SET_SLOTS.has(String(item?.subCategory || "").toLowerCase())) return "";
   const id = String(item?.id || item?.compoundId || "").replace(/^item-/, "");
-  if (/^112\\d{5}$/.test(id)) return "questlog:" + id.slice(0, 4) + id.slice(5);
-  if (/^3\\d{4}$/.test(id) && /^Elite Rodinian\\b/.test(String(item?.name || ""))) return "elite:" + id.slice(0, 2);
+  if (/^112\d{5}$/.test(id)) return "questlog:" + id.slice(0, 4) + id.slice(5);
+  if (/^3\d{4}$/.test(id) && /^Elite Rodinian\b/.test(String(item?.name || ""))) return "elite:" + id.slice(0, 2);
   const base = armorSetBase(item);
   return base ? "name:" + base.toLocaleLowerCase("en-US") : "";
 }
@@ -37,7 +37,7 @@ function armorSetGroupKey(item) {
 function armorSetGroupLabel(key, items) {
   if (key.startsWith("elite:")) {
     const idPrefix = key.slice(-2);
-    const material = items.map(item => String(item.name || "").match(/^Elite Rodinian\\s+(Plate|Leather)\\b/i)?.[1]).find(Boolean) || "";
+    const material = items.map(item => String(item.name || "").match(/^Elite Rodinian\s+(Plate|Leather)\b/i)?.[1]).find(Boolean) || "";
     return "Elite Rodinian" + (material ? " " + material : "") + " · Variante " + idPrefix;
   }
   const counts = new Map();
@@ -46,7 +46,7 @@ function armorSetGroupLabel(key, items) {
 }
 
 function slugify(value) {
-  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
@@ -113,7 +113,7 @@ const output = {
   sets
 };
 
-fs.writeFileSync(outputPath, JSON.stringify(output, null, 2) + "\\n");
+fs.writeFileSync(outputPath, JSON.stringify(output, null, 2) + "\n");
 console.log("Provador: " + sets.length + " conjuntos com 5 peças ou mais; " +
   sets.filter(set => set.src).length + " com imagem e " +
   sets.filter(set => !set.src).length + " sem imagem.");
