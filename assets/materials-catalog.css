@@ -126,6 +126,39 @@
 #chronotector-view .resource-inspect-card .detail-muted{
  color:#c5cbd0!important;font:400 11px/1.65 Inter,system-ui,sans-serif!important;margin:0;
 }
+#materials-view .resource-detail-section,
+#chronotector-view .resource-detail-section{
+ margin-top:16px;padding-top:13px;border-top:1px solid color-mix(in srgb,var(--rarity) 20%,transparent);
+}
+#materials-view .resource-detail-section h4,
+#chronotector-view .resource-detail-section h4{
+ margin:0 0 8px;color:var(--muted);font:600 9px/1.5 Inter,system-ui,sans-serif;letter-spacing:.12em;
+}
+#materials-view .resource-detail-section p,
+#chronotector-view .resource-detail-section p{
+ margin:0;color:var(--text);font:400 12px/1.75 Inter,system-ui,sans-serif;overflow-wrap:anywhere;
+}
+#materials-view .resource-detail-section ul,
+#chronotector-view .resource-detail-section ul{
+ display:grid;gap:6px;margin:0;padding-left:17px;color:var(--text);font:400 11px/1.6 Inter,system-ui,sans-serif;
+}
+#materials-view .resource-detail-properties,
+#chronotector-view .resource-detail-properties{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+}
+#materials-view .resource-detail-properties>div,
+#chronotector-view .resource-detail-properties>div{
+ display:flex;justify-content:space-between;gap:8px;padding:8px 10px;
+ background:color-mix(in srgb,var(--rarity) 5%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--rarity) 18%,transparent);
+ font:400 10px/1.4 Inter,system-ui,sans-serif;
+}
+#materials-view .resource-detail-properties span,
+#chronotector-view .resource-detail-properties span{color:var(--muted)}
+#materials-view .resource-detail-properties strong,
+#chronotector-view .resource-detail-properties strong{color:var(--text);font-weight:600;text-align:right}
+@media(max-width:420px){
+ #materials-view .resource-detail-properties,#chronotector-view .resource-detail-properties{grid-template-columns:1fr}
+}
 #materials-view .resource-detail-id,
 #chronotector-view .resource-detail-id{
  margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--rarity) 24%,transparent);
