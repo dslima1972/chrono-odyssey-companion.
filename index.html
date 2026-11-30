@@ -30,9 +30,9 @@
       <button type="button" class="header-nav-item" data-tab="classes" aria-current="false">Classes</button>
       <button type="button" class="header-nav-item" data-tab="skills" aria-current="false">Habilidades</button>
       <button type="button" class="header-nav-item" data-tab="equipment" aria-current="false">Equipamentos</button>
+      <button type="button" class="header-nav-item" data-tab="materials" aria-current="false">Materiais e Recursos</button>
       <button type="button" class="header-nav-item" data-tab="build" aria-current="false">Build Planner</button>
       <button type="button" class="header-nav-item" data-tab="provador" aria-current="false">Provador</button>
-      <button type="button" class="header-nav-item" data-tab="materials" aria-current="false">Materiais e Recursos</button>
       <button type="button" class="header-nav-item" data-tab="chronotector" aria-current="false">Chronotector</button>
       <button type="button" class="header-nav-item" data-tab="about" aria-current="false">Sobre</button>
     </nav>
@@ -238,7 +238,7 @@
         <select id="materials-category-filter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
         <select id="materials-rarity-filter" aria-label="Filtrar por raridade"><option value="">Todas as raridades</option></select>
       </div>
-      <div class="catalog-layout resource-layout">
+      <div class="catalog-layout resource-layout" id="materials-catalog-layout">
         <div class="weapon-list resource-list catalog-grid-view" id="materials-list"><div class="loading"><span class="spinner"></span>Carregando materiais…</div></div>
         <aside class="detail-panel empty-detail resource-detail" id="materials-detail"><div class="detail-ornament">✧</div><h3>Selecione um item</h3><p>Escolha um registro no catálogo para consultar os dados disponíveis.</p></aside>
       </div>
@@ -254,7 +254,7 @@
         <label class="search-wrap"><span>⌕</span><input id="chronotector-search" type="search" placeholder="Buscar Chronotector pelo nome ou ID…" autocomplete="off"></label>
         <select id="chronotector-rarity-filter" aria-label="Filtrar por raridade"><option value="">Todas as raridades</option></select>
       </div>
-      <div class="catalog-layout resource-layout">
+      <div class="catalog-layout resource-layout" id="chronotector-catalog-layout">
         <div class="weapon-list resource-list catalog-grid-view" id="chronotector-list"><div class="loading"><span class="spinner"></span>Carregando Chronotectors…</div></div>
         <aside class="detail-panel empty-detail resource-detail" id="chronotector-detail"><div class="detail-ornament">✧</div><h3>Selecione um registro</h3><p>Escolha um Chronotector para consultar os dados disponíveis.</p></aside>
       </div>
