@@ -364,3 +364,33 @@
  .dressing-room-sets .dressing-preview-heading{top:6px;left:6px;right:6px;padding:9px 10px 11px}
  .dressing-room-sets .dressing-preview-heading>strong{font-size:13px}
 }
+
+/* Provador — estado de conjunto sem imagem cadastrada */
+.dressing-room-sets .dressing-set-image-status{
+ color:#b8a47f;
+ font-size:10px;
+ line-height:1.35;
+}
+.dressing-room-sets .dressing-favorite-image-missing{
+ display:grid;
+ place-items:center;
+ width:43px;
+ min-height:52px;
+ flex:0 0 43px;
+ padding:4px;
+ border:1px dashed rgba(196,163,105,.38);
+ border-radius:4px;
+ color:#aab5bf;
+ background:rgba(7,13,19,.35);
+ font-size:8px;
+ line-height:1.25;
+ text-align:center;
+}
+.dressing-room-sets .dressing-preview-error{
+ max-width:340px;
+ padding:24px;
+ color:#c3b18f;
+ text-align:center;
+ font-size:13px;
+ line-height:1.6;
+}
