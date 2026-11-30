@@ -9,7 +9,19 @@ const sets=[
  {id:"bluescale",name:"Bluescale",rarity:"Lendário",src:"./assets/images/dressing-room/sets/bluescale.png",itemIds:["11251508","11252508","11253508","11254508","11255508"]},
  {id:"crescent",name:"Crescent",rarity:"Lendário",src:"./assets/images/dressing-room/sets/crescent.png",itemIds:["11271501","11272501","11273501","11274501","11275501"]},
  {id:"dark-mane",name:"Dark Mane",rarity:"Lendário",src:"./assets/images/dressing-room/sets/dark-mane.png",itemIds:["11271504","11272504","11273504","11274504","11275504"]},
- {id:"guardian-plate",name:"Guardian Plate",rarity:"Lendário",src:"./assets/images/dressing-room/sets/guardian-plate.png",itemIds:["11271505","11272505","11273505","11274505","11275505"]}
+ {id:"guardian-plate",name:"Guardian Plate",rarity:"Lendário",src:"./assets/images/dressing-room/sets/guardian-plate.png",itemIds:["11271505","11272505","11273505","11274505","11275505"]},
+ {id:"crimson-chain",name:"Crimson Chain",rarity:"Lendário",src:"./assets/images/dressing-room/sets/crimson-chain.png",itemIds:["11271508","11272508","11273508","11274508","11275508"]},
+ {id:"crimson-scorpion",name:"Crimson Scorpion",rarity:"Lendário",src:"./assets/images/dressing-room/sets/crimson-scorpion.png",itemIds:["11261510","11262510","11263510","11264510","11265510"]},
+ {id:"crimson-warlock",name:"Crimson Warlock",rarity:"Lendário",src:"./assets/images/dressing-room/sets/crimson-warlock.webp",itemIds:["11251507","11252507","11253507","11254507","11255507"]},
+ {id:"darkwing",name:"Darkwing",rarity:"Lendário",src:"./assets/images/dressing-room/sets/darkwing.webp",itemIds:["11251505","11252505","11253505","11254505","11255505"]},
+ {id:"fallen-knight",name:"Fallen Knight",rarity:"Lendário",src:"./assets/images/dressing-room/sets/fallen-knight.webp",itemIds:["11271506","11272506","11273506","11274506","11275506"]},
+ {id:"forerunner",name:"Forerunner",rarity:"Lendário",src:"./assets/images/dressing-room/sets/forerunner.webp",itemIds:["11251504","11252504","11253504","11254504","11255504"]},
+ {id:"frontier-defender",name:"Frontier Defender",rarity:"Lendário",src:"./assets/images/dressing-room/sets/frontier-defender.webp",itemIds:["11271507","11272507","11273507","11274507","11275507"]},
+ {id:"golden-defender-plate",name:"Golden Defender Plate",rarity:"Lendário",src:"./assets/images/dressing-room/sets/golden-defender-plate.webp",itemIds:["11271509","11272509","11273509","11274509","11275509"]},
+ {id:"golden-scale",name:"Golden Scale",rarity:"Lendário",src:"./assets/images/dressing-room/sets/golden-scale.webp",itemIds:["11271510","11272510","11273510","11274510","11275510"]},
+ {id:"guerillas",name:"Guerillas",rarity:"Lendário",src:"./assets/images/dressing-room/sets/guerillas.webp",itemIds:["11251501","11252501","11253501","11254501","11255501"]},
+ {id:"ichnus-hunter",name:"Ichnus Hunter",rarity:"Lendário",src:"./assets/images/dressing-room/sets/ichnus-hunter.webp",itemIds:["11261502","11262502","11263502","11264502","11265502"]},
+ {id:"lamia-slayer",name:"Lamia Slayer",rarity:"Lendário",src:"./assets/images/dressing-room/sets/lamia-slayer.webp",itemIds:["11261509","11262509","11263509","11264509","11265509"]}
 ];
 const favoritesKey="chronoDressingRoomFavoritesV1";
 const $=id=>document.getElementById(id);
