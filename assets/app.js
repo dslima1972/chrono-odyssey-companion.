@@ -1796,7 +1796,7 @@ function materialCategoryLabel(item){const key=String(item?.subCategory||"").toL
 function resourceDetailMarkup(item,kind){
  const category=materialCategoryLabel(item),grade=rarity(item),image=accessoryImageMarkup(item,"resource-detail-image");
  const heading=kind==="chronotector"?"Registro de Chronotector":"Registro de material";
- return '<article class="resource-inspect"><div class="resource-inspect-art">'+image+'</div><div class="resource-inspect-copy"><div class="eyebrow left">'+heading+'</div><h3>'+escapeHtml(item.name||"Item")+'</h3><div class="resource-inspect-meta"><span style="--rarity:'+rarityStyle(item)+'">'+escapeHtml(grade)+'</span><span>'+escapeHtml(category)+'</span></div><p class="resource-detail-note">O export do Questlog não inclui descrição, atributos ou local de obtenção para este registro. Nenhuma informação adicional foi presumida.</p><small>ID: '+escapeHtml(item.id||item.compoundId||"—")+'</small></div></article>';
+ return '<article class="resource-inspect"><div class="resource-inspect-art" style="--rarity:'+rarityStyle(item)+'">'+image+'</div><div class="resource-inspect-copy"><div class="eyebrow left">'+heading+'</div><h3>'+escapeHtml(item.name||"Item")+'</h3><div class="resource-inspect-meta"><span style="--rarity:'+rarityStyle(item)+'">'+escapeHtml(grade)+'</span><span>'+escapeHtml(category)+'</span></div><p class="resource-detail-note">O export do Questlog não inclui descrição, atributos ou local de obtenção para este registro. Nenhuma informação adicional foi presumida.</p><small>ID: '+escapeHtml(item.id||item.compoundId||"—")+'</small></div></article>';
 }
 function renderResourceCatalog(kind){
  const isChrono=kind==="chronotector",items=isChrono?chronotectors:materials;
@@ -1850,7 +1850,7 @@ async function loadMaterialsData(){
  try{
   const response=await fetch("./data/materials-export.json.gz.b64?v=20261130materials1",{cache:"no-store"});
   if(!response.ok)throw new Error("Arquivo de materiais não encontrado.");
-  const encoded=(await response.text()).replace(/\\s/g,"");
+  const encoded=await response.text();
   const binary=atob(encoded),bytes=new Uint8Array(binary.length);
   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
   if(typeof DecompressionStream==="undefined")throw new Error("Este navegador não oferece suporte à leitura do arquivo compactado.");
