@@ -1800,21 +1800,24 @@ function resourceRelationSection(title,rows){
 }
 function resourceDetailMarkup(item,kind){
  const detail=resourceDetails[String(item.id||item.compoundId||"")]||{};
- const category=materialCategoryLabel(item),grade=rarity(item),image=accessoryImageMarkup(item,"accessory-inspect-image");
+ const displayItem={...item,icon:detail.icon||item.icon};
+ const category=materialCategoryLabel(item),grade=rarity(item),image=accessoryImageMarkup(displayItem,"accessory-inspect-image");
  const name=item.name||detail.name||"Item",nameSize=name.length>54?19:name.length>40?22:name.length>28?26:name.length>18?31:38;
  const heading=kind==="chronotector"?"CHRONOTECTOR":"MATERIAL E RECURSO";
+ const tier=detail.itemInfo?.tier;
+ const tierMarkup=tier!==null&&tier!==undefined?'<span class="accessory-inspect-meta-value">TIER '+escapeHtml(String(tier))+'</span>':"";
  const description=String(detail.description||"").trim();
  const descriptionHtml=description?escapeHtml(description).replaceAll("&lt;br&gt;","<br>").replaceAll("&lt;br/&gt;","<br>").replaceAll("&lt;br /&gt;","<br>"):'<span class="detail-muted">O Questlog não disponibilizou uma descrição para este registro.</span>';
  const info=detail.itemInfo||{};
- const infoRows=[["Tier",info.tier],["Peso",info.weight],["Nível necessário",Number(info.requiredLevel)>0?info.requiredLevel:null],["Preço de venda",info.sellPrice]].filter(entry=>entry[1]!==null&&entry[1]!==undefined);
- const infoMarkup=infoRows.length?'<section class="resource-detail-section"><h4>INFORMAÇÕES DO ITEM</h4><div class="resource-detail-properties">'+infoRows.map(([label,value])=>'<div><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(String(value))+'</strong></div>').join("")+'</div></section>':"";
+ const footerRows=[["Nível necessário",Number(info.requiredLevel)>0?info.requiredLevel:null],["Peso",info.weight]].filter(entry=>entry[1]!==null&&entry[1]!==undefined);
+ const footerMarkup=footerRows.length?'<div class="resource-detail-footer">'+footerRows.map(([label,value])=>'<div><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(String(value))+'</strong></div>').join("")+'</div>':"";
  const relations=[
   resourceRelationSection("Utilizado em receitas",detail.itemIsIngredientOfRecipes),
   resourceRelationSection("Obtido como resultado de receitas",detail.itemIsResultOfRecipes),
   resourceRelationSection("Vendido por NPCs",detail.itemIsSoldByNpcs),
   resourceRelationSection("Recompensa de missões",detail.itemIsRewardOfQuests)
  ].join("");
- return '<article class="detail-panel accessory-inspect-card equipment-inspect-card resource-inspect-card" style="--rarity:'+rarityStyle(item)+';--item-name-size:'+nameSize+'px"><header class="accessory-inspect-header"><div class="accessory-inspect-heading"><div class="accessory-inspect-meta detail-header-meta"><span class="accessory-inspect-meta-value">'+escapeHtml(heading)+'</span><span class="accessory-inspect-meta-value rarity-value">'+escapeHtml(grade)+'</span><span class="accessory-inspect-meta-value">'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(name)+'</h3></div><div class="accessory-inspect-art">'+image+'</div></header><div class="detail-live"><section class="resource-detail-section"><h4>DESCRIÇÃO</h4><p>'+descriptionHtml+'</p></section>'+infoMarkup+relations+'<div class="resource-detail-id">ID: '+escapeHtml(item.id||item.compoundId||"—")+'</div></div></article>';
+ return '<article class="detail-panel accessory-inspect-card equipment-inspect-card resource-inspect-card" style="--rarity:'+rarityStyle(item)+';--item-name-size:'+nameSize+'px"><header class="accessory-inspect-header"><div class="accessory-inspect-heading"><div class="accessory-inspect-meta detail-header-meta"><span class="accessory-inspect-meta-value">'+escapeHtml(heading)+'</span>'+tierMarkup+'<span class="accessory-inspect-meta-value rarity-value">'+escapeHtml(grade)+'</span><span class="accessory-inspect-meta-value">'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(name)+'</h3></div><div class="accessory-inspect-art">'+image+'</div></header><div class="detail-live"><section class="resource-detail-section"><h4>DESCRIÇÃO</h4><p>'+descriptionHtml+'</p></section>'+relations+footerMarkup+'</div></article>';
 }
 function mountResourceDetail(kind){
  const prefix=kind==="chronotector"?"chronotector":"materials";
@@ -1896,7 +1899,7 @@ async function loadMaterialsData(){
   const payload=await response.json();
   const catalog=payload.catalog||{};
   resourceDetails=payload.items||{};
-  const records=Object.values(catalog);
+  const records=Object.values(catalog).map(item=>({...item,icon:resourceDetails[String(item.id||item.compoundId||"")]?.icon||item.icon}));
   materials=records.filter(item=>!item.isDisabled&&item.subCategory!=="chronotector");
   chronotectors=records.filter(item=>!item.isDisabled&&item.subCategory==="chronotector");
   const categorySelect=$("materials-category-filter");
