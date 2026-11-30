@@ -2,99 +2,119 @@ import fs from "node:fs";
 import path from "node:path";
 
 const armorData = JSON.parse(fs.readFileSync("data/armor-export.json", "utf8"));
-const armorItems = Array.isArray(armorData.items) ? armorData.items : [];
-const byId = new Map(armorItems.map(item => [String(item.id), item]));
+const armors = Array.isArray(armorData.items) ? armorData.items : [];
 const imageDirectory = "assets/images/dressing-room/sets";
 const outputPath = "data/dressing-room-sets.json";
 const rarityByGrade = { 0: "Comum", 1: "Incomum", 2: "Raro", 3: "Épico", 4: "Lendário" };
-const imageExtensions = [".webp", ".png", ".jpg", ".jpeg"];
-
-const families = [
-  { prefix: "1125", names: ["Guerillas", "Sharpshooter", "Shadowserpent", "Forerunner", "Darkwing", "Shadowdrake", "Crimson Warlock", "Bluescale", "Azure Wing", "Arcane Keeper Velvet"] },
-  { prefix: "1126", names: ["White Wolf", "Ichnus Hunter", "Black Rock", "Vanquisher", "Nightstalker", "Tarnished Dragonknight", "White Tiger", "Scorpion", "Lamia Slayer", "Crimson Scorpion"] },
-  { prefix: "1127", names: ["Crescent", "Punisher", "Arbiter Plate", "Dark Mane", "Guardian Plate", "Fallen Knight", "Frontier Defender", "Crimson Chain", "Golden Defender Plate", "Golden Scale"] }
-];
-
-const specialSets = [
-  { name: "Ancestral", itemIds: ["11671203", "11672203", "11673201", "11674201", "11675201", "11677204"] },
-  { name: "Stone Giant", itemIds: ["11671202", "11672202", "11655202"] },
-  { name: "Frontier", itemIds: ["11671204", "11672204", "11673202", "11674202", "11675202", "11677205"] },
-  { name: "Ferredoom", itemIds: ["11671301", "11654301", "11663301"] },
-  { name: "Giant Spider", itemIds: ["11651201", "11663201", "11664201"] },
-  { name: "Giant Scorpion", itemIds: ["11661304", "11673304", "11674304"] },
-  { name: "Gran Karif", itemIds: ["11651303", "11662303", "11675303"] },
-  { name: "Phantom", itemIds: ["11652302", "11653302", "11665302"] }
-];
-
-const idOverrides = {
-  "Arbiter Plate": "arbiter-plate",
-  "Arcane Keeper Velvet": "arcane-keeper-velvet",
-  "Guardian Plate": "guardian-plate",
-  "Golden Defender Plate": "golden-defender-plate"
+const imageExtensions = new Set([".webp", ".png", ".jpg", ".jpeg"]);
+const ARMOR_SET_SLOTS = new Set(["head", "chest", "hands", "legs", "feet"]);
+const ARMOR_SET_SUFFIXES = {
+  head: /\\s+(?:(?:masked|horned|skull|feathered|witch|wreath|full|great|leather|verdant|ebony|arming)\\s+)*(?:masked coif|coif|helm|helmet|hat|hood|cap|beret|circlet|hornhelm|skull cap|arming cap|headpiece|headgear|crown)$/i,
+  chest: /\\s+(?:upper garment|combat suit|chain mail|armor|armour|brigandine|tunic|robe|cuirass|chestpiece|vest|jacket|mail)$/i,
+  hands: /\\s+(?:bracers?|armguards?|gauntlets?|gloves?|vambraces?|handguards?)$/i,
+  legs: /\\s+(?:bases leggings|leg guards|leggings?|legguards?|pants|trousers|breeches|bases|kilt|greaves|legwear)$/i,
+  feet: /\\s+(?:boots|shoes|footwear)$/i
 };
-const imageAliases = {
-  "arbiter-plate": ["arbiter-plate"],
-  "arcane-keeper-velvet": ["arcane-keeper-velvet"],
-  "guardian-plate": ["guardian-plate"],
-  "golden-defender-plate": ["golden-defender-plate"]
-};
+
+function armorSetBase(item) {
+  const original = String(item?.name || "").replace(/\\s*\\([^)]*\\)\\s*$/, "").trim();
+  if (!original || /^Ragged\\b/i.test(original)) return "";
+  const pattern = ARMOR_SET_SUFFIXES[String(item?.subCategory || "").toLowerCase()];
+  if (!pattern) return "";
+  const base = original.replace(pattern, "").replace(/[\\s:–—-]+$/, "").trim();
+  return base && base !== original ? base : "";
+}
+
+function armorSetGroupKey(item) {
+  if (!ARMOR_SET_SLOTS.has(String(item?.subCategory || "").toLowerCase())) return "";
+  const id = String(item?.id || item?.compoundId || "").replace(/^item-/, "");
+  if (/^112\\d{5}$/.test(id)) return "questlog:" + id.slice(0, 4) + id.slice(5);
+  if (/^3\\d{4}$/.test(id) && /^Elite Rodinian\\b/.test(String(item?.name || ""))) return "elite:" + id.slice(0, 2);
+  const base = armorSetBase(item);
+  return base ? "name:" + base.toLocaleLowerCase("en-US") : "";
+}
+
+function armorSetGroupLabel(key, items) {
+  if (key.startsWith("elite:")) {
+    const idPrefix = key.slice(-2);
+    const material = items.map(item => String(item.name || "").match(/^Elite Rodinian\\s+(Plate|Leather)\\b/i)?.[1]).find(Boolean) || "";
+    return "Elite Rodinian" + (material ? " " + material : "") + " · Variante " + idPrefix;
+  }
+  const counts = new Map();
+  items.map(armorSetBase).filter(Boolean).forEach(base => counts.set(base, (counts.get(base) || 0) + 1));
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0]?.[0] || String(items[0]?.name || "Conjunto");
+}
 
 function slugify(value) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
+
 function rarityFor(items) {
-  const counts = new Map();
-  for (const item of items) {
-    const grade = Number(item.grade);
-    counts.set(grade, (counts.get(grade) || 0) + 1);
-  }
-  const grade = [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0];
+  const grade = Number(items[0]?.grade);
   return rarityByGrade[grade] || "Comum";
 }
-function findImage(id, name) {
-  const candidates = [...new Set([...(imageAliases[id] || []), id, slugify(name)])];
-  for (const candidate of candidates) {
-    for (const extension of imageExtensions) {
-      const relative = path.posix.join(imageDirectory, candidate + extension);
-      if (fs.existsSync(relative)) return "./" + relative;
-    }
+
+function findImage(label, imageFiles) {
+  const expected = slugify(label).toLowerCase();
+  const match = imageFiles.find(file =>
+    imageExtensions.has(path.extname(file).toLowerCase()) &&
+    path.basename(file, path.extname(file)).toLowerCase() === expected
+  );
+  return match ? "./" + path.posix.join(imageDirectory, match) : null;
+}
+
+// Usa o mesmo agrupamento da página Armaduras: categorias, sufixos e IDs Questlog.
+const grouped = new Map();
+for (const item of armors) {
+  const key = armorSetGroupKey(item);
+  if (!key) continue;
+  if (!grouped.has(key)) grouped.set(key, []);
+  grouped.get(key).push(item);
+}
+
+const allGroups = [...grouped.entries()].map(([key, items]) => ({
+  key,
+  label: armorSetGroupLabel(key, items),
+  items
+}));
+
+// Repete a desambiguação de nomes usada pela página Armaduras.
+const labelCounts = new Map();
+allGroups.forEach(group => labelCounts.set(group.label, (labelCounts.get(group.label) || 0) + 1));
+allGroups.forEach(group => {
+  if (labelCounts.get(group.label) > 1 && !group.key.startsWith("elite:")) {
+    group.label += " · " + group.key.slice(-3);
   }
-  return null;
-}
+});
 
-const sets = [];
-for (const family of families) {
-  family.names.forEach((name, index) => {
-    const suffix = String(index + 1).padStart(2, "0");
-    const itemIds = [];
-    for (const slot of ["1", "2", "3", "4", "5"]) {
-      const itemId = family.prefix + slot + "5" + suffix;
-      if (byId.has(itemId)) itemIds.push(itemId);
-    }
-    if (itemIds.length < 3) return;
-    const id = idOverrides[name] || slugify(name);
-    const items = itemIds.map(itemId => byId.get(itemId));
-    sets.push({ id, name, rarity: rarityFor(items), src: findImage(id, name), itemIds });
-  });
-}
+const imageFiles = fs.existsSync(imageDirectory) ? fs.readdirSync(imageDirectory) : [];
+const sets = allGroups
+  .filter(group => group.items.length >= 5)
+  .map(group => ({
+    id: slugify(group.label),
+    name: group.label,
+    rarity: rarityFor(group.items),
+    src: findImage(group.label, imageFiles),
+    itemIds: group.items.map(item => String(item.id || item.compoundId || "").replace(/^item-/, "")),
+    pieceCount: group.items.length
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 
-for (const special of specialSets) {
-  const itemIds = special.itemIds.filter(itemId => byId.has(itemId));
-  if (itemIds.length < 3) continue;
-  const id = slugify(special.name);
-  const items = itemIds.map(itemId => byId.get(itemId));
-  sets.push({ id, name: special.name, rarity: rarityFor(items), src: findImage(id, special.name), itemIds });
-}
-
-sets.sort((a, b) => a.name.localeCompare(b.name, "en"));
 const output = {
-  source: "armor-export.json + dressing-room/sets",
+  source: "armor-export.json — mesmo agrupamento da página Armaduras",
   generatedAtBuild: true,
+  minimumPieces: 5,
   totalSets: sets.length,
+  rarityCounts: sets.reduce((counts, set) => {
+    counts[set.rarity] = (counts[set.rarity] || 0) + 1;
+    return counts;
+  }, {}),
   sets
 };
-fs.writeFileSync(outputPath, JSON.stringify(output, null, 2) + "\n");
-console.log("Provador: " + sets.length + " conjuntos gerados; " +
+
+fs.writeFileSync(outputPath, JSON.stringify(output, null, 2) + "\\n");
+console.log("Provador: " + sets.length + " conjuntos com 5 peças ou mais; " +
   sets.filter(set => set.src).length + " com imagem e " +
   sets.filter(set => !set.src).length + " sem imagem.");
+console.log("Raridades: " + JSON.stringify(output.rarityCounts));
