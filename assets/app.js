@@ -125,6 +125,63 @@ function renderList(){
 }
 window.addEventListener("resize",()=>{if($("weapons-view")?.classList.contains("active"))mountWeaponDetail()},{passive:true});
 let itemDetailsDataPromise;
+let craftingDataPromise;
+async function getCraftingRecipesIndex(){
+ if(!craftingDataPromise)craftingDataPromise=(async()=>{
+  const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261130crafting1",{cache:"no-store"});
+  if(!response.ok)throw new Error("Arquivo de receitas não encontrado (HTTP "+response.status+").");
+  const payload=await response.json();
+  const index=new Map();
+  (Array.isArray(payload.recipes)?payload.recipes:[]).forEach(recipe=>{
+   (Array.isArray(recipe.recipeOutputItems)?recipe.recipeOutputItems:[]).forEach(output=>{
+    const id=String(output?.id||"").replace(/^item-/,"");
+    if(!id)return;
+    if(!index.has(id))index.set(id,[]);
+    index.get(id).push({recipe,output});
+   });
+  });
+  return index;
+ })().catch(error=>{craftingDataPromise=null;throw error});
+ return craftingDataPromise;
+}
+function craftingSectionMarkup(item){
+ const id=String(item?.id||item?.compoundId||"").replace(/^item-/,"");
+ if(!id)return "";
+ return '<section class="crafting-section" data-crafting-item-id="'+escapeHtml(id)+'"><h4>Crafting</h4><p class="detail-muted">Carregando dados de crafting…</p></section>';
+}
+function craftingRecipeMarkup(entry){
+ const recipe=entry.recipe||{},output=entry.output||{};
+ const grade=rarity(recipe);
+ const exp=recipe.abilityRewardExp!==undefined&&recipe.abilityRewardExp!==null
+  ?'<span>'+escapeHtml(String(recipe.abilityRewardExp))+' EXP de habilidade</span>':"";
+ const outputCount=output.count!==undefined&&output.count!==null
+  ?'<span>Produz × '+escapeHtml(String(output.count))+'</span>':"";
+ const ingredients=Array.isArray(recipe.recipeInputItems)?recipe.recipeInputItems:[];
+ const ingredientMarkup=ingredients.length
+  ?'<div class="crafting-ingredients">'+ingredients.map(ingredient=>{
+    const image=weaponImageMarkup(ingredient,"crafting-ingredient-image");
+    return '<div class="crafting-ingredient">'+(image||'<span class="crafting-ingredient-placeholder">✧</span>')+'<span class="crafting-ingredient-name">'+escapeHtml(ingredient.name||"Ingrediente")+'</span><strong>× '+escapeHtml(String(ingredient.count??"—"))+'</strong></div>';
+   }).join("")+'</div>'
+  :'<p class="detail-muted crafting-unavailable">O Questlog não disponibilizou os ingredientes desta receita.</p>';
+ return '<article class="crafting-recipe" style="--rarity:'+rarityStyle(recipe)+'"><header class="crafting-recipe-header"><strong>'+escapeHtml(recipe.name||"Receita")+'</strong><span>'+escapeHtml(grade)+'</span></header><div class="crafting-recipe-meta">'+outputCount+exp+'</div>'+ingredientMarkup+'</article>';
+}
+async function loadCraftingForItem(item,panelRoot){
+ const id=String(item?.id||item?.compoundId||"").replace(/^item-/,"");
+ if(!id||!panelRoot)return;
+ try{
+  const index=await getCraftingRecipesIndex();
+  const section=Array.from(panelRoot.querySelectorAll(".crafting-section")).find(node=>node.dataset.craftingItemId===id);
+  if(!section)return;
+  const recipes=index.get(id)||[];
+  if(!recipes.length){section.remove();return;}
+  section.innerHTML='<h4>Crafting</h4>'+recipes.map(craftingRecipeMarkup).join("");
+ }catch(error){
+  const section=Array.from(panelRoot.querySelectorAll(".crafting-section")).find(node=>node.dataset.craftingItemId===id);
+  if(section)section.innerHTML='<h4>Crafting</h4><p class="detail-muted">Não foi possível carregar os dados de crafting. '+escapeHtml(error.message||"Verifique o arquivo de receitas.")+'</p>';
+  console.error("Crafting:",error);
+ }
+}
+
 const STAT_LABELS={increasedamage:"Aumento de dano",addmaximummana:"Mana máxima",damageonstagger:"Dano contra alvo cambaleante",attack:"Ataque",basicattack:"Ataque",basicatk:"Ataque",criticalchance:"Chance crítica",criticaldamage:"Dano crítico",defense:"Defesa",physicaldefense:"Defesa física",defensephysical:"Defesa física",physicaldefence:"Defesa física",defencephysical:"Defesa física",physicalarmor:"Defesa física",physicalarmour:"Defesa física",magicdefense:"Defesa mágica",magicaldefense:"Defesa mágica",defensemagic:"Defesa mágica",defensemagical:"Defesa mágica",magicdefence:"Defesa mágica",magicaldefence:"Defesa mágica",defencemagic:"Defesa mágica",defencemagical:"Defesa mágica",magicarmor:"Defesa mágica",magicalarmor:"Defesa mágica",healing:"Cura",health:"Vida",maxhealth:"Vida máxima",maxhp:"HP máximo",maxlife:"Vida máxima",bagweightincrease:"Aumento da capacidade de peso",bagweightcapacityboost:"Aumento da capacidade de peso",stamina:"Vigor",liferegenpersecond:"Regeneração de vida por segundo",criticalhitchance:"Chance de acerto crítico",criticalhitdamage:"Dano crítico",criticalhitdamagereduce:"Redução de dano crítico",criticalhitresistance:"Resistência a acerto crítico",movementspeed:"Velocidade de movimento",reducedamage:"Redução de dano",decreasemanacostfactor:"Redução do custo de mana",staggerenforce:"Potência de cambaleio",movementspeedfactor:"Velocidade de movimento"};
 
 // Rótulos amigáveis para os atributos identificados nas fichas locais.
@@ -494,7 +551,7 @@ function renderEquipmentFooter(item,includeDurability=false){
  return fields.length?'<footer class="accessory-inspect-footer">'+fields.map(([label,value])=>'<span><b>'+escapeHtml(label)+'</b> '+escapeHtml(String(value))+'</span>').join('<i>·</i>')+'</footer>':"";
 }
 function detailedWeaponMarkup(w,item){
- return renderWeaponStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,false);
+ return renderWeaponStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,false)+craftingSectionMarkup(w);
 }
 async function getItemDetails(){if(!itemDetailsDataPromise)itemDetailsDataPromise=(async()=>{const manifestResponse=await fetch("./data/weapon-details-manifest.json?v=20261122f",{cache:"no-store"});if(!manifestResponse.ok)throw new Error("Manifesto local de detalhes das armas não encontrado (HTTP "+manifestResponse.status+").");const manifest=await manifestResponse.json();if(!Array.isArray(manifest.parts)||!manifest.parts.length)throw new Error("O manifesto não contém a lista de partes dos detalhes das armas.");const responses=await Promise.all(manifest.parts.map(async name=>{const response=await fetch("./data/"+encodeURIComponent(name)+"?v=20261122f",{cache:"no-store"});if(!response.ok)throw new Error("Não foi possível carregar "+name+" (HTTP "+response.status+").");return response.json()}));const allItems={};for(const part of responses)Object.assign(allItems,part.items||{});itemDetailsGeneratedAt=manifest.generatedAt?new Date(manifest.generatedAt).toLocaleString("pt-BR"):"não informada";return allItems})();return itemDetailsDataPromise}
 function equipmentInspectMarkup(item,category){
@@ -509,7 +566,7 @@ async function loadItemDetails(w,panelRoot){
   const all=await getItemDetails(),item=all[id]||all[id.replace(/^item-/,"")];
   if(!item)throw new Error("Esta arma ainda não consta nos arquivos locais do catálogo.");
   const current=panelRoot.querySelector(".detail-live");
-  if(current&&selected&&String(selected.id||selected.compoundId)===id){current.innerHTML=detailedWeaponMarkup(w,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);}
+  if(current&&selected&&String(selected.id||selected.compoundId)===id){current.innerHTML=detailedWeaponMarkup(w,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);loadCraftingForItem(w,current);}
   const meta=current?.closest(".detail-panel")?.querySelector(".detail-header-meta");
   if(meta)meta.innerHTML=[item?.itemInfo?.tier!=null?"Tier "+item.itemInfo.tier:"",rarity(w),weaponClass(w)||"Não mapeada",weaponType(w)].filter(Boolean).map((value,index)=>'<span class="accessory-inspect-meta-value'+(index===1?" rarity-value":"")+'">'+escapeHtml(value)+'</span>').join("");
   const idFooter=current?.querySelector(".detail-id-footer");if(idFooter)idFooter.textContent="ID: "+String(w.id||w.compoundId||"");
@@ -765,7 +822,7 @@ function renderArmorStats(item){
 }
 function renderOptionalItemOptions(item){const content=renderSuffixes(item)+renderPerks(item);return content?'<details class="detail-disclosure item-options-disclosure"><summary>Sufixos e perks</summary><div class="item-options-content">'+content+'</div></details>':""}
 function detailedArmorMarkup(item,catalogItem){
- return renderArmorStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,true);
+ return renderArmorStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,true)+craftingSectionMarkup(catalogItem||item);
 }
 function armorDetailMarkup(item){return equipmentInspectMarkup(item,"armor")}
 async function getArmorDetailsCatalog(){
@@ -784,7 +841,7 @@ async function loadArmorDetails(item,panelRoot){
  try{
   const all=await getArmorDetailsCatalog(),record=all[id]||all[id.replace(/^item-/,"")],current=panelRoot.querySelector(".detail-live");
   if(!current||!record||!selectedArmor||String(selectedArmor.id||selectedArmor.compoundId)!==id)return;
-  current.innerHTML=detailedArmorMarkup(record,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);
+  current.innerHTML=detailedArmorMarkup(record,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);loadCraftingForItem(item,current);
   const meta=current.closest(".detail-panel")?.querySelector(".detail-header-meta");
   if(meta)meta.innerHTML=[record?.itemInfo?.tier!=null?"Tier "+record.itemInfo.tier:"",rarity(item),"Todas as classes",armorType(item)].filter(Boolean).map((value,index)=>'<span class="accessory-inspect-meta-value'+(index===1?" rarity-value":"")+'">'+escapeHtml(value)+'</span>').join("");
   const idFooter=current.querySelector(".detail-id-footer");if(idFooter)idFooter.textContent="ID: "+String(item.id||item.compoundId||"");
@@ -966,7 +1023,7 @@ function renderAccessoryReadOnlyOptions(item){
 function detailedAccessoryMarkup(record,item){
  const info=record?.itemInfo||{},footer=[["Nível requerido",info.requiredLevel],["Peso",info.weight],["Pode reforçar",info.canReinforce===true?"Sim":info.canReinforce===false?"Não":null]].filter(([,value])=>value!==undefined&&value!==null&&value!=="");
  const extras=footer.length?'<footer class="accessory-inspect-footer">'+footer.map(([label,value])=>'<span><b>'+escapeHtml(label)+'</b> '+escapeHtml(String(value))+'</span>').join('<i>·</i>')+'</footer>':"";
- return renderAccessoryStats(record)+renderAccessoryReadOnlyOptions(record)+extras;
+ return renderAccessoryStats(record)+renderAccessoryReadOnlyOptions(record)+extras+craftingSectionMarkup(item||record);
 }
 
 async function getAccessoryDetailsCatalog(){
@@ -987,6 +1044,7 @@ async function loadAccessoryDetails(item,panelRoot){
   if(!record)throw new Error("Ficha individual não encontrada para este acessório.");
   if(current&&selectedAccessory&&String(selectedAccessory.id||selectedAccessory.compoundId)===id){
    current.innerHTML=detailedAccessoryMarkup(record,item);
+   loadCraftingForItem(item,current);
    const scoreControl=current.querySelector(".gear-score-control");
    const heading=current.closest(".detail-panel")?.querySelector(".accessory-inspect-heading");
    if(scoreControl&&heading)heading.appendChild(scoreControl);
@@ -1817,7 +1875,7 @@ function resourceDetailMarkup(item,kind){
   resourceRelationSection("Vendido por NPCs",detail.itemIsSoldByNpcs),
   resourceRelationSection("Recompensa de missões",detail.itemIsRewardOfQuests)
  ].join("");
- return '<article class="detail-panel accessory-inspect-card equipment-inspect-card resource-inspect-card" style="--rarity:'+rarityStyle(item)+';--item-name-size:'+nameSize+'px"><header class="accessory-inspect-header"><div class="accessory-inspect-heading"><div class="accessory-inspect-meta detail-header-meta"><span class="accessory-inspect-meta-value">'+escapeHtml(heading)+'</span>'+tierMarkup+'<span class="accessory-inspect-meta-value rarity-value">'+escapeHtml(grade)+'</span><span class="accessory-inspect-meta-value">'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(name)+'</h3></div><div class="accessory-inspect-art">'+image+'</div></header><div class="detail-live"><section class="resource-detail-section"><h4>DESCRIÇÃO</h4><p>'+descriptionHtml+'</p></section>'+relations+footerMarkup+'</div></article>';
+ return '<article class="detail-panel accessory-inspect-card equipment-inspect-card resource-inspect-card" style="--rarity:'+rarityStyle(item)+';--item-name-size:'+nameSize+'px"><header class="accessory-inspect-header"><div class="accessory-inspect-heading"><div class="accessory-inspect-meta detail-header-meta"><span class="accessory-inspect-meta-value">'+escapeHtml(heading)+'</span>'+tierMarkup+'<span class="accessory-inspect-meta-value rarity-value">'+escapeHtml(grade)+'</span><span class="accessory-inspect-meta-value">'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(name)+'</h3></div><div class="accessory-inspect-art">'+image+'</div></header><div class="detail-live"><section class="resource-detail-section"><h4>DESCRIÇÃO</h4><p>'+descriptionHtml+'</p></section>'+(kind==="chronotector"?"":craftingSectionMarkup(item))+relations+footerMarkup+'</div></article>';
 }
 function mountResourceDetail(kind){
  const prefix=kind==="chronotector"?"chronotector":"materials";
@@ -1839,6 +1897,7 @@ function mountResourceDetail(kind){
  if(selected){
   detail.classList.remove("empty-detail");
   detail.innerHTML=resourceDetailMarkup(selected,kind);
+  if(kind!=="chronotector")loadCraftingForItem(selected,detail);
  }else{
   detail.classList.add("empty-detail");
   detail.innerHTML='<div class="detail-ornament">✧</div><h3>Selecione um item</h3><p>Escolha um registro no catálogo para consultar os dados disponíveis.</p>';
