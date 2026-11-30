@@ -195,3 +195,17 @@
   flex-basis:88px!important;width:88px!important;height:88px!important;min-height:88px!important;
  }
 }
+
+#materials-view .resource-detail-footer,
+#chronotector-view .resource-detail-footer{
+ display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:12px;
+ border-top:1px solid color-mix(in srgb,var(--rarity) 24%,transparent);
+}
+#materials-view .resource-detail-footer>div,
+#chronotector-view .resource-detail-footer>div{
+ display:flex;align-items:baseline;gap:7px;font:400 10px/1.5 Inter,system-ui,sans-serif;
+}
+#materials-view .resource-detail-footer span,
+#chronotector-view .resource-detail-footer span{color:var(--muted)}
+#materials-view .resource-detail-footer strong,
+#chronotector-view .resource-detail-footer strong{color:var(--text);font-weight:600}
