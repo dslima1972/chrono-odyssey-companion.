@@ -4,11 +4,15 @@ Esta pasta armazena as imagens completas utilizadas pelo Provador. Cada arquivo 
 
 ## Padrão recomendado
 
-- Formatos: `.webp` (preferencial, para reduzir o tamanho), `.png` ou `.jpg`.
-- Nomeie os arquivos com letras minúsculas, sem espaços ou acentos, usando hífens. Exemplo: `dark-mane-set.webp`.
+- Formatos aceitos: `.webp`, `.png` ou `.jpg`.
+- Nomeie os arquivos com letras minúsculas, sem espaços ou acentos, usando hífens. Exemplo: `dark-mane.webp`.
 - Mantenha a imagem original em boa resolução e evite nomes genéricos como `image1` ou `final2`.
-- Se houver variações do mesmo conjunto, identifique-as no nome, por exemplo `dark-mane-set-front.webp` ou `dark-mane-set-back.webp`.
+- Se houver variações do mesmo conjunto, identifique-as no nome, por exemplo `dark-mane-front.webp` ou `dark-mane-back.webp`.
 
 ## Como adicionar imagens
 
-Envie os arquivos diretamente para esta pasta pelo GitHub. Por enquanto, apenas armazene as imagens aqui: a associação dos arquivos aos nomes dos conjuntos e a exibição na tela serão feitas durante a reformulação do Provador.
+1. Envie o arquivo diretamente para esta pasta pelo GitHub.
+2. Adicione o conjunto à lista `sets` em `assets/dressing-room.js`, informando nome, raridade, caminho da imagem e IDs das peças correspondentes no catálogo de armaduras.
+3. Atualize o parâmetro de versão do arquivo `dressing-room.js` em `index.html` para evitar que o navegador reutilize a lista antiga em cache.
+
+**Importante:** o Provador não detecta automaticamente os arquivos desta pasta. Enviar uma imagem sem cadastrá-la em `assets/dressing-room.js` não a faz aparecer na galeria.
