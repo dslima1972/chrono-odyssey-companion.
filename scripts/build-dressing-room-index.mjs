@@ -7,6 +7,7 @@ const imageDirectory = "assets/images/dressing-room/sets";
 const outputPath = "data/dressing-room-sets.json";
 const rarityByGrade = { 0: "Comum", 1: "Incomum", 2: "Raro", 3: "Épico", 4: "Lendário" };
 const imageExtensions = new Set([".webp", ".png", ".jpg", ".jpeg"]);
+const IMAGE_ALIASES = { "ancient-guardian-plate": ["guardian-plate", "ancient-guardian-plate"] };
 const ARMOR_SET_SLOTS = new Set(["head", "chest", "hands", "legs", "feet"]);
 const ARMOR_SET_SUFFIXES = {
   head: /\s+(?:(?:masked|horned|skull|feathered|witch|wreath|full|great|leather|verdant|ebony|arming)\s+)*(?:masked coif|coif|helm|helmet|hat|hood|cap|beret|circlet|hornhelm|skull cap|arming cap|headpiece|headgear|crown)$/i,
@@ -56,10 +57,10 @@ function rarityFor(items) {
 }
 
 function findImage(label, imageFiles) {
-  const expected = slugify(label).toLowerCase();
+  const expected = [...new Set([...(IMAGE_ALIASES[slugify(label)] || []), slugify(label)])];
   const match = imageFiles.find(file =>
     imageExtensions.has(path.extname(file).toLowerCase()) &&
-    path.basename(file, path.extname(file)).toLowerCase() === expected
+    expected.includes(path.basename(file, path.extname(file)).toLowerCase())
   );
   return match ? "./" + path.posix.join(imageDirectory, match) : null;
 }
