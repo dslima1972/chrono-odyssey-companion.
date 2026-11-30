@@ -109,6 +109,31 @@
       const id = getId(entry);
       if (id && !unique.has(id)) unique.set(id, entry);
     }
+
+    // Os cinco Chronotectors não fazem parte do catálogo de 238 materiais.
+    // Incluímos seus IDs conhecidos como candidatos e validamos cada um pela API
+    // database.getItem antes de considerar a ficha recebida.
+    const CHRONOTECTOR_CANDIDATES = [
+      { id: "22260121", name: "Isolation Movement" },
+      { id: "22260221", name: "Reversal Movement" },
+      { id: "22260321", name: "Resistance Movement" },
+      { id: "22260421", name: "Specter Summon Movement" },
+      { id: "22260521", name: "Tuning Movement" }
+    ];
+    for (const candidate of CHRONOTECTOR_CANDIDATES) {
+      if (!unique.has(candidate.id)) {
+        unique.set(candidate.id, {
+          compoundId: "item-" + candidate.id,
+          id: candidate.id,
+          name: candidate.name,
+          grade: 1,
+          dbType: "item",
+          mainCategory: "material",
+          subCategory: "chronotector",
+          isDisabled: false
+        });
+      }
+    }
     const items = [...unique.values()];
     if (!items.length) throw new Error("O catálogo descompactado não contém registros com ID.");
     if (items.length !== EXPECTED_COUNT) {
