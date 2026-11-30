@@ -159,7 +159,7 @@ function craftingRecipeMarkup(entry){
  const ingredients=Array.isArray(recipe.recipeInputItems)?recipe.recipeInputItems:[];
  const ingredientMarkup=ingredients.length
   ?'<div class="crafting-ingredients">'+ingredients.map(ingredient=>{
-    const image=weaponImageMarkup(ingredient,"crafting-ingredient-image");
+    const image=accessoryImageMarkup(ingredient,"crafting-ingredient-image");
     return '<div class="crafting-ingredient">'+(image||'<span class="crafting-ingredient-placeholder">✧</span>')+'<span class="crafting-ingredient-name">'+escapeHtml(ingredient.name||"Ingrediente")+'</span><strong>× '+escapeHtml(String(ingredient.count??"—"))+'</strong></div>';
    }).join("")+'</div>'
   :'<p class="detail-muted crafting-unavailable">O Questlog não disponibilizou os ingredientes desta receita.</p>';
