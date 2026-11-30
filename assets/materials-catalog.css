@@ -1,24 +1,164 @@
 
-/* CATÁLOGOS DE MATERIAIS E CHRONOTECTOR */
-.resource-layout{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:start}
-.resource-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:10px;align-content:start;min-height:260px}
-.resource-list .catalog-item-entry{min-width:0}
-.resource-list .catalog-card{height:100%;min-height:156px;padding:9px;gap:7px}
-.resource-list .catalog-card-image{aspect-ratio:1;max-height:112px}
-.resource-list .catalog-card-image img{object-fit:contain;padding:10px}
-.resource-list .catalog-card-copy strong{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
-.resource-list .catalog-card-copy small{font-size:9px}
-.resource-list .catalog-card-copy em{font-size:8px}
-.resource-filters>.search-wrap{flex:1.8 1 250px}
-.resource-filters>select{flex:1 1 175px}
-.resource-detail{position:sticky;top:18px;padding:18px;min-height:260px}
-.resource-inspect{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}
-.resource-inspect-art{width:112px;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--rarity);background:radial-gradient(circle,#26313a,#101820 72%);overflow:hidden}
-.resource-inspect-art img{width:100%;height:100%;object-fit:contain;padding:12px}
-.resource-inspect-copy h3{font:500 19px Cinzel,serif;line-height:1.35;margin:7px 0 12px;overflow-wrap:anywhere}
-.resource-inspect-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.resource-inspect-meta span{font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:var(--rarity,var(--gold2));border-bottom:1px solid color-mix(in srgb,var(--rarity,var(--gold)) 45%,transparent);padding-bottom:4px}
-.resource-detail-note{font-size:11px;line-height:1.6;color:var(--muted);margin:12px 0}
-.resource-inspect-copy>small{font-size:9px;color:var(--muted)}
-@media(max-width:1050px){.resource-layout{grid-template-columns:minmax(0,1fr)}.resource-detail{position:static;min-height:180px}.resource-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.resource-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px}.resource-list .catalog-card{min-height:140px;padding:7px}.resource-list .catalog-card-image{max-height:104px}.resource-inspect{grid-template-columns:76px minmax(0,1fr);gap:12px}.resource-inspect-art{width:76px}.resource-inspect-copy h3{font-size:16px}.resource-filters{overflow-x:auto}}
+/* Materiais e Recursos / Chronotector — mesmo padrão estrutural de Armas e Equipamentos */
+#materials-view .resource-layout,
+#chronotector-view .resource-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);
+ gap:16px;align-items:start;
+}
+#materials-view .resource-list,
+#chronotector-view .resource-list{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+ align-content:start;align-items:start;gap:10px;
+ width:100%;min-width:0;min-height:0;max-height:none!important;overflow:visible!important;
+ padding:0!important;border:0!important;background:transparent!important;
+}
+#materials-view .resource-list .catalog-item-entry,
+#chronotector-view .resource-list .catalog-item-entry{
+ display:flex;flex-direction:column;gap:0;min-width:0;width:100%;border:0;
+}
+#materials-view .resource-list .catalog-card,
+#chronotector-view .resource-list .catalog-card{
+ display:grid!important;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;
+ align-content:center;align-items:center;gap:3px 12px;
+ width:100%;min-width:0;min-height:88px;padding:12px!important;
+ text-align:left;border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent)!important;
+ border-left:3px solid var(--rarity)!important;border-radius:0!important;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 25%,transparent),rgba(16,27,36,.96) 78%)!important;
+ color:#e6e5df;cursor:pointer;box-shadow:none!important;transform:none!important;
+ transition:border-color .15s,background .15s;
+}
+#materials-view .resource-list .catalog-card:hover,
+#materials-view .resource-list .catalog-card.selected,
+#chronotector-view .resource-list .catalog-card:hover,
+#chronotector-view .resource-list .catalog-card.selected{
+ border-color:var(--rarity)!important;border-left:3px solid var(--rarity)!important;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 42%,transparent),rgba(17,29,39,.98) 82%)!important;
+ box-shadow:none!important;transform:none!important;
+}
+#materials-view .resource-list .catalog-card-image,
+#chronotector-view .resource-list .catalog-card-image{
+ position:relative;grid-column:1;grid-row:1/3;display:grid;place-items:center;
+ width:48px!important;height:48px!important;min-width:48px;aspect-ratio:1;overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--rarity) 75%,#2b3b47)!important;
+ background:color-mix(in srgb,var(--rarity) 32%,#0e1a24)!important;
+}
+#materials-view .resource-list .catalog-card-image img,
+#chronotector-view .resource-list .catalog-card-image img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ padding:3px!important;border:0!important;background:transparent!important;
+}
+#materials-view .resource-list .catalog-card-fallback,
+#chronotector-view .resource-list .catalog-card-fallback{font-size:20px;color:var(--rarity);opacity:.85}
+#materials-view .resource-list .catalog-card-copy,
+#chronotector-view .resource-list .catalog-card-copy{
+ grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:4px;min-width:0;
+}
+#materials-view .resource-list .catalog-card-copy strong,
+#chronotector-view .resource-list .catalog-card-copy strong{
+ display:block;color:var(--text)!important;font:700 12px/1.4 Inter,system-ui,sans-serif!important;overflow-wrap:anywhere;
+}
+#materials-view .resource-list .catalog-card-copy small,
+#chronotector-view .resource-list .catalog-card-copy small{
+ color:var(--muted)!important;font:400 10px/1.4 Inter,system-ui,sans-serif!important;overflow-wrap:anywhere;
+}
+#materials-view .resource-list .catalog-card-copy em,
+#chronotector-view .resource-list .catalog-card-copy em{
+ color:var(--rarity)!important;font:600 9px/1.3 Inter,system-ui,sans-serif!important;
+ letter-spacing:.8px;text-transform:uppercase;font-style:normal;
+}
+#materials-view #materials-detail,
+#chronotector-view #chronotector-detail{
+ position:sticky!important;top:16px!important;
+ display:block!important;min-width:0!important;width:100%!important;
+ max-height:none!important;height:auto!important;overflow:visible!important;
+ padding:0!important;border:0!important;background:transparent!important;
+}
+#materials-view .resource-inspect-card,
+#chronotector-view .resource-inspect-card{
+ width:100%!important;max-width:none!important;min-height:250px;
+ max-height:none!important;height:auto!important;overflow:visible!important;
+ border:1px solid color-mix(in srgb,var(--rarity) 70%,transparent)!important;border-radius:0!important;
+ background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--rarity) 36%,transparent),transparent 58%),linear-gradient(145deg,color-mix(in srgb,var(--rarity) 23%,transparent),#101b24 72%)!important;
+ box-shadow:inset 0 0 28px color-mix(in srgb,var(--rarity) 8%,transparent)!important;padding:22px!important;
+}
+#materials-view .resource-inspect-card .accessory-inspect-header,
+#chronotector-view .resource-inspect-card .accessory-inspect-header{
+ display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;min-width:0!important;
+}
+#materials-view .resource-inspect-card .accessory-inspect-heading,
+#chronotector-view .resource-inspect-card .accessory-inspect-heading{min-width:0!important;flex:1 1 auto!important}
+#materials-view .resource-inspect-card .accessory-inspect-heading h3,
+#chronotector-view .resource-inspect-card .accessory-inspect-heading h3{
+ color:var(--text)!important;font:500 clamp(19px,var(--item-name-size),32px)/1.25 Cinzel,Georgia,serif!important;
+ letter-spacing:0!important;margin:9px 0 0!important;text-transform:none!important;overflow-wrap:anywhere;
+}
+#materials-view .resource-inspect-card .accessory-inspect-meta,
+#chronotector-view .resource-inspect-card .accessory-inspect-meta{
+ display:flex;flex-wrap:wrap;gap:6px 10px;color:var(--muted)!important;
+ font:400 9px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.65px!important;text-transform:uppercase!important;
+}
+#materials-view .resource-inspect-card .accessory-inspect-meta-value,
+#chronotector-view .resource-inspect-card .accessory-inspect-meta-value{
+ color:var(--muted)!important;font:400 9px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.65px!important;
+}
+#materials-view .resource-inspect-card .accessory-inspect-meta-value.rarity-value,
+#chronotector-view .resource-inspect-card .accessory-inspect-meta-value.rarity-value{color:var(--rarity)!important;font-weight:700!important}
+#materials-view .resource-inspect-card .accessory-inspect-art,
+#chronotector-view .resource-inspect-card .accessory-inspect-art{
+ position:relative!important;top:auto!important;right:auto!important;inset:auto!important;
+ flex:0 0 112px!important;width:112px!important;height:112px!important;min-height:112px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:visible!important;border:0!important;background:transparent!important;
+}
+#materials-view .resource-inspect-card .accessory-inspect-image,
+#chronotector-view .resource-inspect-card .accessory-inspect-image{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;transform:none!important;
+ filter:drop-shadow(0 6px 10px rgba(0,0,0,.38))!important;
+}
+#materials-view .resource-inspect-card .detail-live,
+#chronotector-view .resource-inspect-card .detail-live{
+ margin-top:18px!important;padding-top:15px!important;
+ border-top:1px solid color-mix(in srgb,var(--rarity) 34%,transparent)!important;
+}
+#materials-view .resource-inspect-card .detail-muted,
+#chronotector-view .resource-inspect-card .detail-muted{
+ color:#c5cbd0!important;font:400 11px/1.65 Inter,system-ui,sans-serif!important;margin:0;
+}
+#materials-view .resource-detail-id,
+#chronotector-view .resource-detail-id{
+ margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--rarity) 24%,transparent);
+ color:var(--muted);font:400 9px/1.6 Inter,system-ui,sans-serif;
+}
+#materials-view #materials-detail.empty-detail,
+#chronotector-view #chronotector-detail.empty-detail{
+ min-height:250px;padding:24px!important;border:1px solid var(--border)!important;
+ background:linear-gradient(145deg,#172633,#0f1b25)!important;
+}
+@media(max-width:1050px){
+ #materials-view .resource-layout,#chronotector-view .resource-layout{grid-template-columns:minmax(0,1fr)}
+ #materials-view #materials-detail,#chronotector-view #chronotector-detail{position:static!important}
+ #materials-view .resource-list,#chronotector-view .resource-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #materials-view .resource-layout,#chronotector-view .resource-layout{display:block!important}
+ #materials-view .resource-list,#chronotector-view .resource-list{display:grid!important;grid-template-columns:1fr!important}
+ #materials-view #materials-detail.resource-detail-inline,
+ #chronotector-view #chronotector-detail.resource-detail-inline{
+  display:block!important;position:relative!important;top:auto!important;inset:auto!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  max-height:none!important;height:auto!important;min-height:0!important;
+  margin:8px 0 16px!important;padding:0!important;overflow:visible!important;
+  background:transparent!important;border:0!important;
+ }
+ #materials-view #materials-detail.resource-detail-inline .resource-inspect-card,
+ #chronotector-view #chronotector-detail.resource-detail-inline .resource-inspect-card{
+  width:100%!important;max-width:none!important;min-height:0!important;
+  max-height:none!important;height:auto!important;overflow:visible!important;padding:18px!important;
+ }
+ #materials-view .resource-inspect-card .accessory-inspect-art,
+ #chronotector-view .resource-inspect-card .accessory-inspect-art{
+  flex-basis:88px!important;width:88px!important;height:88px!important;min-height:88px!important;
+ }
+}
