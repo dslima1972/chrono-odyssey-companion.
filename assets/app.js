@@ -1793,15 +1793,43 @@ const MATERIAL_CATEGORY_LABELS={
  leather:"Couros",arche:"Arche",chronotector:"Chronotector"
 };
 function materialCategoryLabel(item){const key=String(item?.subCategory||"").toLowerCase();return MATERIAL_CATEGORY_LABELS[key]||key||"Categoria não identificada"}
+
 function resourceDetailMarkup(item,kind){
- const category=materialCategoryLabel(item),grade=rarity(item),image=accessoryImageMarkup(item,"resource-detail-image");
- const heading=kind==="chronotector"?"Registro de Chronotector":"Registro de material";
- return '<article class="resource-inspect"><div class="resource-inspect-art" style="--rarity:'+rarityStyle(item)+'">'+image+'</div><div class="resource-inspect-copy"><div class="eyebrow left">'+heading+'</div><h3>'+escapeHtml(item.name||"Item")+'</h3><div class="resource-inspect-meta"><span style="--rarity:'+rarityStyle(item)+'">'+escapeHtml(grade)+'</span><span>'+escapeHtml(category)+'</span></div><p class="resource-detail-note">O export do Questlog não inclui descrição, atributos ou local de obtenção para este registro. Nenhuma informação adicional foi presumida.</p><small>ID: '+escapeHtml(item.id||item.compoundId||"—")+'</small></div></article>';
+ const category=materialCategoryLabel(item),grade=rarity(item),image=accessoryImageMarkup(item,"accessory-inspect-image");
+ const name=item.name||"Item",nameSize=name.length>54?19:name.length>40?22:name.length>28?26:name.length>18?31:38;
+ const heading=kind==="chronotector"?"CHRONOTECTOR":"MATERIAL E RECURSO";
+ return '<article class="detail-panel accessory-inspect-card equipment-inspect-card resource-inspect-card" style="--rarity:'+rarityStyle(item)+';--item-name-size:'+nameSize+'px"><header class="accessory-inspect-header"><div class="accessory-inspect-heading"><div class="accessory-inspect-meta detail-header-meta"><span class="accessory-inspect-meta-value">'+escapeHtml(heading)+'</span><span class="accessory-inspect-meta-value rarity-value">'+escapeHtml(grade)+'</span><span class="accessory-inspect-meta-value">'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(name)+'</h3></div><div class="accessory-inspect-art">'+image+'</div></header><div class="detail-live"><p class="detail-muted">O export do Questlog não inclui descrição, atributos ou local de obtenção para este registro. Nenhuma informação adicional foi presumida.</p><div class="resource-detail-id">ID: '+escapeHtml(item.id||item.compoundId||"—")+'</div></div></article>';
+}
+function mountResourceDetail(kind){
+ const prefix=kind==="chronotector"?"chronotector":"materials";
+ const layout=$(prefix+"-catalog-layout"),list=$(prefix+"-list"),detail=$(prefix+"-detail");
+ if(!layout||!list||!detail)return;
+ const selected=kind==="chronotector"?selectedChronotector:selectedMaterial;
+ const mobile=window.matchMedia("(max-width: 760px)").matches;
+ if(mobile&&selected){
+  const id=String(selected.id||selected.compoundId);
+  const entry=Array.from(list.querySelectorAll(".catalog-item-entry")).find(el=>el.querySelector("[data-resource-id]")?.dataset.resourceId===id);
+  if(entry)entry.appendChild(detail);else layout.appendChild(detail);
+  detail.classList.add("resource-detail-inline");
+ }else{
+  detail.classList.remove("resource-detail-inline");
+  layout.appendChild(detail);
+ }
+ detail.hidden=false;
+ detail.style.display="";
+ if(selected){
+  detail.classList.remove("empty-detail");
+  detail.innerHTML=resourceDetailMarkup(selected,kind);
+ }else{
+  detail.classList.add("empty-detail");
+  detail.innerHTML='<div class="detail-ornament">✧</div><h3>Selecione um item</h3><p>Escolha um registro no catálogo para consultar os dados disponíveis.</p>';
+ }
 }
 function renderResourceCatalog(kind){
  const isChrono=kind==="chronotector",items=isChrono?chronotectors:materials;
- const prefix=isChrono?"chronotector":"materials",list=$(prefix+"-list"),detail=$(prefix+"-detail"),count=$(prefix+"-catalog-count");
- if(!list||!detail||!count)return;
+ const prefix=isChrono?"chronotector":"materials",list=$(prefix+"-list"),detail=$(prefix+"-detail"),count=$(prefix+"-catalog-count"),layout=$(prefix+"-catalog-layout");
+ if(!list||!detail||!count||!layout)return;
+ if(list.contains(detail))layout.appendChild(detail);
  const q=$(prefix+"-search")?.value.trim().toLocaleLowerCase("pt-BR")||"";
  const category=$(prefix+"-category-filter")?.value||"",grade=$(prefix+"-rarity-filter")?.value||"";
  const rows=items.filter(item=>
@@ -1810,16 +1838,19 @@ function renderResourceCatalog(kind){
   (!grade||rarity(item)===grade)
  ).sort((a,b)=>Number(a.grade)-Number(b.grade)||String(a.name||"").localeCompare(String(b.name||""),"pt-BR"));
  count.textContent=items.length?rows.length+" / "+items.length+" REGISTROS":"AGUARDANDO DADOS";
- const selected=isChrono?selectedChronotector:selectedMaterial;
+ let selected=isChrono?selectedChronotector:selectedMaterial;
  const selectedId=String(selected?.id||selected?.compoundId||"");
+ if(selected&&!rows.some(x=>String(x.id||x.compoundId)===selectedId)){
+  if(isChrono)selectedChronotector=null;else selectedMaterial=null;
+  selected=null;
+ }
  if(!rows.length){
   list.innerHTML='<div class="empty-state">'+(items.length?"Nenhum registro corresponde aos filtros selecionados.":"Aguardando o arquivo local de dados.")+'</div>';
-  detail.classList.add("empty-detail");
-  detail.innerHTML='<div class="detail-ornament">✧</div><h3>Nenhum registro selecionado</h3><p>Escolha um item para consultar os dados disponíveis.</p>';
+  mountResourceDetail(kind);
   return;
  }
  list.innerHTML=rows.map(item=>{
-  const id=String(item.id||item.compoundId||""),selectedNow=id===selectedId;
+  const id=String(item.id||item.compoundId||""),selectedNow=id===String(selected?.id||selected?.compoundId||"");
   const card=catalogCardMarkup(item,{
    name:item.name||"Item",
    meta:materialCategoryLabel(item),
@@ -1830,22 +1861,18 @@ function renderResourceCatalog(kind){
   });
   return '<div class="catalog-item-entry">'+card+'</div>';
  }).join("");
- list.classList.add("catalog-grid-view","resource-catalog-grid");
  list.querySelectorAll("[data-resource-id]").forEach(button=>button.addEventListener("click",()=>{
   const id=button.dataset.resourceId;
-  if(isChrono)selectedChronotector=selectedChronotector&&String(selectedChronotector.id)===id?null:chronotectors.find(x=>String(x.id)===id)||null;
-  else selectedMaterial=selectedMaterial&&String(selectedMaterial.id)===id?null:materials.find(x=>String(x.id)===id)||null;
+  if(isChrono)selectedChronotector=selectedChronotector&&String(selectedChronotector.id||selectedChronotector.compoundId)===id?null:chronotectors.find(x=>String(x.id||x.compoundId)===id)||null;
+  else selectedMaterial=selectedMaterial&&String(selectedMaterial.id||selectedMaterial.compoundId)===id?null:materials.find(x=>String(x.id||x.compoundId)===id)||null;
   renderResourceCatalog(kind);
  }));
- const current=isChrono?selectedChronotector:selectedMaterial;
- if(current&&rows.some(x=>String(x.id)===String(current.id))){
-  detail.classList.remove("empty-detail");
-  detail.innerHTML=resourceDetailMarkup(current,kind);
- }else{
-  detail.classList.add("empty-detail");
-  detail.innerHTML='<div class="detail-ornament">✧</div><h3>Selecione um item</h3><p>Escolha um registro no catálogo para consultar sua categoria, raridade e ID.</p>';
- }
+ mountResourceDetail(kind);
 }
+window.addEventListener("resize",()=>{
+ if($("materials-view")?.classList.contains("active"))mountResourceDetail("materials");
+ if($("chronotector-view")?.classList.contains("active"))mountResourceDetail("chronotector");
+},{passive:true});
 async function loadMaterialsData(){
  try{
   const response=await fetch("./data/materials-export.json.gz.b64?v=20261130materials1",{cache:"no-store"});
