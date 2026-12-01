@@ -2,6 +2,11 @@ name: Preparar dados otimizados do Build Planner
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-build-planner-data.mjs'
+      - '.github/workflows/optimize-build-planner.yml'
 
 permissions:
   contents: write
