@@ -1883,15 +1883,8 @@ function mountResourceDetail(kind){
  if(!layout||!list||!detail)return;
  const selected=kind==="chronotector"?selectedChronotector:selectedMaterial;
  const mobile=window.matchMedia("(max-width: 760px)").matches;
- if(mobile&&selected){
-  const id=String(selected.id||selected.compoundId);
-  const entry=Array.from(list.querySelectorAll(".catalog-item-entry")).find(el=>el.querySelector("[data-resource-id]")?.dataset.resourceId===id);
-  if(entry)entry.insertAdjacentElement("afterend",detail);else list.appendChild(detail);
-  detail.classList.add("resource-detail-inline");
- }else{
-  detail.classList.remove("resource-detail-inline");
-  layout.appendChild(detail);
- }
+ layout.appendChild(detail);
+ detail.classList.toggle("resource-detail-inline",mobile&&!!selected);
  detail.hidden=false;
  detail.style.display="";
  if(selected){
