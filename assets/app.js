@@ -238,13 +238,28 @@ Object.assign(STAT_LABELS,{
   "vitality": "Vitalidade",
   "wisdom": "Sabedoria"
 });
+const STAT_LABEL_IDENTITIES=new Map();
+function normalizeStatLabel(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function normalizeStatIdentity(value){
  const key=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const defenseWord=/(defense|defence|defesa|armor|armour|def)/.test(key);
  if((defenseWord&&/(physical|physic|physdef)/.test(key))||key.includes("defesafisica"))return "physicaldefense";
  if((defenseWord&&/(magic|magical|mag|magdef)/.test(key))||key.includes("defesamagica"))return "magicdefense";
  if(key==="attack"||key==="ataque"||key==="ataquebasico"||key==="basicattack"||key==="basicatk"||key==="attackpower"||key==="attackvalue")return "attack";
- return key;
+ return STAT_LABEL_IDENTITIES.get(key)?.at(-1)||key;
+}
+for(const [identity,label] of Object.entries(STAT_LABELS)){
+ const labelKey=normalizeStatLabel(label),canonical=normalizeStatIdentity(identity),identities=STAT_LABEL_IDENTITIES.get(labelKey)||[];
+ if(labelKey&&canonical&&!identities.includes(canonical))identities.push(canonical);
+ if(labelKey)STAT_LABEL_IDENTITIES.set(labelKey,identities);
+}
+function buildStatIdentityCandidates(value){const matches=STAT_LABEL_IDENTITIES.get(normalizeStatLabel(value));return matches?.length?[...matches]:[normalizeStatIdentity(value)].filter(Boolean)}
+function buildStatIdentities(values){return [...new Set((values||[]).filter(Boolean).flatMap(buildStatIdentityCandidates).map(normalizeStatIdentity).filter(Boolean))]}
+function buildStatSelectionMatches(availableStats,selectedStats,mode="all"){
+ const selected=(selectedStats||[]).filter(Boolean).map(buildStatIdentityCandidates);if(!selected.length)return true;
+ const available=new Set(buildStatIdentities(availableStats));
+ const matches=candidates=>candidates.some(stat=>available.has(normalizeStatIdentity(stat)));
+ return mode==="all"?selected.every(matches):selected.some(matches);
 }
 function statFamily(value){return normalizeStatIdentity(value)}
 function dedupeStatEntries(entries){
@@ -1123,12 +1138,26 @@ document.addEventListener("change",event=>{
 let buildWeaponDetails={},buildArmorDetails={},buildAccessoryDetails={};
 const buildLayerState={weapon:"idle",armor:"idle",accessory:"idle"};
 const buildLayerPromises={weapon:null,armor:null,accessory:null};
+const buildCatalogReadiness={weapon:false,armor:false,accessory:false};
+const buildCatalogReadinessWaiters={weapon:[],armor:[],accessory:[]};
+let buildHydrationGeneration=0;
+let buildHydrationSignature="";
+let buildHydrationPromise=null;
+function markBuildCatalogReady(kind){
+ if(!Object.prototype.hasOwnProperty.call(buildCatalogReadiness,kind))return;
+ buildCatalogReadiness[kind]=true;
+ buildCatalogReadinessWaiters[kind].splice(0).forEach(resolve=>resolve());
+}
+function waitForBuildCatalogs(kinds){
+ return Promise.all([...new Set(kinds)].filter(kind=>!buildCatalogReadiness[kind]).map(kind=>new Promise(resolve=>buildCatalogReadinessWaiters[kind].push(resolve))));
+}
 const buildArmorSlotState={head:"idle",chest:"idle",hands:"idle",legs:"idle",feet:"idle",back:"idle"};
 const buildArmorSlotPromises={head:null,chest:null,hands:null,legs:null,feet:null,back:null};
 let buildArmorBuildManifestPromise=null;
 let buildPlannerIndexPromise=null;
 let buildPlannerIndex=null;
 const buildPlannerShardPromises=new Map();
+let buildPickerLoadGeneration=0;
 const buildTotalsContributionCache=new Map();
 const buildTotalsRecordIds=new WeakMap();
 let buildTotalsRecordSequence=0;
@@ -1140,6 +1169,17 @@ const buildState={className:"",weaponType:"",weaponType2:"",weaponStats:["",""],
  let selectedBuildSlot="";
 const BUILD_ARMOR_SLOTS=[["head","Elmo"],["chest","Peitoral"],["hands","Luvas"],["legs","Calça"],["feet","Botas"],["back","Capa"]];
 const BUILD_ACCESSORY_SLOTS=[["necklace","Colar"],["ring1","Anel 1"],["ring2","Anel 2"],["belt","Cinto"]];
+function normalizeBuildEquipmentId(value){return String(value??"").trim().replace(/^item-/i,"")}
+function buildEquipmentCatalog(kind){return kind==="weapon"?weapons:kind==="armor"?armors:accessories}
+function findBuildCatalogItem(kind,id){
+ const key=normalizeBuildEquipmentId(id);if(!key)return null;
+ return buildEquipmentCatalog(kind).find(item=>normalizeBuildEquipmentId(item.id)===key||normalizeBuildEquipmentId(item.compoundId)===key)||null;
+}
+function buildEquipmentDetailRecord(kind,item){
+ if(!item)return null;
+ const store=buildDetailStore(kind);
+ return [item.id,item.compoundId].map(normalizeBuildEquipmentId).filter(Boolean).map(key=>store[key]).find(Boolean)||null;
+}
 function buildEquipmentPrimaryStats(record){
  if(record&&typeof record==="object"&&equipmentPrimaryStatsCache.has(record))return equipmentPrimaryStatsCache.get(record);
  const aliases=[
@@ -1180,10 +1220,7 @@ function buildRecordStats(record){
 }
 function buildItemMatches(item,record,selectedStats,mode="any"){
  if(!record)return false;
- const selected=selectedStats.filter(Boolean).map(s=>s.toLocaleLowerCase("pt-BR"));
- if(!selected.length)return true;
- const stats=buildRecordStats(record).map(x=>x.toLocaleLowerCase("pt-BR"));
- return mode==="all"?selected.every(s=>stats.includes(s)):selected.some(s=>stats.includes(s));
+ return buildStatSelectionMatches(buildRecordStats(record),selectedStats,mode);
 }
 function buildTypeOptions(){
  const cls=CLASS_DATA.find(x=>x.name===buildState.className);
@@ -1211,18 +1248,23 @@ function buildStatsOptions(kind,index){
  const selected=kind==="weapon"?buildState.weaponStats:kind==="accessory"?buildState.accessoryStats:buildState.armorStats;
  const target=$("build-"+kind+"-stat"+(index+1));if(!target)return;
  const catalog=kind==="weapon"?weapons:kind==="accessory"?accessories:armors,indexItems=buildPlannerIndex?.categories?.[kind]?.items;
- let options=[];
+ let optionEntries=new Map();
+ const addOption=value=>{const identity=normalizeStatIdentity(value);if(identity&&!optionEntries.has(identity))optionEntries.set(identity,humanizeStat(value))};
  if(indexItems){
   const relevant=kind==="weapon"?catalog.filter(item=>weaponType(item)===buildState.weaponType||weaponType(item)===buildState.weaponType2):catalog;
-  options=[...new Set(relevant.flatMap(item=>indexItems[String(item.id||item.compoundId).replace(/^item-/,"")]?.stats||[]).map(humanizeStat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  relevant.forEach(item=>(indexItems[normalizeBuildEquipmentId(item.id||item.compoundId)]?.stats||[]).forEach(addOption));
  }else{
   const ready=kind==="armor"?Object.keys(buildArmorDetails).length>0:buildLayerState[kind]==="ready";
   if(ready){
    const records=kind==="weapon"?catalog.filter(w=>weaponType(w)===buildState.weaponType||weaponType(w)===buildState.weaponType2).map(w=>buildWeaponDetails[String(w.id||w.compoundId)]):kind==="accessory"?catalog.map(x=>buildAccessoryDetails[String(x.id||x.compoundId)]):Object.values(buildArmorDetails);
-   options=[...new Set(records.filter(Boolean).flatMap(buildRecordStats))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+   records.filter(Boolean).flatMap(buildRecordStats).forEach(addOption);
   }else{target.innerHTML='<option value="">'+(buildPlannerIndexPromise?"Carregando índice de atributos…":"Atributos carregados ao acessar")+'</option>';target.value="";return}
  }
- target.innerHTML='<option value="">'+(index?"Sem segunda estatística":"Selecione uma estatística")+'</option>'+options.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("");target.value=selected[index]||"";
+ const options=[...optionEntries.values()].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ target.innerHTML='<option value="">'+(index?"Sem segunda estatística":"Selecione uma estatística")+'</option>'+options.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("");
+ const selectedIdentities=buildStatIdentityCandidates(selected[index]),restored=[...optionEntries].find(([identity])=>selectedIdentities.includes(identity))?.[1]||"";
+ if(restored)selected[index]=restored;
+ target.value=restored;
 }
 function buildEquipmentSlotIconMarkup(slot){
  const allowed=["weapon","head","chest","hands","legs","feet","back","necklace","ring","belt"];
@@ -1230,11 +1272,11 @@ function buildEquipmentSlotIconMarkup(slot){
  return '<img class="build-equipment-slot-image" src="./assets/images/ui/equipment-slots/'+key+'.png" alt="" aria-hidden="true" loading="lazy">';
 }
 function buildSlotMarkup(slot,label){
- const item=armors.find(x=>String(x.id||x.compoundId)===String(buildState.armor[slot]));
+ const item=findBuildCatalogItem("armor",buildState.armor?.[slot]);
  return '<article class="build-slot build-slot-clickable icon-only '+(item?'has-item':'is-empty')+'" style="--rarity:'+rarityStyle(item||{})+'" data-build-pick="'+slot+'" tabindex="0" role="button" aria-label="Trocar armadura: '+label+'" title="'+(item?escapeHtml(item.name||label):label)+'"><span class="build-slot-icon">'+(item?weaponImageMarkup(item):buildEquipmentSlotIconMarkup(slot))+'</span>'+(item?'<span class="build-slot-name">'+escapeHtml(item.name||label)+'</span><button type="button" class="build-slot-config" data-build-config-open="'+slot+'" aria-label="Configurar '+label+'" title="Configurar equipamento">⚙</button>':"")+'</article>';
 }
 function buildAccessorySlotMarkup(slot,label){
- const item=accessories.find(x=>String(x.id||x.compoundId)===String(buildState.accessories[slot]));
+ const item=findBuildCatalogItem("accessory",buildState.accessories?.[slot]);
  const iconSlot=slot==="ring1"||slot==="ring2"?"ring":slot;
  return '<article class="build-slot build-slot-clickable icon-only '+(item?'has-item':'is-empty')+'" style="--rarity:'+rarityStyle(item||{})+'" data-build-pick="'+slot+'" tabindex="0" role="button" aria-label="Trocar acessório: '+label+'" title="'+(item?escapeHtml(item.name||label):label)+'"><span class="build-slot-icon">'+(item?accessoryImageMarkup(item):buildEquipmentSlotIconMarkup(iconSlot))+'</span>'+(item?'<span class="build-slot-name">'+escapeHtml(item.name||label)+'</span><button type="button" class="build-slot-config" data-build-config-open="'+slot+'" aria-label="Configurar '+label+'" title="Configurar equipamento">⚙</button>':"")+'</article>';
 }
@@ -1258,7 +1300,7 @@ function renderBuildScreen(){
 function renderBuildWeaponSlots(){
  const types=[buildState.weaponType,buildState.weaponType2];
  $("build-weapon-slots").innerHTML=types.map((type,index)=>{
-  const item=weapons.find(w=>String(w.id||w.compoundId)===String(buildState.weapons[index]));
+  const item=findBuildCatalogItem("weapon",buildState.weapons[index]);
   const label=index?"Arma secundária":"Arma principal";
   if(!type)return '<article class="build-slot build-slot-empty icon-only is-empty" aria-label="'+label+'" title="'+label+'"><span class="build-slot-icon">'+buildEquipmentSlotIconMarkup("weapon")+'</span></article>';
   const cls=CLASS_DATA.find(x=>x.name===buildState.className);
@@ -1280,9 +1322,9 @@ function renderBuildSummaryStats(record){
 }
 function buildSelectedEquipment(){
   const selected=[];
-  buildState.weapons.forEach((id,index)=>{if(!id)return;const item=weapons.find(w=>String(w.id||w.compoundId)===String(id));if(item)selected.push({slot:"weapon"+index,label:index?"Arma secundária":"Arma principal",item,record:buildWeaponDetails[String(item.id||item.compoundId)],kind:"weapon"})});
-  BUILD_ARMOR_SLOTS.forEach(([slot,label])=>{const id=buildState.armor[slot];if(!id)return;const item=armors.find(x=>String(x.id||x.compoundId)===String(id));if(item)selected.push({slot,label,item,record:buildArmorDetails[String(item.id||item.compoundId)],kind:"armor"})});
-  BUILD_ACCESSORY_SLOTS.forEach(([slot,label])=>{const id=buildState.accessories[slot];if(!id)return;const item=accessories.find(x=>String(x.id||x.compoundId)===String(id));if(item)selected.push({slot,label,item,record:buildAccessoryDetails[String(item.id||item.compoundId)],kind:"accessory"})});
+  (Array.isArray(buildState.weapons)?buildState.weapons:[]).forEach((id,index)=>{if(!id)return;const item=findBuildCatalogItem("weapon",id);if(item)selected.push({slot:"weapon"+index,label:index?"Arma secundária":"Arma principal",item,record:buildEquipmentDetailRecord("weapon",item),kind:"weapon"})});
+  BUILD_ARMOR_SLOTS.forEach(([slot,label])=>{const id=buildState.armor?.[slot];if(!id)return;const item=findBuildCatalogItem("armor",id);if(item)selected.push({slot,label,item,record:buildEquipmentDetailRecord("armor",item),kind:"armor"})});
+  BUILD_ACCESSORY_SLOTS.forEach(([slot,label])=>{const id=buildState.accessories?.[slot];if(!id)return;const item=findBuildCatalogItem("accessory",id);if(item)selected.push({slot,label,item,record:buildEquipmentDetailRecord("accessory",item),kind:"accessory"})});
   return selected;
 }
 function buildSelectedSlotRecord(slot){const entry=buildSelectedEquipment().find(x=>x.slot===slot);return entry?{...entry,record:entry.record?{...entry.item,...entry.record}:null}:null}
@@ -1368,7 +1410,7 @@ function renderBuildTotals(){
 function renderBuildSelectedStats(){renderBuildTotals();renderBuildItemConfig()}
 function buildPickerStatsMarkup(record,item,kind){
  if(record){
-  const rows=getItemStatEntries(record).map(entry=>'<div class="co-bp-stat"><span class="co-bp-stat-name">'+escapeHtml(entry.label)+'</span><strong class="co-bp-stat-value">'+escapeHtml(formatStatValue(entry.key,entry.value??"Valor não informado"))+'</strong>'+(entry.chance?'<small class="co-bp-stat-chance">'+escapeHtml(entry.chance)+'</small>':"")+'</div>');
+  const rows=getItemStatEntries(record).map(entry=>'<div class="co-bp-stat"><span class="co-bp-stat-name">'+escapeHtml(entry.label)+'</span><strong class="co-bp-stat-value">'+escapeHtml(entry.value??"Valor não informado")+'</strong>'+(entry.chance?'<small class="co-bp-stat-chance">'+escapeHtml(entry.chance)+'</small>':"")+'</div>');
   if(rows.length)return '<div class="co-bp-stats">'+rows.join("")+'</div>';
  }
  const id=String(item?.id||item?.compoundId||"").replace(/^item-/,""),names=buildPlannerIndex?.categories?.[kind]?.items?.[id]?.stats||[];
@@ -1389,6 +1431,7 @@ function buildPickerTypeRows(source,kind,type){
  return index.get(type)||[];
 }
 async function buildPickList(slot,anchor){
+ const generation=++buildPickerLoadGeneration;
  const isWeapon=slot==="weapon0"||slot==="weapon1",isAccessory=BUILD_ACCESSORY_SLOTS.some(([key])=>key===slot),kind=isWeapon?"weapon":isAccessory?"accessory":"armor";
  const type=isWeapon?(slot==="weapon0"?buildState.weaponType:buildState.weaponType2):isAccessory?(slot==="ring1"||slot==="ring2"?"ring":slot):slot;
  const stats=isWeapon?buildState.weaponStats.filter(Boolean):isAccessory?buildState.accessoryStats.filter(Boolean):buildState.armorStats.filter(Boolean);
@@ -1400,34 +1443,48 @@ async function buildPickList(slot,anchor){
  const activeKind=kind;document.querySelectorAll("#build-picker [data-picker-stat-kind]").forEach(panel=>{panel.hidden=panel.dataset.pickerStatKind!==activeKind});
  const typedRows=buildPickerTypeRows(source,kind,type);
  let buildPickerStatsReady=!stats.length;
+ const isCurrent=()=>generation===buildPickerLoadGeneration&&buildPickerAnchor===anchor&&!picker.hidden;
  const getRows=()=>typedRows.filter(item=>!buildPickerRarity||rarity(item)===buildPickerRarity)
   .filter(item=>{
-   if(!stats.length||!buildPickerStatsReady)return true;
-   const id=String(item.id||item.compoundId).replace(/^item-/,""),indexed=buildPlannerIndex?.categories?.[kind]?.items?.[id];
-   if(indexed)return stats.map(normalizeStatIdentity).every(stat=>indexed.stats.includes(stat));
-   return buildItemMatches(item,details[String(item.id||item.compoundId)],stats,"all");
+   if(!stats.length)return true;
+   if(!buildPickerStatsReady)return true;
+   const id=normalizeBuildEquipmentId(item.id||item.compoundId),indexed=buildPlannerIndex?.categories?.[kind]?.items?.[id];
+   if(indexed&&Array.isArray(indexed.stats))return buildStatSelectionMatches(indexed.stats,stats,"all");
+   const record=details[id]||details[String(item.id||item.compoundId)];
+   return record?buildItemMatches(item,record,stats,"all"):false;
   });
  const render=()=>{
-  if(buildPickerAnchor!==anchor||picker.hidden)return;
+  if(!isCurrent())return;
   const rows=getRows(),visibleRows=rows.slice(0,buildPickerLimit);
   $("build-picker-list").innerHTML=visibleRows.length?visibleRows.map(item=>{
-   const key=String(item.id||item.compoundId),record=details[key]?{...item,...details[key]}:item;
-   return '<article class="co-bp-item" style="--rarity:'+rarityStyle(item)+'"><button type="button" class="co-bp-item-select" data-build-choose="'+kind+'" data-slot="'+slot+'" data-id="'+escapeHtml(item.id||item.compoundId)+'"><span class="co-bp-item-head"><span class="co-bp-item-icon">'+(isAccessory?accessoryImageMarkup(item):weaponImageMarkup(item))+'</span><span class="co-bp-item-title"><strong>'+escapeHtml(item.name)+'</strong><small>'+escapeHtml(rarity(item))+'</small></span></span></button><div class="co-bp-stats-inline">'+buildPickerStatsMarkup(details[String(item.id||item.compoundId)],item,kind)+'</div></article>';
+   const id=normalizeBuildEquipmentId(item.id||item.compoundId),record=details[id]||details[String(item.id||item.compoundId)]||null;
+   return '<article class="co-bp-item" style="--rarity:'+rarityStyle(item)+'"><button type="button" class="co-bp-item-select" data-build-choose="'+kind+'" data-slot="'+slot+'" data-id="'+escapeHtml(item.id||item.compoundId)+'"><span class="co-bp-item-head"><span class="co-bp-item-icon">'+(isAccessory?accessoryImageMarkup(item):weaponImageMarkup(item))+'</span><span class="co-bp-item-title"><strong>'+escapeHtml(item.name)+'</strong><small>'+escapeHtml(rarity(item))+'</small></span></span></button><div class="co-bp-stats-inline">'+buildPickerStatsMarkup(record,item,kind)+'</div></article>';
   }).join(""):'<p class="build-empty">Nenhuma peça disponível com os filtros atuais.</p>';
   if(rows.length>visibleRows.length)$("build-picker-list").insertAdjacentHTML("beforeend",'<button type="button" class="co-bp-more" data-build-more>Exibir mais ('+(rows.length-visibleRows.length)+' restantes)</button>');
   $("build-picker-rarity").value=buildPickerRarity;
  };
  $("build-picker-list").innerHTML='<p class="build-empty">Preparando equipamentos…</p>';
  picker.hidden=false;
- // Exibe imediatamente o catálogo. Com filtros por atributos, a lista provisória
- // continua navegável até as fichas carregarem; depois os filtros são aplicados.
+ // Aguarda o índice para filtrar antes de decidir quais fichas detalhadas buscar.
  const pending=loadBuildPlannerIndex();
  render();
  pending.then(async loaded=>{
-  if(buildPickerAnchor!==anchor)return;
-  if(!loaded&&stats.length){const fallback=kind==="armor"?await loadBuildArmorSlot(slot):await loadBuildLayer(kind);if(buildPickerAnchor!==anchor)return;buildPickerStatsReady=!!fallback}
-  else buildPickerStatsReady=!!loaded;
+  if(!isCurrent())return;
+  if(!loaded&&stats.length){const fallback=kind==="armor"?await loadBuildArmorSlot(slot):await loadBuildLayer(kind);if(!isCurrent())return;buildPickerStatsReady=!!fallback;render();return}
+  buildPickerStatsReady=!!loaded;
   render();
+  if(!loaded)return;
+  const visibleRows=getRows().slice(0,buildPickerLimit),shards=[...new Set(visibleRows.map(item=>{
+   const rawId=String(item.id||item.compoundId),id=normalizeBuildEquipmentId(rawId),entry=buildPlannerIndex?.categories?.[kind]?.items?.[id];
+   if(details[id]||details[rawId])return "";
+   return entry?.shard||"";
+  }).filter(Boolean))];
+  await Promise.all(shards.map(shard=>loadBuildPlannerShard(kind,shard)));
+  if(!isCurrent())return;
+  render();
+ }).catch(error=>{
+  if(!isCurrent())return;
+  const status=$("build-data-status");if(status)status.textContent="Não foi possível carregar as fichas dos equipamentos exibidos: "+(error.message||"erro desconhecido")+".";
  });
 }
 const BUILD_LAYER_CONFIG={
@@ -1459,16 +1516,23 @@ async function loadBuildPlannerIndex(){
  return buildPlannerIndexPromise;
 }
 function buildDetailStore(kind){return kind==="weapon"?buildWeaponDetails:kind==="armor"?buildArmorDetails:buildAccessoryDetails}
+function loadBuildPlannerShard(kind,shard){
+ let pending=buildPlannerShardPromises.get(shard);
+ if(!pending){
+  const store=buildDetailStore(kind);
+  pending=fetch("./"+shard+"?v=20261201-build-data1",{cache:"force-cache"}).then(response=>{if(!response.ok)throw new Error("Falha ao carregar ficha detalhada.");return response.json()}).then(data=>{Object.assign(store,data.items||{});return data.items||{}}).catch(error=>{buildPlannerShardPromises.delete(shard);throw error});
+  buildPlannerShardPromises.set(shard,pending);
+ }
+ return pending;
+}
 async function loadBuildItemRecord(kind,id,slot){
- const key=String(id||"").replace(/^item-/,""),store=buildDetailStore(kind);
+ const key=normalizeBuildEquipmentId(id),store=buildDetailStore(kind);
  if(store?.[key])return store[key];
  const indexed=await loadBuildPlannerIndex();
  if(!indexed){if(kind==="armor")await loadBuildArmorSlot(slot);else await loadBuildLayer(kind);return store?.[key]||store?.["item-"+key]||null}
  const entry=buildPlannerIndex?.categories?.[kind]?.items?.[key];if(!entry?.shard)return null;
  try{
-  let pending=buildPlannerShardPromises.get(entry.shard);
-  if(!pending){pending=fetch("./"+entry.shard+"?v=20261201-build-data1",{cache:"force-cache"}).then(response=>{if(!response.ok)throw new Error("Falha ao carregar ficha detalhada.");return response.json()}).then(data=>{Object.assign(store,data.items||{});return data.items||{}});buildPlannerShardPromises.set(entry.shard,pending)}
-  await pending;return store[key]||null;
+  await loadBuildPlannerShard(kind,entry.shard);return store[key]||null;
  }catch(error){buildPlannerShardPromises.delete(entry.shard);const status=$("build-data-status");if(status)status.textContent="Não foi possível carregar a ficha do equipamento: "+(error.message||"erro desconhecido")+".";return null}
 }
 async function loadBuildArmorSlot(slot){
@@ -1521,7 +1585,7 @@ async function loadBuildLayer(kind){
  })();
  return buildLayerPromises[kind];
 }
-function closeBuildPicker(){const picker=$("build-picker");picker.hidden=true;document.querySelector(".bp2-equipment")?.classList.remove("is-picking");buildPickerAnchor=null}
+function closeBuildPicker(){buildPickerLoadGeneration++;const picker=$("build-picker");picker.hidden=true;document.querySelector(".bp2-equipment")?.classList.remove("is-picking");buildPickerAnchor=null}
 
 /* BUILD PLANNER — biblioteca local, cópias e comparação de resumos */
 const BUILD_LIBRARY_STORAGE_KEY="chronoOdysseyCompanion.builds.v1";
@@ -1555,12 +1619,29 @@ function renderBuildLibrary(){
  if(!builds.length){saved.innerHTML='<option value="">Nenhuma build salva</option>';a.innerHTML='<option value="">Nenhuma build salva</option>';b.innerHTML='<option value="">Nenhuma build salva</option>'}
 }
 function hydrateBuildDetails(){
- const tasks=buildSelectedEquipment().map(entry=>loadBuildItemRecord(entry.kind,entry.item.id||entry.item.compoundId,entry.slot));
- return Promise.all(tasks).then(()=>renderBuildSelectedStats());
+ const selection={
+  weapon:(Array.isArray(buildState.weapons)?buildState.weapons:[]).map(normalizeBuildEquipmentId),
+  armor:BUILD_ARMOR_SLOTS.map(([slot])=>normalizeBuildEquipmentId(buildState.armor?.[slot])),
+  accessory:BUILD_ACCESSORY_SLOTS.map(([slot])=>normalizeBuildEquipmentId(buildState.accessories?.[slot]))
+ };
+ const kinds=Object.entries(selection).filter(([,ids])=>ids.some(Boolean)).map(([kind])=>kind),signature=JSON.stringify(selection);
+ if(buildHydrationPromise&&signature===buildHydrationSignature)return buildHydrationPromise;
+ const generation=++buildHydrationGeneration;
+ buildHydrationSignature=signature;
+ buildHydrationPromise=(async()=>{
+  await waitForBuildCatalogs(kinds);
+  if(generation!==buildHydrationGeneration)return false;
+  const selected=buildSelectedEquipment();
+  await Promise.all(selected.map(entry=>loadBuildItemRecord(entry.kind,normalizeBuildEquipmentId(entry.item.id||entry.item.compoundId),entry.slot)));
+  if(generation!==buildHydrationGeneration)return false;
+  renderBuildSelectedStats();
+  return true;
+ })().finally(()=>{if(generation===buildHydrationGeneration){buildHydrationPromise=null;buildHydrationSignature=""}});
+ return buildHydrationPromise;
 }
 function refreshBuildAfterCatalogLoad(){
  if(!$("build-class"))return;renderBuildScreen();
- if(buildState.weapons.some(Boolean)||Object.values(buildState.armor||{}).some(Boolean)||Object.values(buildState.accessories||{}).some(Boolean))hydrateBuildDetails();
+ if((Array.isArray(buildState.weapons)&&buildState.weapons.some(Boolean))||Object.values(buildState.armor||{}).some(Boolean)||Object.values(buildState.accessories||{}).some(Boolean))hydrateBuildDetails();
 }
 function applySavedBuild(record){
  if(!record?.buildState)return false;
@@ -2032,4 +2113,4 @@ async function loadMaterialsData(){
 ["materials-search","materials-category-filter","materials-rarity-filter"].forEach(id=>$(id)?.addEventListener(id==="materials-search"?"input":"change",()=>renderResourceCatalog("materials")));
 ["chronotector-search","chronotector-rarity-filter"].forEach(id=>$(id)?.addEventListener(id==="chronotector-search"?"input":"change",()=>renderResourceCatalog("chronotector")));
 
-renderClasses();loadData();loadArmorData();loadAccessoryData();initBuildPlanner();loadMaterialsData();
+renderClasses();loadData().finally(()=>markBuildCatalogReady("weapon"));loadArmorData().finally(()=>markBuildCatalogReady("armor"));loadAccessoryData().finally(()=>markBuildCatalogReady("accessory"));initBuildPlanner();loadMaterialsData();
