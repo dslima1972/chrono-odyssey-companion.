@@ -1425,8 +1425,8 @@ async function buildPickList(slot,anchor){
  render();
  pending.then(async loaded=>{
   if(buildPickerAnchor!==anchor)return;
-  if(!loaded){const fallback=kind==="armor"?await loadBuildArmorSlot(slot):await loadBuildLayer(kind);if(buildPickerAnchor!==anchor)return;buildPickerStatsReady=!!fallback}
-  else buildPickerStatsReady=true;
+  if(!loaded&&stats.length){const fallback=kind==="armor"?await loadBuildArmorSlot(slot):await loadBuildLayer(kind);if(buildPickerAnchor!==anchor)return;buildPickerStatsReady=!!fallback}
+  else buildPickerStatsReady=!!loaded;
   render();
  });
 }
