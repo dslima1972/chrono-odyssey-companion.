@@ -97,10 +97,12 @@ async function writeCategory(category, groups, index) {
 
 await fs.rm(OUTPUT_DIR, { recursive: true, force: true });
 await fs.mkdir(OUTPUT_DIR, { recursive: true });
-const index = { source: "Questlog local detail manifests", version: 1, generatedAt: new Date().toISOString(), shardSize: SHARD_SIZE, categories: {} };
+const sourceDates = [];
+const index = { source: "Questlog local detail manifests", version: 1, generatedAt: null, shardSize: SHARD_SIZE, categories: {} };
 
 for (const source of sources) {
   const manifest = JSON.parse(await fs.readFile(source.manifest, "utf8"));
+  if (manifest.generatedAt) sourceDates.push(manifest.generatedAt);
   const groups = {};
   if (source.bySlot) {
     for (const [slot, parts] of Object.entries(manifest.categories || {})) {
@@ -115,6 +117,7 @@ for (const source of sources) {
   console.log(source.category + ": " + index.categories[source.category].itemCount + " itens divididos em blocos de até " + SHARD_SIZE + ".");
 }
 
+index.generatedAt = sourceDates.sort().at(-1) || null;
 const total = Object.values(index.categories).reduce((sum, category) => sum + category.itemCount, 0);
 await fs.writeFile(INDEX_PATH, JSON.stringify(index));
 console.log("Índice gravado: " + INDEX_PATH + " (" + total + " fichas; " + Object.values(index.categories).reduce((sum, category) => sum + Object.keys(category.items).length, 0) + " mapeamentos).");
