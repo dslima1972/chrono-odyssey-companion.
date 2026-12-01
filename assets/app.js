@@ -1126,6 +1126,9 @@ const buildLayerPromises={weapon:null,armor:null,accessory:null};
 const buildArmorSlotState={head:"idle",chest:"idle",hands:"idle",legs:"idle",feet:"idle",back:"idle"};
 const buildArmorSlotPromises={head:null,chest:null,hands:null,legs:null,feet:null,back:null};
 let buildArmorBuildManifestPromise=null;
+let buildPlannerIndexPromise=null;
+let buildPlannerIndex=null;
+const buildPlannerShardPromises=new Map();
 const buildPickerIndexCache=new WeakMap();
 let buildPickerRarity="";
 let buildPickerAnchor=null;
@@ -1204,13 +1207,18 @@ function renderBuildWeaponChoices(){
 function buildStatsOptions(kind,index){
  const selected=kind==="weapon"?buildState.weaponStats:kind==="accessory"?buildState.accessoryStats:buildState.armorStats;
  const target=$("build-"+kind+"-stat"+(index+1));if(!target)return;
- const armorHasData=kind==="armor"&&Object.keys(buildArmorDetails).length>0;
- if(kind==="armor"?!armorHasData:buildLayerState[kind]!=="ready"){
-  const loading=kind==="armor"?Object.values(buildArmorSlotState).some(state=>state==="loading"):buildLayerState[kind]==="loading";
-  target.innerHTML='<option value="">'+(loading?"Carregando atributos…":kind==="weapon"?"Selecione o tipo de arma":kind==="armor"?"Acesse um bloco de armadura para carregar seus atributos":"Acesse um slot para carregar acessórios")+'</option>';target.value="";return;
+ const catalog=kind==="weapon"?weapons:kind==="accessory"?accessories:armors,indexItems=buildPlannerIndex?.categories?.[kind]?.items;
+ let options=[];
+ if(indexItems){
+  const relevant=kind==="weapon"?catalog.filter(item=>weaponType(item)===buildState.weaponType||weaponType(item)===buildState.weaponType2):catalog;
+  options=[...new Set(relevant.flatMap(item=>indexItems[String(item.id||item.compoundId).replace(/^item-/,"")]?.stats||[]).map(humanizeStat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ }else{
+  const ready=kind==="armor"?Object.keys(buildArmorDetails).length>0:buildLayerState[kind]==="ready";
+  if(ready){
+   const records=kind==="weapon"?catalog.filter(w=>weaponType(w)===buildState.weaponType||weaponType(w)===buildState.weaponType2).map(w=>buildWeaponDetails[String(w.id||w.compoundId)]):kind==="accessory"?catalog.map(x=>buildAccessoryDetails[String(x.id||x.compoundId)]):Object.values(buildArmorDetails);
+   options=[...new Set(records.filter(Boolean).flatMap(buildRecordStats))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  }else{target.innerHTML='<option value="">'+(buildPlannerIndexPromise?"Carregando índice de atributos…":"Atributos carregados ao acessar")+'</option>';target.value="";return}
  }
- const records=kind==="weapon"?weapons.filter(w=>weaponType(w)===buildState.weaponType||weaponType(w)===buildState.weaponType2).map(w=>buildWeaponDetails[String(w.id||w.compoundId)]):kind==="accessory"?accessories.map(x=>buildAccessoryDetails[String(x.id||x.compoundId)]):Object.values(buildArmorDetails);
- const options=[...new Set(records.filter(Boolean).flatMap(buildRecordStats))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
  target.innerHTML='<option value="">'+(index?"Sem segunda estatística":"Selecione uma estatística")+'</option>'+options.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("");target.value=selected[index]||"";
 }
 function buildEquipmentSlotIconMarkup(slot){
@@ -1417,6 +1425,33 @@ function updateBuildLayerStatus(){
  if(loading.length||armorLoading.length)status.textContent="Carregando "+[...loading,...armorLoading.map(x=>"armaduras ("+x+")")].join(", ")+"… As demais categorias permanecem sob demanda.";
  else if(loaded.length||armorLoaded.length)status.textContent="Dados carregados: "+[...loaded,...(armorLoaded.length?["armaduras: "+armorLoaded.join(", ")]:[])].join("; ")+". Os demais tipos serão carregados quando acessados.";
  else status.textContent="Selecione a classe e o tipo de arma para começar. As fichas serão carregadas por etapa.";
+}
+async function loadBuildPlannerIndex(){
+ if(buildPlannerIndex)return true;
+ if(buildPlannerIndexPromise)return buildPlannerIndexPromise;
+ buildPlannerIndexPromise=(async()=>{
+  try{
+   const response=await fetch("./data/build-planner-details-index.json?v=20261201-build-data1",{cache:"force-cache"});
+   if(!response.ok)throw new Error("Índice compacto do Build Planner indisponível.");
+   buildPlannerIndex=await response.json();
+   ["weapon","armor","accessory"].forEach(kind=>{buildStatsOptions(kind,0);buildStatsOptions(kind,1)});
+   return true;
+  }catch(error){buildPlannerIndexPromise=null;const status=$("build-data-status");if(status)status.textContent="Índice otimizado indisponível; será usado o carregamento compatível atual.";return false}
+ })();
+ return buildPlannerIndexPromise;
+}
+function buildDetailStore(kind){return kind==="weapon"?buildWeaponDetails:kind==="armor"?buildArmorDetails:buildAccessoryDetails}
+async function loadBuildItemRecord(kind,id,slot){
+ const key=String(id||"").replace(/^item-/,""),store=buildDetailStore(kind);
+ if(store?.[key])return store[key];
+ const indexed=await loadBuildPlannerIndex();
+ if(!indexed){if(kind==="armor")await loadBuildArmorSlot(slot);else await loadBuildLayer(kind);return store?.[key]||store?.["item-"+key]||null}
+ const entry=buildPlannerIndex?.categories?.[kind]?.items?.[key];if(!entry?.shard)return null;
+ try{
+  let pending=buildPlannerShardPromises.get(entry.shard);
+  if(!pending){pending=fetch("./"+entry.shard+"?v=20261201-build-data1",{cache:"force-cache"}).then(response=>{if(!response.ok)throw new Error("Falha ao carregar ficha detalhada.");return response.json()}).then(data=>{Object.assign(store,data.items||{});return data.items||{}});buildPlannerShardPromises.set(entry.shard,pending)}
+  await pending;return store[key]||null;
+ }catch(error){buildPlannerShardPromises.delete(entry.shard);const status=$("build-data-status");if(status)status.textContent="Não foi possível carregar a ficha do equipamento: "+(error.message||"erro desconhecido")+".";return null}
 }
 async function loadBuildArmorSlot(slot){
  if(!Object.prototype.hasOwnProperty.call(buildArmorSlotState,slot))return false;
