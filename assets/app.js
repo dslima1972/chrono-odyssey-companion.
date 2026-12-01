@@ -913,7 +913,7 @@ function mountAccessoryDetail(){
  if(mobile&&selectedAccessory){
   const id=String(selectedAccessory.id||selectedAccessory.compoundId);
   const entry=Array.from(list.querySelectorAll(".catalog-item-entry")).find(el=>el.querySelector("[data-accessory-id]")?.dataset.accessoryId===id);
-  if(entry)entry.insertAdjacentElement("afterend",detail);else list.appendChild(detail);
+  if(entry)entry.appendChild(detail);else layout.appendChild(detail);
   detail.classList.add("accessory-detail-inline");
   detail.hidden=false;
   detail.style.display="block";
