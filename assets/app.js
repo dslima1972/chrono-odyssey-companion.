@@ -1403,8 +1403,9 @@ async function buildPickList(slot,anchor){
  const getRows=()=>typedRows.filter(item=>!buildPickerRarity||rarity(item)===buildPickerRarity)
   .filter(item=>{
    if(!stats.length||!buildPickerStatsReady)return true;
-   const id=String(item.id||item.compoundId).replace(/^item-/,""),available=buildPlannerIndex?.categories?.[kind]?.items?.[id]?.stats||[];
-   return stats.map(normalizeStatIdentity).every(stat=>available.includes(stat));
+   const id=String(item.id||item.compoundId).replace(/^item-/,""),indexed=buildPlannerIndex?.categories?.[kind]?.items?.[id];
+   if(indexed)return stats.map(normalizeStatIdentity).every(stat=>indexed.stats.includes(stat));
+   return buildItemMatches(item,details[String(item.id||item.compoundId)],stats,"all");
   });
  const render=()=>{
   if(buildPickerAnchor!==anchor||picker.hidden)return;
@@ -1422,7 +1423,12 @@ async function buildPickList(slot,anchor){
  // continua navegável até as fichas carregarem; depois os filtros são aplicados.
  const pending=loadBuildPlannerIndex();
  render();
- pending.then(loaded=>{if(buildPickerAnchor!==anchor)return;buildPickerStatsReady=!!loaded;render()});
+ pending.then(async loaded=>{
+  if(buildPickerAnchor!==anchor)return;
+  if(!loaded){const fallback=kind==="armor"?await loadBuildArmorSlot(slot):await loadBuildLayer(kind);if(buildPickerAnchor!==anchor)return;buildPickerStatsReady=!!fallback}
+  else buildPickerStatsReady=true;
+  render();
+ });
 }
 const BUILD_LAYER_CONFIG={
  weapon:{manifest:"weapon-details-manifest.json",label:"armas",assign:data=>{buildWeaponDetails=data}},
@@ -1860,7 +1866,7 @@ function initBuildPlanner(){
  });
  $("build-class").addEventListener("change",e=>{buildState.className=e.target.value;buildState.weaponType="";buildState.weaponType2="";buildState.weapons=["",""];buildState.armor={};buildState.weaponStats=["",""];buildState.armorStats=["",""];buildState.skills={weapon1:{points:{},equipped:["","","",""]},weapon2:{points:{},equipped:["","","",""]}};renderBuildScreen()});
  ["build-weapon-type","build-weapon-type2"].forEach((id,index)=>$(id).addEventListener("change",e=>{if(index){buildState.weaponType2=e.target.value;buildState.weapons[1]=""}else{buildState.weaponType=e.target.value;buildState.weapons[0]=""}buildState.weaponStats=["",""];buildSkillState(index).points={};buildSkillState(index).equipped=["","","",""];renderBuildScreen()}));
- [["weapon",0],["weapon",1],["armor",0],["armor",1],["accessory",0],["accessory",1]].forEach(([kind,index])=>$("build-"+kind+"-stat"+(index+1)).addEventListener("focus",async()=>{await loadBuildPlannerIndex();buildStatsOptions(kind,0);buildStatsOptions(kind,1)}));
+ [["weapon",0],["weapon",1],["armor",0],["armor",1],["accessory",0],["accessory",1]].forEach(([kind,index])=>$("build-"+kind+"-stat"+(index+1)).addEventListener("focus",async()=>{const loaded=await loadBuildPlannerIndex();if(!loaded){if(kind==="armor")await Promise.all(BUILD_ARMOR_SLOTS.map(([slot])=>loadBuildArmorSlot(slot)));else await loadBuildLayer(kind)}buildStatsOptions(kind,0);buildStatsOptions(kind,1)}));
  [["weapon",0],["weapon",1],["armor",0],["armor",1],["accessory",0],["accessory",1]].forEach(([kind,index])=>$("build-"+kind+"-stat"+(index+1)).addEventListener("change",e=>{const arr=kind==="weapon"?buildState.weaponStats:kind==="armor"?buildState.armorStats:buildState.accessoryStats;arr[index]=e.target.value;if(index===0&&arr[0]&&arr[0]===arr[1])arr[1]="";closeBuildPicker();buildStatsOptions(kind,0);buildStatsOptions(kind,1);renderBuildWeaponSlots();renderBuildArmorSlots();renderBuildSelectedStats()}));
  document.addEventListener("click",e=>{
   const closeConfig=e.target.closest("[data-build-config-close]");if(closeConfig){selectedBuildSlot="";renderBuildItemConfig();return}
