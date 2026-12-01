@@ -1886,7 +1886,7 @@ function mountResourceDetail(kind){
  if(mobile&&selected){
   const id=String(selected.id||selected.compoundId);
   const entry=Array.from(list.querySelectorAll(".catalog-item-entry")).find(el=>el.querySelector("[data-resource-id]")?.dataset.resourceId===id);
-  if(entry)entry.appendChild(detail);else layout.appendChild(detail);
+  if(entry)entry.insertAdjacentElement("afterend",detail);else list.appendChild(detail);
   detail.classList.add("resource-detail-inline");
  }else{
   detail.classList.remove("resource-detail-inline");
