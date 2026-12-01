@@ -1129,6 +1129,9 @@ let buildArmorBuildManifestPromise=null;
 let buildPlannerIndexPromise=null;
 let buildPlannerIndex=null;
 const buildPlannerShardPromises=new Map();
+const buildTotalsContributionCache=new Map();
+const buildTotalsRecordIds=new WeakMap();
+let buildTotalsRecordSequence=0;
 const buildPickerIndexCache=new WeakMap();
 let buildPickerRarity="";
 let buildPickerAnchor=null;
@@ -1310,6 +1313,24 @@ async function openBuildItemConfig(slot){
  await loadBuildItemRecord(entry.kind,entry.item.id||entry.item.compoundId,slot);
  if(selectedBuildSlot===slot){renderBuildSelectedStats();renderBuildItemConfig()}
 }
+function buildTotalsContribution(entry){
+ const item=entry.record?{...entry.item,...entry.record}:entry.item,record=entry.record||entry.item;
+ let recordId=0;
+ if(record&&typeof record==="object"){if(!buildTotalsRecordIds.has(record))buildTotalsRecordIds.set(record,++buildTotalsRecordSequence);recordId=buildTotalsRecordIds.get(record)}
+ const selection=equipmentRollSelection(entry.item),score=itemCurrentGearScore(item),suffix=String(selection.suffix??""),perks=[...(selection.perks||[])].sort().join(",");
+ const key=[entry.kind,String(entry.item.id||entry.item.compoundId||""),recordId,score,suffix,perks].join("|");
+ if(buildTotalsContributionCache.has(key))return buildTotalsContributionCache.get(key);
+ const contributions=[];
+ getItemStatEntries(item).forEach(stat=>contributions.push({key:stat.key,label:stat.label,value:stat.value}));
+ const stats=item?.itemStats||{},suffixes=stats.suffixes&&typeof stats.suffixes==="object"?Object.values(stats.suffixes).filter(x=>x&&typeof x==="object"):[];
+ const chosen=suffixes[Number(selection.suffix)];
+ if(chosen)optionStatEntries(chosen,score).forEach(stat=>contributions.push(stat));
+ const candidates=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)],selectedPerks=selection.perks||[],seen=new Set();
+ candidates.forEach(perk=>{const perkKey=String(perk.id||perk.name||"").toLowerCase();if(!perkKey||seen.has(perkKey)||!selectedPerks.includes(perkKey))return;seen.add(perkKey);optionStatEntries(perk,score).forEach(stat=>contributions.push(stat))});
+ buildTotalsContributionCache.set(key,contributions);
+ if(buildTotalsContributionCache.size>400)buildTotalsContributionCache.delete(buildTotalsContributionCache.keys().next().value);
+ return contributions;
+}
 function renderBuildTotals(){
  const selected=buildSelectedEquipment(),target=$("build-selected-stats");if(!target)return;
   const totalEquipmentSlots=2+BUILD_ARMOR_SLOTS.length+BUILD_ACCESSORY_SLOTS.length;
@@ -1326,16 +1347,7 @@ function renderBuildTotals(){
   const current=totals.get(identity)||{label:label||humanizeStat(key),value:0,suffix};
   current.value+=value;if(!current.suffix&&suffix)current.suffix=suffix;totals.set(identity,current);
  };
- selected.forEach(entry=>{
-  const item=entry.record?{...entry.item,...entry.record}:entry.item;
-  getItemStatEntries(item).forEach(stat=>add(stat.key,stat.label,stat.value));
-  const selection=equipmentRollSelection(entry.item),score=itemCurrentGearScore(item),stats=item?.itemStats||{};
-  const suffixes=stats.suffixes&&typeof stats.suffixes==="object"?Object.values(stats.suffixes).filter(x=>x&&typeof x==="object"):[];
-  const chosen=suffixes[Number(selection.suffix)];
-  if(chosen)optionStatEntries(chosen,score).forEach(stat=>add(stat.key,stat.label,stat.value));
-  const candidates=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)],selectedPerks=selection.perks||[],seen=new Set();
-  candidates.forEach(perk=>{const key=String(perk.id||perk.name||"").toLowerCase();if(!key||seen.has(key)||!selectedPerks.includes(key))return;seen.add(key);optionStatEntries(perk,score).forEach(stat=>add(stat.key,stat.label,stat.value))});
- });
+ selected.forEach(entry=>buildTotalsContribution(entry).forEach(stat=>add(stat.key,stat.label,stat.value)));
  const groupOrder=["attributes","attack","defense","life","lifeskill","utility"];
  const groupLabels={attributes:"Atributos",attack:"Ataque",defense:"Defesa",life:"Vida e Recuperação",lifeskill:"Life Skill",utility:"Utilidade"};
  const classify=stat=>{
