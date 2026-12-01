@@ -1307,8 +1307,8 @@ function renderBuildItemConfig(){
 async function openBuildItemConfig(slot){
  selectedBuildSlot=slot;renderBuildItemConfig();
  const entry=buildSelectedSlotRecord(slot);if(!entry)return;
- const pending=entry.kind==="weapon"?loadBuildLayer("weapon"):entry.kind==="accessory"?loadBuildLayer("accessory"):loadBuildArmorSlot(slot);
- await pending;if(selectedBuildSlot===slot)renderBuildItemConfig();
+ await loadBuildItemRecord(entry.kind,entry.item.id||entry.item.compoundId,slot);
+ if(selectedBuildSlot===slot){renderBuildSelectedStats();renderBuildItemConfig()}
 }
 function renderBuildTotals(){
  const selected=buildSelectedEquipment(),target=$("build-selected-stats");if(!target)return;
@@ -1354,13 +1354,13 @@ function renderBuildTotals(){
  target.innerHTML=averageMarkup+(groupMarkup||'<p class="build-empty">As fichas selecionadas ainda não disponibilizaram atributos numéricos somáveis.</p>');
 }
 function renderBuildSelectedStats(){renderBuildTotals();renderBuildItemConfig()}
-function buildPickerStatsMarkup(record){
- const rows=getItemStatEntries(record).map(entry=>'<div class="co-bp-stat"><span class="co-bp-stat-name">'+escapeHtml(entry.label)+'</span><strong class="co-bp-stat-value">'+escapeHtml(formatStatValue(entry.key,entry.value??"Valor não informado"))+'</strong>'+(entry.chance?'<small class="co-bp-stat-chance">'+escapeHtml(entry.chance)+'</small>':"")+'</div>');
- if(!rows.length){
-  const names=buildRecordStats(record);
-  return names.length?'<div class="co-bp-stats">'+names.map(name=>'<div class="co-bp-stat"><span class="co-bp-stat-name">'+escapeHtml(name)+'</span><strong class="co-bp-stat-value">Valor não informado</strong></div>').join("")+'</div>':'<div class="co-bp-no-stats">Atributos não disponíveis na ficha sincronizada.</div>';
+function buildPickerStatsMarkup(record,item,kind){
+ if(record){
+  const rows=getItemStatEntries(record).map(entry=>'<div class="co-bp-stat"><span class="co-bp-stat-name">'+escapeHtml(entry.label)+'</span><strong class="co-bp-stat-value">'+escapeHtml(formatStatValue(entry.key,entry.value??"Valor não informado"))+'</strong>'+(entry.chance?'<small class="co-bp-stat-chance">'+escapeHtml(entry.chance)+'</small>':"")+'</div>');
+  if(rows.length)return '<div class="co-bp-stats">'+rows.join("")+'</div>';
  }
- return '<div class="co-bp-stats">'+rows.join("")+'</div>';
+ const id=String(item?.id||item?.compoundId||"").replace(/^item-/,""),names=buildPlannerIndex?.categories?.[kind]?.items?.[id]?.stats||[];
+ return names.length?'<div class="co-bp-stats">'+names.slice(0,5).map(name=>'<div class="co-bp-stat"><span class="co-bp-stat-name">'+escapeHtml(humanizeStat(name))+'</span><strong class="co-bp-stat-value">Ficha ao selecionar</strong></div>').join("")+'</div>':'<div class="co-bp-no-stats">Ficha completa carregada ao selecionar.</div>';
 }
 function buildPickerTypeRows(source,kind,type){
  if(!Array.isArray(source))return [];
@@ -1389,13 +1389,17 @@ async function buildPickList(slot,anchor){
  const typedRows=buildPickerTypeRows(source,kind,type);
  let buildPickerStatsReady=!stats.length;
  const getRows=()=>typedRows.filter(item=>!buildPickerRarity||rarity(item)===buildPickerRarity)
-  .filter(item=>!buildPickerStatsReady||!stats.length||buildItemMatches(item,details[String(item.id||item.compoundId)],stats,"all"));
+  .filter(item=>{
+   if(!stats.length||!buildPickerStatsReady)return true;
+   const id=String(item.id||item.compoundId).replace(/^item-/,""),available=buildPlannerIndex?.categories?.[kind]?.items?.[id]?.stats||[];
+   return stats.map(normalizeStatIdentity).every(stat=>available.includes(stat));
+  });
  const render=()=>{
   if(buildPickerAnchor!==anchor||picker.hidden)return;
   const rows=getRows(),visibleRows=rows.slice(0,buildPickerLimit);
   $("build-picker-list").innerHTML=visibleRows.length?visibleRows.map(item=>{
    const key=String(item.id||item.compoundId),record=details[key]?{...item,...details[key]}:item;
-   return '<article class="co-bp-item" style="--rarity:'+rarityStyle(item)+'"><button type="button" class="co-bp-item-select" data-build-choose="'+kind+'" data-slot="'+slot+'" data-id="'+escapeHtml(item.id||item.compoundId)+'"><span class="co-bp-item-head"><span class="co-bp-item-icon">'+(isAccessory?accessoryImageMarkup(item):weaponImageMarkup(item))+'</span><span class="co-bp-item-title"><strong>'+escapeHtml(item.name)+'</strong><small>'+escapeHtml(rarity(item))+'</small></span></span></button><div class="co-bp-stats-inline">'+buildPickerStatsMarkup(record)+'</div></article>';
+   return '<article class="co-bp-item" style="--rarity:'+rarityStyle(item)+'"><button type="button" class="co-bp-item-select" data-build-choose="'+kind+'" data-slot="'+slot+'" data-id="'+escapeHtml(item.id||item.compoundId)+'"><span class="co-bp-item-head"><span class="co-bp-item-icon">'+(isAccessory?accessoryImageMarkup(item):weaponImageMarkup(item))+'</span><span class="co-bp-item-title"><strong>'+escapeHtml(item.name)+'</strong><small>'+escapeHtml(rarity(item))+'</small></span></span></button><div class="co-bp-stats-inline">'+buildPickerStatsMarkup(details[String(item.id||item.compoundId)],item,kind)+'</div></article>';
   }).join(""):'<p class="build-empty">Nenhuma peça disponível com os filtros atuais.</p>';
   if(rows.length>visibleRows.length)$("build-picker-list").insertAdjacentHTML("beforeend",'<button type="button" class="co-bp-more" data-build-more>Exibir mais ('+(rows.length-visibleRows.length)+' restantes)</button>');
   $("build-picker-rarity").value=buildPickerRarity;
@@ -1404,13 +1408,9 @@ async function buildPickList(slot,anchor){
  picker.hidden=false;
  // Exibe imediatamente o catálogo. Com filtros por atributos, a lista provisória
  // continua navegável até as fichas carregarem; depois os filtros são aplicados.
- const pending=kind==="armor"?loadBuildArmorSlot(slot):loadBuildLayer(kind);
+ const pending=loadBuildPlannerIndex();
  render();
- if(stats.length){
-  pending.then(loaded=>{if(buildPickerAnchor!==anchor)return;buildPickerStatsReady=!!loaded;render()});
- }else{
-  pending.then(loaded=>{if(loaded&&buildPickerAnchor===anchor)render()});
- }
+ pending.then(loaded=>{if(buildPickerAnchor!==anchor)return;buildPickerStatsReady=!!loaded;render()});
 }
 const BUILD_LAYER_CONFIG={
  weapon:{manifest:"weapon-details-manifest.json",label:"armas",assign:data=>{buildWeaponDetails=data}},
@@ -1537,11 +1537,7 @@ function renderBuildLibrary(){
  if(!builds.length){saved.innerHTML='<option value="">Nenhuma build salva</option>';a.innerHTML='<option value="">Nenhuma build salva</option>';b.innerHTML='<option value="">Nenhuma build salva</option>'}
 }
 function hydrateBuildDetails(){
- const tasks=[];buildSelectedEquipment().forEach(entry=>{
-  if(entry.kind==="weapon"&&buildLayerState.weapon!=="ready")tasks.push(loadBuildLayer("weapon"));
-  else if(entry.kind==="accessory"&&buildLayerState.accessory!=="ready")tasks.push(loadBuildLayer("accessory"));
-  else if(entry.kind==="armor")tasks.push(loadBuildArmorSlot(entry.slot));
- });
+ const tasks=buildSelectedEquipment().map(entry=>loadBuildItemRecord(entry.kind,entry.item.id||entry.item.compoundId,entry.slot));
  return Promise.all(tasks).then(()=>renderBuildSelectedStats());
 }
 function refreshBuildAfterCatalogLoad(){
@@ -1852,8 +1848,7 @@ function initBuildPlanner(){
  });
  $("build-class").addEventListener("change",e=>{buildState.className=e.target.value;buildState.weaponType="";buildState.weaponType2="";buildState.weapons=["",""];buildState.armor={};buildState.weaponStats=["",""];buildState.armorStats=["",""];buildState.skills={weapon1:{points:{},equipped:["","","",""]},weapon2:{points:{},equipped:["","","",""]}};renderBuildScreen()});
  ["build-weapon-type","build-weapon-type2"].forEach((id,index)=>$(id).addEventListener("change",e=>{if(index){buildState.weaponType2=e.target.value;buildState.weapons[1]=""}else{buildState.weaponType=e.target.value;buildState.weapons[0]=""}buildState.weaponStats=["",""];buildSkillState(index).points={};buildSkillState(index).equipped=["","","",""];renderBuildScreen()}));
- [0,1].forEach(index=>$("build-weapon-stat"+(index+1)).addEventListener("focus",async()=>{if((buildState.weaponType||buildState.weaponType2)&&buildLayerState.weapon!=="ready"){await loadBuildLayer("weapon");buildStatsOptions("weapon",0);buildStatsOptions("weapon",1)}}));
- [["accessory",0],["accessory",1]].forEach(([kind,index])=>$("build-"+kind+"-stat"+(index+1)).addEventListener("focus",async()=>{if(buildLayerState[kind]!=="ready"){await loadBuildLayer(kind);buildStatsOptions(kind,0);buildStatsOptions(kind,1)}}));
+ [["weapon",0],["weapon",1],["armor",0],["armor",1],["accessory",0],["accessory",1]].forEach(([kind,index])=>$("build-"+kind+"-stat"+(index+1)).addEventListener("focus",async()=>{await loadBuildPlannerIndex();buildStatsOptions(kind,0);buildStatsOptions(kind,1)}));
  [["weapon",0],["weapon",1],["armor",0],["armor",1],["accessory",0],["accessory",1]].forEach(([kind,index])=>$("build-"+kind+"-stat"+(index+1)).addEventListener("change",e=>{const arr=kind==="weapon"?buildState.weaponStats:kind==="armor"?buildState.armorStats:buildState.accessoryStats;arr[index]=e.target.value;if(index===0&&arr[0]&&arr[0]===arr[1])arr[1]="";closeBuildPicker();buildStatsOptions(kind,0);buildStatsOptions(kind,1);renderBuildWeaponSlots();renderBuildArmorSlots();renderBuildSelectedStats()}));
  document.addEventListener("click",e=>{
   const closeConfig=e.target.closest("[data-build-config-close]");if(closeConfig){selectedBuildSlot="";renderBuildItemConfig();return}
