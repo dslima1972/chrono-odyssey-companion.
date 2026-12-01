@@ -209,3 +209,9 @@
 #chronotector-view .resource-detail-footer span{color:var(--muted)}
 #materials-view .resource-detail-footer strong,
 #chronotector-view .resource-detail-footer strong{color:var(--text);font-weight:600}
+
+/* A ficha interna também usa .detail-panel, ocultado globalmente no mobile. */
+@media(max-width:760px){
+ #materials-view .resource-inspect-card,
+ #chronotector-view .resource-inspect-card{display:block!important}
+}
