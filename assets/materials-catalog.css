@@ -177,9 +177,9 @@
 @media(max-width:760px){
  #materials-view .resource-layout,#chronotector-view .resource-layout{display:block!important}
  #materials-view .resource-list,#chronotector-view .resource-list{display:grid!important;grid-template-columns:1fr!important}
- #materials-view .resource-list>#materials-detail.resource-detail-inline,
- #chronotector-view .resource-list>#chronotector-detail.resource-detail-inline{
-  grid-column:1/-1;display:block!important;position:relative!important;top:auto!important;inset:auto!important;
+ #materials-view #materials-detail.resource-detail-inline,
+ #chronotector-view #chronotector-detail.resource-detail-inline{
+  display:block!important;position:relative!important;top:auto!important;inset:auto!important;
   width:100%!important;max-width:none!important;min-width:0!important;
   max-height:none!important;height:auto!important;min-height:0!important;
   margin:8px 0 16px!important;padding:0!important;overflow:visible!important;
