@@ -3707,8 +3707,8 @@ footer{color:#7890a0}
 #build-view.build-planner-v2 .build-character-placeholder strong{font:500 13px Cinzel,Georgia,serif;color:var(--bp2-text)}
 #build-view.build-planner-v2 .build-character-placeholder small{font:10px Inter,sans-serif;color:var(--bp2-muted)}
 #build-view.build-planner-v2 #build-class-summary{margin:0;color:var(--bp2-muted);font:10px/1.4 Inter,sans-serif;text-align:center}
-#build-view.build-planner-v2 .bp2-summary{display:flex;flex-direction:column;gap:9px;overflow-y:auto!important;overflow-x:hidden}
-#build-view.build-planner-v2 .build-selected-stats{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-height:0;overflow:auto}
+#build-view.build-planner-v2 .bp2-summary{display:flex;flex-direction:column;gap:9px;min-height:0;overflow-x:hidden;overflow-y:auto!important;overscroll-behavior:contain}
+#build-view.build-planner-v2 .build-selected-stats{display:grid;grid-template-columns:minmax(0,1fr);flex:0 0 auto;gap:6px;min-height:max-content;overflow:visible}
 #build-view.build-planner-v2 .build-stat-summary-card{padding:7px!important;background:linear-gradient(145deg,rgba(26,38,50,.95),rgba(13,21,30,.98))!important;border:1px solid var(--bp2-line)!important;border-radius:2px}
 #build-view.build-planner-v2 .build-stat-summary-card>header{gap:7px;margin:0 0 5px}
 #build-view.build-planner-v2 .build-stat-summary-card>header strong{font:600 10px Inter,sans-serif}
@@ -3759,7 +3759,7 @@ footer{color:#7890a0}
  #build-view.build-planner-v2 .bp2-workspace{grid-template-columns:minmax(0,1fr);height:auto}
  #build-view.build-planner-v2 .bp2-equipment,#build-view.build-planner-v2 .bp2-character,#build-view.build-planner-v2 .bp2-summary{grid-column:1;grid-row:auto;min-height:280px}
  #build-view.build-planner-v2 .bp2-armor-slots,#build-view.build-planner-v2 .bp2-accessory-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
- #build-view.build-planner-v2 .bp2-summary{max-height:none}
+ #build-view.build-planner-v2 .bp2-summary{max-height:min(72vh,640px)}
  #build-view.build-planner-v2 #build-picker .build-picker-list{grid-template-columns:1fr}
 }
 
@@ -3934,7 +3934,7 @@ footer{color:#7890a0}
 #build-view.build-planner-v2 .build-total-stat{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0;padding:8px 0;border-bottom:1px solid rgba(120,144,160,.15)}
 #build-view.build-planner-v2 .build-total-stat span{color:#91a0aa;font-size:9px}
 #build-view.build-planner-v2 .build-total-stat strong{color:#d2c7ae;font-size:10px;white-space:nowrap}
-#build-view.build-planner-v2 .bp2-summary .build-selected-stats{overflow:auto}
+#build-view.build-planner-v2 .bp2-summary .build-selected-stats{overflow:visible}
 @media(max-width:760px){
  #build-view.build-planner-v2 .bp2-equipment{grid-template-rows:auto repeat(3,minmax(76px,1fr)) auto!important}
  #build-view.build-planner-v2 .build-item-config-controls{display:grid;grid-template-columns:1fr;gap:8px}
@@ -4953,7 +4953,7 @@ footer{color:#7890a0}
 #build-view.build-planner-v2 .bp2-skill-detail-head button{font-size:17px;color:var(--bp2-muted)}
 #build-view.build-planner-v2 .bp2-skill-detail>p{font:10px/1.6 Inter,sans-serif;color:var(--bp2-text);margin:8px 0}
 #build-view.build-planner-v2 .bp2-skill-feedback{color:#c8a96e!important}
-#build-view.build-planner-v2 .bp2-skill-passives{margin-top:8px;padding-top:9px;border-top:1px solid var(--bp2-line)}
+#build-view.build-planner-v2 .bp2-skill-passives{flex:0 0 auto;min-height:max-content;margin-top:8px;padding-top:9px;border-top:1px solid var(--bp2-line)}
 #build-view.build-planner-v2 .bp2-passive-entry{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid rgba(120,144,160,.12)}
 #build-view.build-planner-v2 .bp2-passive-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--bp2-line);border-radius:4px;background:rgba(5,10,15,.45);overflow:hidden}
 #build-view.build-planner-v2 .bp2-passive-icon img{width:100%;height:100%;object-fit:contain}
