@@ -1383,7 +1383,7 @@ function renderBuildTotals(){
  const totals=new Map();
  const add=(key,label,raw,alreadyFormatted=false)=>{
   if(raw===null||raw===undefined||raw==="")return;
-  const source=String(alreadyFormatted?raw:(formatStatValue(key,raw)??raw)).replace(/,/g,"."),match=source.match(/-?\d+(?:\.\d+)?/);if(!match)return;
+  const source=String(alreadyFormatted?raw:(formatStatValue(key,raw)??raw)).replace(/\./g,"").replace(/,/g,"."),match=source.match(/-?\d+(?:\.\d+)?/);if(!match)return;
   const value=Number(match[0]);if(!Number.isFinite(value))return;
   const suffix=source.slice(match[0].length).trim(),identity=normalizeStatIdentity(key||label);
   const current=totals.get(identity)||{label:label||humanizeStat(key),value:0,suffix};
