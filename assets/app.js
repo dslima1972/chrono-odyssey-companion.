@@ -1363,7 +1363,7 @@ function buildTotalsContribution(entry){
  const key=[entry.kind,String(entry.item.id||entry.item.compoundId||""),recordId,score,suffix,perks].join("|");
  if(buildTotalsContributionCache.has(key))return buildTotalsContributionCache.get(key);
  const contributions=[];
- getItemStatEntries(item).forEach(stat=>contributions.push({key:stat.key,label:stat.label,value:stat.value}));
+ getItemStatEntries(item).forEach(stat=>contributions.push({key:stat.key,label:stat.label,value:stat.value,formatted:true}));
  const stats=item?.itemStats||{},suffixes=stats.suffixes&&typeof stats.suffixes==="object"?Object.values(stats.suffixes).filter(x=>x&&typeof x==="object"):[];
  const chosen=suffixes[Number(selection.suffix)];
  if(chosen)optionStatEntries(chosen,score).forEach(stat=>contributions.push(stat));
@@ -1381,15 +1381,15 @@ function renderBuildTotals(){
   const averageMarkup='<div class="build-summary-average"><span>Média do Equip Score</span><strong>'+average.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+'</strong><small>'+selected.length+' de '+totalEquipmentSlots+' posições equipadas · vagas contam como 0</small></div>';
  if(!selected.length){target.innerHTML=averageMarkup+'<p class="build-empty">Selecione equipamentos para visualizar a soma dos atributos da build.</p>';return}
  const totals=new Map();
- const add=(key,label,raw)=>{
+ const add=(key,label,raw,alreadyFormatted=false)=>{
   if(raw===null||raw===undefined||raw==="")return;
-  const source=String(formatStatValue(key,raw)??raw).replace(/,/g,"."),match=source.match(/-?\d+(?:\.\d+)?/);if(!match)return;
+  const source=String(alreadyFormatted?raw:(formatStatValue(key,raw)??raw)).replace(/,/g,"."),match=source.match(/-?\d+(?:\.\d+)?/);if(!match)return;
   const value=Number(match[0]);if(!Number.isFinite(value))return;
   const suffix=source.slice(match[0].length).trim(),identity=normalizeStatIdentity(key||label);
   const current=totals.get(identity)||{label:label||humanizeStat(key),value:0,suffix};
   current.value+=value;if(!current.suffix&&suffix)current.suffix=suffix;totals.set(identity,current);
  };
- selected.forEach(entry=>buildTotalsContribution(entry).forEach(stat=>add(stat.key,stat.label,stat.value)));
+ selected.forEach(entry=>buildTotalsContribution(entry).forEach(stat=>add(stat.key,stat.label,stat.value,stat.formatted===true)));
  const groupOrder=["attributes","attack","defense","life","lifeskill","utility"];
  const groupLabels={attributes:"Atributos",attack:"Ataque",defense:"Defesa",life:"Vida e Recuperação",lifeskill:"Life Skill",utility:"Utilidade"};
  const classify=stat=>{
