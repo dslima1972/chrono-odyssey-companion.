@@ -61,10 +61,11 @@
  }
  function selectedProduct(id){return state.products.find(product=>product.id===String(id));}
  function renderPicker(){
-  const host=$("crafting-product-results"),selected=selectedProduct(state.activeProductId);
+  const host=$("crafting-product-results"),selected=selectedProduct(state.activeProductId),scrollTop=host.scrollTop;
   const query=state.search.trim().toLocaleLowerCase("pt-BR");
   const rows=state.products.filter(product=>!query||product.name.toLocaleLowerCase("pt-BR").includes(query)||product.id.includes(query));
   host.innerHTML=rows.length?rows.map(product=>'<button type="button" class="craft-calc-product-option '+(product.id===state.activeProductId?"selected":"")+'" data-product-id="'+escape(product.id)+'" role="option" aria-selected="'+(product.id===state.activeProductId)+'">'+imageMarkup(product)+'<span class="craft-calc-product-copy"><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+'</small></span><span class="craft-calc-product-recipes">'+product.recipes.length+' receita'+(product.recipes.length===1?"":"s")+'</span></button>').join(""):'<div class="craft-calc-empty">'+(state.loading?"Carregando itens…":"Nenhum item encontrado para essa busca.")+'</div>';
+  host.scrollTop=scrollTop;
   bindImageFallback(host);
   const selectedHost=$("crafting-product-selected");
   selectedHost.innerHTML=selected?'<div class="craft-calc-selected-product">'+imageMarkup(selected)+'<span><strong>'+escape(selected.name)+'</strong><small>#'+escape(selected.id)+'</small></span></div>':'<div class="craft-calc-selected-placeholder">Selecione um item na lista acima.</div>';
@@ -195,7 +196,7 @@
  }
  $("crafting-product-search").addEventListener("input",event=>{state.search=event.target.value;renderPicker();});
  $("crafting-product-results").addEventListener("click",event=>{const option=event.target.closest("[data-product-id]");if(!option)return;state.activeProductId=option.dataset.productId;renderPicker();});
- $("crafting-quantity").addEventListener("input",renderPicker);
+ $("crafting-quantity").addEventListener("input",()=>{const selected=selectedProduct(state.activeProductId);$("crafting-add").disabled=state.loading||!selected||!(numeric($("crafting-quantity").value)>0);});
  $("crafting-add").addEventListener("click",()=>{
   const product=selectedProduct(state.activeProductId),quantity=Math.floor(numeric($("crafting-quantity").value));
   if(!product||!(quantity>0))return;
