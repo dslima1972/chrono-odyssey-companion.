@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./assets/materials-catalog.css?v=20261201-mobile-resource-detail3">
   <link rel="stylesheet" href="./assets/crafting.css?v=20261130-crafting2">
   <link rel="stylesheet" href="./assets/crafting-calculator.css?v=calculator8">
+  <link rel="stylesheet" href="./assets/map.css?v=map1">
   <script src="./assets/app.js?v=20261201-build-planner-integrated1" defer></script>
   <script src="./assets/global-search.js?v=20261203-global-search1" defer></script>
   <script src="./assets/skills-catalog.js?v=20261128skills-mobile5" defer></script>
@@ -48,6 +49,7 @@
       <button type="button" class="header-nav-item" data-tab="materials" aria-current="false">Materiais e Recursos</button>
       <button type="button" class="header-nav-item" data-tab="chronotector" aria-current="false">Chronotector</button>
       <button type="button" class="header-nav-item" data-tab="crafting-calculator" aria-current="false">Calculadora de Crafting</button>
+      <button type="button" class="header-nav-item" data-tab="map" aria-current="false">Mapa</button>
       <button type="button" class="header-nav-item" data-tab="build" aria-current="false">Build Planner</button>
       <button type="button" class="header-nav-item" data-tab="provador" aria-current="false">Provador</button>
       <button type="button" class="header-nav-item" data-tab="about" aria-current="false">Sobre</button>
@@ -276,6 +278,71 @@
       </div>
       <p class="armor-data-note" id="chronotector-data-status">Aguardando dados locais do Questlog.</p>
     </section>
+    <section id="map-view" class="view setera-map-view">
+      <header class="map-page-heading">
+        <div>
+          <div class="eyebrow left">EXPLORAÇÃO · SETERA</div>
+          <h2>Mapa de Setera</h2>
+          <p class="intro-copy">Encontre recursos, masmorras, chefes e pontos importantes para planejar sua jornada.</p>
+        </div>
+        <a class="map-open-primary" href="https://chronoodyssey.th.gl/maps/Setera" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">↗</span> Abrir mapa interativo
+        </a>
+      </header>
+
+      <section class="map-explorer-hero" aria-label="Visão geral do mapa de Setera">
+        <div class="map-hero-art" aria-hidden="true">
+          <span class="map-contour contour-one"></span>
+          <span class="map-contour contour-two"></span>
+          <span class="map-contour contour-three"></span>
+          <span class="map-route route-one"></span>
+          <span class="map-route route-two"></span>
+          <span class="map-marker marker-one">✦</span>
+          <span class="map-marker marker-two">⌖</span>
+          <span class="map-marker marker-three">◇</span>
+          <span class="map-marker marker-four">✧</span>
+          <span class="map-region-label region-one">SETERA</span>
+          <span class="map-region-label region-two">TERRAS INEXPLORADAS</span>
+        </div>
+        <div class="map-hero-copy">
+          <span class="map-data-kicker">MAPA COMUNITÁRIO · TH.GL</span>
+          <strong>2.149 localizações</strong>
+          <p>Use os filtros do mapa externo para encontrar pontos específicos, marcar descobertas e organizar rotas.</p>
+          <a href="https://chronoodyssey.th.gl/maps/Setera" target="_blank" rel="noopener noreferrer">Explorar Setera <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="map-category-section" aria-labelledby="map-category-title">
+        <div class="map-section-heading">
+          <div><div class="eyebrow left">ENCONTRE O QUE PROCURA</div><h3 id="map-category-title">Categorias de exploração</h3></div>
+          <span>FILTROS NO MAPA TH.GL</span>
+        </div>
+        <div class="map-category-grid">
+          <article class="map-category">
+            <span class="map-category-icon" aria-hidden="true">⛏</span>
+            <div><h4>Coleta e recursos</h4><p>Mineração, árvores, plantas, fibras e outros materiais de coleta.</p><small>MINERAÇÃO · EXTRAÇÃO · COLETA</small></div>
+          </article>
+          <article class="map-category">
+            <span class="map-category-icon" aria-hidden="true">⚔</span>
+            <div><h4>Masmorras e chefes</h4><p>Expedições, labirintos, trials, chefes e alvos de recompensa.</p><small>DUNGEONS · CHEFES · BOUNTIES</small></div>
+          </article>
+          <article class="map-category">
+            <span class="map-category-icon" aria-hidden="true">✧</span>
+            <div><h4>Exploração</h4><p>Beacons of Time, Bound Stones e outros marcos importantes de Setera.</p><small>BEACONS · BOUND STONES</small></div>
+          </article>
+          <article class="map-category">
+            <span class="map-category-icon" aria-hidden="true">⌖</span>
+            <div><h4>Pontos de interesse</h4><p>Locais importantes, contêineres, quadros de recompensa e estruturas.</p><small>LOCAIS · CONTÊINERES · POIs</small></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="map-source-note">
+        <span aria-hidden="true">ⓘ</span>
+        <p>As localizações e os filtros são mantidos pelo TH.GL. O Companion não replica coordenadas nem marcações do mapa; o botão acima abre a fonte interativa atualizada.</p>
+      </div>
+    </section>
+
     <section id="crafting-calculator-view" class="view">
       <div class="section-heading">
         <div><div class="eyebrow left">PLANEJAMENTO DE FABRICAÇÃO</div><h2>Calculadora de Crafting</h2></div>
