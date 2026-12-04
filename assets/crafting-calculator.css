@@ -128,3 +128,33 @@
 #crafting-calculator-view .craft-calc-search label:first-child{grid-column:1/-1}
 #crafting-calculator-view .craft-calc-search select{min-width:0;width:100%}
 @media(max-width:420px){#crafting-calculator-view .craft-calc-search{grid-template-columns:minmax(0,1fr)}#crafting-calculator-view .craft-calc-search label:first-child{grid-column:auto}}
+
+/* Linhas compactas para os itens selecionados. */
+#crafting-calculator-view .craft-calc-layout{grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:20px}
+#crafting-calculator-view .craft-calc-compact-row{display:grid;grid-template-columns:38px minmax(75px,1fr) 78px minmax(120px,.9fr) 26px;align-items:center;gap:8px;padding:8px 0}
+#crafting-calculator-view .craft-calc-compact-row>.craft-calc-image{width:38px;height:38px;flex-basis:38px}
+#crafting-calculator-view .craft-calc-compact-row .craft-calc-queue-copy{min-width:0}
+#crafting-calculator-view .craft-calc-compact-row .craft-calc-queue-copy strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10px}
+#crafting-calculator-view .craft-calc-compact-row .craft-calc-queue-copy small{font-size:8px}
+#crafting-calculator-view .craft-calc-inline-quantity,#crafting-calculator-view .craft-calc-inline-recipe{display:grid;gap:4px;min-width:0;color:var(--muted);font:600 9px/1.3 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-inline-quantity input,#crafting-calculator-view .craft-calc-inline-recipe select{min-height:34px;padding:6px 7px;font-size:10px}
+#crafting-calculator-view .craft-calc-compact-row .craft-calc-remove{display:grid;place-items:center;width:26px;height:30px;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:var(--muted);font:400 20px/1 Arial,sans-serif;text-decoration:none}
+#crafting-calculator-view .craft-calc-compact-row .craft-calc-remove:hover{background:color-mix(in srgb,var(--accent,#c4a46b) 12%,transparent);color:var(--text)}
+#crafting-calculator-view .craft-calc-compact-row.single-recipe{grid-template-columns:38px minmax(75px,1fr) 78px 26px}
+@media(max-width:1050px) and (min-width:761px){
+ #crafting-calculator-view .craft-calc-layout{grid-template-columns:minmax(235px,.72fr) minmax(0,1.28fr);gap:16px}
+ #crafting-calculator-view .craft-calc-compact-row{grid-template-columns:34px minmax(65px,1fr) 68px minmax(105px,.9fr) 24px;gap:6px}
+ #crafting-calculator-view .craft-calc-compact-row.single-recipe{grid-template-columns:34px minmax(65px,1fr) 68px 24px}
+}
+@media(max-width:760px){
+ #crafting-calculator-view .craft-calc-layout{grid-template-columns:minmax(0,1fr)}
+ #crafting-calculator-view .craft-calc-compact-row{grid-template-columns:38px minmax(70px,1fr) 76px minmax(115px,.9fr) 26px}
+ #crafting-calculator-view .craft-calc-compact-row.single-recipe{grid-template-columns:38px minmax(70px,1fr) 76px 26px}
+}
+@media(max-width:480px){
+ #crafting-calculator-view .craft-calc-compact-row{grid-template-columns:34px minmax(60px,1fr) 66px 24px;gap:6px}
+ #crafting-calculator-view .craft-calc-compact-row.has-alternatives{grid-template-columns:34px minmax(60px,1fr) 66px 24px}
+ #crafting-calculator-view .craft-calc-compact-row.has-alternatives .craft-calc-inline-recipe{grid-column:2/5;grid-row:2}
+ #crafting-calculator-view .craft-calc-compact-row.single-recipe{grid-template-columns:34px minmax(60px,1fr) 66px 24px}
+ #crafting-calculator-view .craft-calc-compact-row>.craft-calc-image{width:34px;height:34px;flex-basis:34px}
+}
