@@ -65,16 +65,12 @@
  }
  function selectedProduct(id){return state.products.find(product=>product.id===String(id));}
  function renderPicker(){
-  const host=$("crafting-product-results"),selected=selectedProduct(state.activeProductId),scrollTop=host.scrollTop;
+  const host=$("crafting-product-results"),scrollTop=host.scrollTop;
   const query=state.search.trim().toLocaleLowerCase("pt-BR");
   const rows=state.products.filter(product=>(!query||product.name.toLocaleLowerCase("pt-BR").includes(query)||product.id.includes(query))&&(!state.rarityFilter||String(product.grade)===state.rarityFilter));
-  host.innerHTML=rows.length?rows.map(product=>'<button type="button" class="craft-calc-product-option '+(product.id===state.activeProductId?"selected":"")+'" data-product-id="'+escape(product.id)+'" role="option" aria-selected="'+(product.id===state.activeProductId)+'">'+imageMarkup(product)+'<span class="craft-calc-product-copy"><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+'</small></span><span class="craft-calc-product-recipes">'+product.recipes.length+' receita'+(product.recipes.length===1?"":"s")+'</span></button>').join(""):'<div class="craft-calc-empty">'+(state.loading?"Carregando itens…":"Nenhum item encontrado para essa busca.")+'</div>';
+  host.innerHTML=rows.length?rows.map(product=>{const isQueued=state.queue.some(item=>item.productId===product.id);return '<button type="button" class="craft-calc-product-option '+(isQueued?"selected":"")+'" data-product-id="'+escape(product.id)+'" role="option" aria-selected="'+isQueued+'">'+imageMarkup(product)+'<span class="craft-calc-product-copy"><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+'</small></span><span class="craft-calc-product-recipes">'+(isQueued?"Selecionado":product.recipes.length+' receita'+(product.recipes.length===1?"":"s"))+'</span></button>';}).join(""):'<div class="craft-calc-empty">'+(state.loading?"Carregando itens…":"Nenhum item encontrado para essa busca.")+'</div>';
   host.scrollTop=scrollTop;
   bindImageFallback(host);
-  const selectedHost=$("crafting-product-selected");
-  selectedHost.innerHTML=selected?'<div class="craft-calc-selected-product">'+imageMarkup(selected)+'<span><strong>'+escape(selected.name)+'</strong><small>#'+escape(selected.id)+'</small></span></div>':'<div class="craft-calc-selected-placeholder">Selecione um item na lista acima.</div>';
-  bindImageFallback(selectedHost);
-  $("crafting-add").disabled=state.loading||!selected||!(numeric($("crafting-quantity").value)>0);
  }
  function render(){
   renderPicker();
@@ -82,9 +78,9 @@
   renderQueue();
  }
  function renderQueue(){
-  const host=$("crafting-queue");
+  const host=$("crafting-selected-summary");
   if(!state.queue.length){
-   host.innerHTML='<div class="craft-calc-empty">Adicione um ou mais itens para começar a calcular os materiais.</div>';
+   host.innerHTML='<div class="craft-calc-empty">Selecione itens na lista de fabricação para adicioná-los aqui.</div>';
   }else{
    host.innerHTML=state.queue.map((item,index)=>{
     const product=selectedProduct(item.productId);
@@ -166,11 +162,6 @@
    host.innerHTML='<div class="craft-calc-warning">Não foi possível calcular ingredientes para os itens selecionados. Confira as receitas registradas.</div>';
   }
   bindImageFallback(host);
-  const selectedHost=$("crafting-selected-summary");
-  if(selectedHost){
-   selectedHost.innerHTML=state.queue.length?state.queue.map(item=>{const product=selectedProduct(item.productId);if(!product)return "";const chosen=getRecipe(product,item.recipeId);return '<div class="craft-calc-selected-row">'+imageMarkup(product)+'<span><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+' · Quantidade: '+escape(item.quantity)+(chosen?' · '+escape(chosen.recipe.name||"Receita"):" · Receita pendente")+'</small></span></div>';}).join(""):'<div class="craft-calc-empty">Nenhum item selecionado.</div>';
-   bindImageFallback(selectedHost);
-  }
   const notes=[];
   if(result.invalid.length)notes.push("Dados incompletos ou inválidos: "+result.invalid.map(escape).join(", ")+".");
   if(result.hasExp)notes.push("EXP total estimada das execuções calculadas: "+result.expTotal.toLocaleString("pt-BR")+".");
@@ -178,40 +169,38 @@
  }
  async function load(){
   try{
-   const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261204-calculator5",{cache:"no-store"});
+   const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261204-calculator6",{cache:"no-store"});
    if(!response.ok)throw new Error("Não foi possível carregar o arquivo de receitas (HTTP "+response.status+").");
    const payload=await response.json(),recipes=Array.isArray(payload.recipes)?payload.recipes:[];
    state.products=buildProducts(recipes);
    state.index=new Map(state.products.map(product=>[product.id,product]));
-   try{const detailResponse=await fetch("./data/materials-and-chronotector-details.json?v=20261204-calculator5",{cache:"no-store"});if(detailResponse.ok){const detailPayload=await detailResponse.json();state.catalog=new Map(Object.values(detailPayload.catalog||{}).map(item=>[idOf(item.id||item.compoundId),item]));}}catch(detailError){console.warn("Catálogo complementar de materiais indisponível.",detailError);}
+   try{const detailResponse=await fetch("./data/materials-and-chronotector-details.json?v=20261204-calculator6",{cache:"no-store"});if(detailResponse.ok){const detailPayload=await detailResponse.json();state.catalog=new Map(Object.values(detailPayload.catalog||{}).map(item=>[idOf(item.id||item.compoundId),item]));}}catch(detailError){console.warn("Catálogo complementar de materiais indisponível.",detailError);}
   }catch(error){state.error=error.message||"Falha ao carregar as receitas.";}
   finally{state.loading=false;render();}
  }
  $("crafting-product-search").addEventListener("input",event=>{state.search=event.target.value;renderPicker();});
  $("crafting-product-rarity").addEventListener("change",event=>{state.rarityFilter=event.target.value;renderPicker();});
- $("crafting-product-results").addEventListener("click",event=>{const option=event.target.closest("[data-product-id]");if(!option)return;state.activeProductId=option.dataset.productId;renderPicker();});
- $("crafting-quantity").addEventListener("input",()=>{const selected=selectedProduct(state.activeProductId);$("crafting-add").disabled=state.loading||!selected||!(numeric($("crafting-quantity").value)>0);});
- $("crafting-add").addEventListener("click",()=>{
-  const product=selectedProduct(state.activeProductId),quantity=Math.floor(numeric($("crafting-quantity").value));
-  if(!product||!(quantity>0))return;
-  const existing=state.queue.find(item=>item.productId===product.id);
-  if(existing)existing.quantity+=quantity;
-  else state.queue.push({productId:product.id,quantity,recipeId:product.recipes.length===1?String(product.recipes[0].recipe.id):""});
-  state.activeProductId="";$("crafting-quantity").value="1";render();
+ $("crafting-product-results").addEventListener("click",event=>{
+  const option=event.target.closest("[data-product-id]");if(!option||state.loading)return;
+  const product=selectedProduct(option.dataset.productId);if(!product)return;
+  if(!state.queue.some(item=>item.productId===product.id)){
+   state.queue.push({productId:product.id,quantity:1,recipeId:product.recipes.length===1?String(product.recipes[0].recipe.id):""});
+  }
+  renderPicker();renderQueue();
  });
- $("crafting-queue").addEventListener("input",event=>{
+ $("crafting-selected-summary").addEventListener("input",event=>{
   const input=event.target.closest('[data-field="quantity"]');if(!input)return;
   const item=state.queue[Number(input.closest("[data-queue-index]").dataset.queueIndex)];
   if(item){item.quantity=Math.max(1,Math.floor(numeric(input.value)||1));renderTotals();}
  });
- $("crafting-queue").addEventListener("change",event=>{
+ $("crafting-selected-summary").addEventListener("change",event=>{
   const select=event.target.closest('[data-field="recipe"]');if(!select)return;
   const item=state.queue[Number(select.closest("[data-queue-index]").dataset.queueIndex)];
   if(item){item.recipeId=select.value;renderQueue();}
  });
- $("crafting-queue").addEventListener("click",event=>{
+ $("crafting-selected-summary").addEventListener("click",event=>{
   const button=event.target.closest('[data-action="remove"]');if(!button)return;
-  state.queue.splice(Number(button.closest("[data-queue-index]").dataset.queueIndex),1);renderQueue();
+  state.queue.splice(Number(button.closest("[data-queue-index]").dataset.queueIndex),1);renderPicker();renderQueue();
  });
  $("crafting-material-totals").addEventListener("toggle",event=>{const details=event.target.closest("details[data-component-id]");if(!details)return;const id=details.dataset.componentId;if(details.open)state.expandedComponents.add(id);else state.expandedComponents.delete(id);},true);
  $("crafting-material-totals").addEventListener("change",event=>{
