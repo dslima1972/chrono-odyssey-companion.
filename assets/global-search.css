@@ -1,4 +1,6 @@
 /* Busca global do Compêndio */
+/* Mantém o cabeçalho acima do conteúdo para a lista não ficar encoberta. */
+.topbar{z-index:100}
 .topbar{height:auto;min-height:76px;flex-wrap:wrap;justify-content:space-between;gap:0 18px;padding-top:10px;padding-bottom:0}
 .topbar>.brand{order:1;flex:0 0 auto}
 .topbar>.source-link{order:2;margin-left:auto}
