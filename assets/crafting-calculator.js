@@ -86,12 +86,13 @@
     const product=selectedProduct(item.productId);
     if(!product)return "";
     const chosen=getRecipe(product,item.recipeId);
-    const options=(product.recipes.length>1?'<option value="">Escolha uma receita…</option>':"")+product.recipes.map(entry=>{
+    const options=product.recipes.map(entry=>{
      const count=outputCount(entry);
      const countLabel=count>0?count+" por execução":"quantidade produzida não informada";
      return '<option value="'+escape(entry.recipe.id)+'" '+(String(entry.recipe.id)===String(chosen?.recipe.id)?"selected":"")+'>'+escape(entry.recipe.name||"Receita")+" · "+escape(countLabel)+'</option>';
     }).join("");
-    return '<article class="craft-calc-queue-item" data-queue-index="'+index+'"><div class="craft-calc-item-heading">'+imageMarkup(product)+'<span class="craft-calc-queue-copy"><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+'</small></span><button type="button" class="craft-calc-remove" data-action="remove" aria-label="Remover '+escape(product.name)+'">Remover</button></div><div class="craft-calc-item-controls"><label>Quantidade desejada<input type="number" min="1" step="1" value="'+escape(item.quantity)+'" data-field="quantity"></label><label>Receita<select data-field="recipe">'+options+'</select></label></div></article>';
+    const recipeControl=product.recipes.length>1?'<label class="craft-calc-inline-recipe">Receita<select data-field="recipe"><option value="">Escolha…</option>'+options+'</select></label>':"";
+    return '<article class="craft-calc-queue-item craft-calc-compact-row '+(product.recipes.length>1?"has-alternatives":"single-recipe")+'" data-queue-index="'+index+'">'+imageMarkup(product)+'<span class="craft-calc-queue-copy"><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+'</small></span><label class="craft-calc-inline-quantity">Qtd.<input type="number" min="1" step="1" value="'+escape(item.quantity)+'" data-field="quantity" aria-label="Quantidade desejada de '+escape(product.name)+'"></label>'+recipeControl+'<button type="button" class="craft-calc-remove" data-action="remove" aria-label="Remover '+escape(product.name)+'" title="Remover">×</button></article>';
    }).join("");
   }
   bindImageFallback(host);
