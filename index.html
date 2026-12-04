@@ -285,8 +285,8 @@
         <section class="craft-calc-panel" aria-labelledby="crafting-selection-title">
           <h3 id="crafting-selection-title">Lista de fabricação</h3>
           <div class="craft-calc-search">
-            <label for="crafting-product-search">Buscar item por nome ou ID</label>
-            <input id="crafting-product-search" type="search" autocomplete="off" spellcheck="false" placeholder="Digite o nome do item…" aria-controls="crafting-product-results">
+            <label for="crafting-product-search">Buscar item por nome ou ID<input id="crafting-product-search" type="search" autocomplete="off" spellcheck="false" placeholder="Digite o nome do item…" aria-controls="crafting-product-results"></label>
+            <label for="crafting-product-rarity">Raridade<select id="crafting-product-rarity"><option value="">Todas</option><option value="0">Comum</option><option value="1">Incomum</option><option value="2">Raro</option><option value="3">Épico</option><option value="4">Lendário</option></select></label>
           </div>
           <div class="craft-calc-product-results" id="crafting-product-results" role="listbox" aria-label="Itens disponíveis para fabricação"><div class="craft-calc-empty">Carregando lista de itens…</div></div>
           <div class="craft-calc-product-action">
@@ -299,6 +299,8 @@
           <button type="button" class="craft-calc-clear" id="crafting-clear">Limpar lista</button>
         </section>
         <section class="craft-calc-panel" aria-labelledby="crafting-materials-title">
+          <h3>Itens selecionados</h3>
+          <div class="craft-calc-selected-summary" id="crafting-selected-summary"><div class="craft-calc-empty">Nenhum item selecionado.</div></div>
           <h3 id="crafting-materials-title">Materiais necessários</h3>
           <div id="crafting-material-totals"><div class="craft-calc-empty">Os materiais necessários aparecerão aqui.</div></div>
           <div class="craft-calc-notes" id="crafting-calculation-notes" aria-live="polite"></div>
