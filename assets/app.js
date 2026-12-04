@@ -2140,12 +2140,15 @@ window.ChronoAppSearchAdapter={
    document.querySelector('.equipment-switcher [data-equipment-tab="'+tab+'"]')?.click();
    const item=(kind==="weapon"?weapons:kind==="armor"?armors:accessories).find(x=>String(x.id||x.compoundId).replace(/^item-/,"")===String(id));
    if(!item)return false;
+   const filterIds=kind==="weapon"?["search","class-filter","type-filter","rarity-filter"]:kind==="armor"?["armor-search","armor-type-filter","armor-rarity-filter","armor-set-filter","armor-stat-filter"]:["accessory-search","accessory-type-filter","accessory-rarity-filter","accessory-stat-filter"];
+   filterIds.forEach(filterId=>{const control=$(filterId);if(control)control.value="";});
    if(kind==="weapon"){selected=item;renderList()}
    else if(kind==="armor"){selectedArmor=item;renderArmorList()}
    else{selectedAccessory=item;renderAccessoryList()}
   }else if(kind==="material"){
    const item=materials.find(x=>String(x.id||x.compoundId).replace(/^item-/,"")===String(id));
    if(!item)return false;
+   ["materials-search","materials-category-filter","materials-rarity-filter"].forEach(filterId=>{const control=$(filterId);if(control)control.value="";});
    selectedMaterial=item;renderResourceCatalog("materials");
   }
   return true;
