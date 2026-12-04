@@ -76,13 +76,13 @@
    if(!raw.has(id))raw.set(id,{id,name:input.name||"Ingrediente sem nome",count:0,icon:input.icon||""});
    raw.get(id).count+=amount;
   }
-  function expand(id,amount,path,depth){
+  function expand(id,amount,path,depth,recipeOverride){
    if(!(amount>0))return;
    if(depth>24){cycles.add(id);return;}
    if(path.includes(id)){cycles.add(id);return;}
    const product=state.index.get(id);
    if(!product){addRaw({id,name:"Item sem nome",count:1},amount);return;}
-   const entry=getRecipe(product,state.componentRecipes[id]);
+   const entry=getRecipe(product,recipeOverride||state.componentRecipes[id]);
    if(!entry){
     if(!pending.has(id))pending.set(id,{id,name:product.name,quantity:0,product});
     pending.get(id).quantity+=amount;
@@ -113,7 +113,7 @@
    if(!product||!entry){invalid.push(product?.name||item.productId);return;}
    const quantity=Math.floor(numeric(item.quantity)),produced=outputCount(entry);
    if(!(quantity>0)||!(produced>0)){invalid.push(product.name+" (quantidade ou produção inválida)");return;}
-   expand(product.id,quantity,[],0);
+   expand(product.id,quantity,[],0,item.recipeId);
   });
   return {raw:[...raw.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")),plan:[...plan.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")),pending:[...pending.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")),cycles:[...cycles],expTotal,hasExp,invalid:[...new Set(invalid)]};
  }
