@@ -86,3 +86,14 @@
  #crafting-calculator-view .craft-calc-inventory-row .craft-calc-image{width:36px;height:36px;flex-basis:36px}
  #crafting-calculator-view .craft-calc-product-action{grid-template-columns:minmax(0,1fr) 82px}
 }
+
+/* Ajustes de seleção, raridade e inventário da calculadora */
+#crafting-calculator-view .craft-calc-search{grid-template-columns:minmax(0,1fr) 150px;align-items:end;gap:10px}
+#crafting-calculator-view .craft-calc-search label{display:grid;gap:6px;min-width:0}
+#crafting-calculator-view .craft-calc-image{background:color-mix(in srgb,var(--rarity,var(--common)) 24%,transparent);border:1px solid color-mix(in srgb,var(--rarity,var(--common)) 38%,transparent)}
+#crafting-calculator-view .craft-calc-selected-summary{display:grid;gap:2px;margin:0 0 18px}
+#crafting-calculator-view .craft-calc-selected-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,rgba(160,170,180,.16))}
+#crafting-calculator-view .craft-calc-selected-row>span:last-child{display:grid;gap:3px;min-width:0}
+#crafting-calculator-view .craft-calc-selected-row strong{color:var(--text);font:600 11px/1.4 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-selected-row small{color:var(--muted);font:400 9px/1.4 Inter,system-ui,sans-serif}
+@media(max-width:420px){#crafting-calculator-view .craft-calc-search{grid-template-columns:minmax(0,1fr)}}
