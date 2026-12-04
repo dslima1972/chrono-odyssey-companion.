@@ -14,7 +14,6 @@
  };
  const idOf=value=>String(value??"").replace(/^item-/,"");
  const getRecipe=(product,recipeId)=>{if(!product)return null;if(recipeId)return product.recipes.find(entry=>String(entry.recipe.id)===String(recipeId))||null;return product.recipes.length===1?product.recipes[0]:null;};
- const getRecipe=(product,recipeId)=>product.recipes.find(entry=>String(entry.recipe.id)===String(recipeId))||product.recipes[0];
  function buildProducts(recipes){
   const index=new Map();
   recipes.forEach(recipe=>{
