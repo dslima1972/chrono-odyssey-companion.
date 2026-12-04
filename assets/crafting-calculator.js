@@ -1,11 +1,11 @@
-/* Calculadora de Crafting — primeira etapa: seleção múltipla e consolidação direta. */
+/* Calculadora de Crafting — expansão recursiva de componentes fabricáveis. */
 (function(){
  "use strict";
  const root=document.getElementById("crafting-calculator-view");
  if(!root||root.dataset.ready==="true")return;
  root.dataset.ready="true";
  const $=id=>root.querySelector("#"+id);
- const state={index:new Map(),products:[],queue:[],loading:true,error:""};
+ const state={index:new Map(),products:[],queue:[],componentRecipes:{},loading:true,error:""};
  const escape=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
  const numeric=value=>{
   if(typeof value==="number")return Number.isFinite(value)?value:NaN;
@@ -13,7 +13,12 @@
   const number=Number(text);return Number.isFinite(number)?number:NaN;
  };
  const idOf=value=>String(value??"").replace(/^item-/,"");
- const getRecipe=(product,recipeId)=>{if(!product)return null;if(recipeId)return product.recipes.find(entry=>String(entry.recipe.id)===String(recipeId))||null;return product.recipes.length===1?product.recipes[0]:null;};
+ const outputCount=entry=>numeric(entry?.output?.count);
+ const getRecipe=(product,recipeId)=>{
+  if(!product)return null;
+  if(recipeId)return product.recipes.find(entry=>String(entry.recipe.id)===String(recipeId))||null;
+  return product.recipes.length===1?product.recipes[0]:null;
+ };
  function buildProducts(recipes){
   const index=new Map();
   recipes.forEach(recipe=>{
@@ -52,52 +57,103 @@
     const product=selectedProduct(item.productId);
     if(!product)return "";
     const chosen=getRecipe(product,item.recipeId);
-    const options=(product.recipes.length>1?'<option value="">Escolha uma receita…</option>':"")+product.recipes.map(entry=>'<option value="'+escape(entry.recipe.id)+'" '+(String(entry.recipe.id)===String(chosen?.recipe.id)?"selected":"")+' >'+escape(entry.recipe.name||"Receita")+" · "+escape(outputCount(entry))+" por execução"+'</option>').join("");
+    const options=(product.recipes.length>1?'<option value="">Escolha uma receita…</option>':"")+product.recipes.map(entry=>{
+     const count=outputCount(entry);
+     const countLabel=count>0?count+" por execução":"quantidade produzida não informada";
+     return '<option value="'+escape(entry.recipe.id)+'" '+(String(entry.recipe.id)===String(chosen?.recipe.id)?"selected":"")+'>'+escape(entry.recipe.name||"Receita")+" · "+escape(countLabel)+'</option>';
+    }).join("");
     return '<article class="craft-calc-queue-item" data-queue-index="'+index+'"><div class="craft-calc-item-heading"><strong>'+escape(product.name)+'</strong><button type="button" class="craft-calc-remove" data-action="remove" aria-label="Remover '+escape(product.name)+'">Remover</button></div><div class="craft-calc-item-controls"><label>Quantidade desejada<input type="number" min="1" step="1" value="'+escape(item.quantity)+'" data-field="quantity"></label><label>Receita<select data-field="recipe">'+options+'</select></label></div></article>';
    }).join("");
   }
   renderTotals();
  }
  function calculate(){
-  const totals=new Map();let expTotal=0,hasExp=false,invalid=[];
+  const raw=new Map(),plan=new Map(),pending=new Map(),invalid=[],cycles=new Set(),processedRuns=new Map();
+  let expTotal=0,hasExp=false;
+  function addRaw(input,amount){
+   const id=idOf(input.id),count=numeric(input.count);
+   if(!id||!(count>=0)||!Number.isFinite(amount)){invalid.push(input.name||"Ingrediente sem identificação");return;}
+   if(!raw.has(id))raw.set(id,{id,name:input.name||"Ingrediente sem nome",count:0,icon:input.icon||""});
+   raw.get(id).count+=amount;
+  }
+  function expand(id,amount,path,depth){
+   if(!(amount>0))return;
+   if(depth>24){cycles.add(id);return;}
+   if(path.includes(id)){cycles.add(id);return;}
+   const product=state.index.get(id);
+   if(!product){addRaw({id,name:"Item sem nome",count:1},amount);return;}
+   const entry=getRecipe(product,state.componentRecipes[id]);
+   if(!entry){
+    if(!pending.has(id))pending.set(id,{id,name:product.name,quantity:0,product});
+    pending.get(id).quantity+=amount;
+    return;
+   }
+   const produced=outputCount(entry);
+   if(!(produced>0)){invalid.push(product.name+" (quantidade produzida ausente)");return;}
+   const previous=processedRuns.get(id)||0;
+   const totalDemand=(plan.get(id)?.quantity||0)+amount;
+   const requiredRuns=Math.ceil(totalDemand/produced);
+   const additionalRuns=requiredRuns-previous;
+   if(additionalRuns<=0){if(plan.has(id))plan.get(id).quantity=totalDemand;return;}
+   processedRuns.set(id,requiredRuns);
+   plan.set(id,{id,name:product.name,quantity:totalDemand,runs:requiredRuns,recipeName:entry.recipe.name||"Receita"});
+   const inputs=Array.isArray(entry.recipe.recipeInputItems)?entry.recipe.recipeInputItems:[];
+   if(!inputs.length){invalid.push(product.name+" (receita sem ingredientes)");return;}
+   const nextPath=path.concat(id);
+   inputs.forEach(input=>{
+    const inputId=idOf(input.id),count=numeric(input.count);
+    if(!inputId||!(count>=0)){invalid.push(product.name+" (ingrediente com quantidade inválida)");return;}
+    expand(inputId,count*additionalRuns,nextPath,depth+1);
+   });
+   const exp=numeric(entry.recipe.abilityRewardExp);
+   if(Number.isFinite(exp)){expTotal+=exp*additionalRuns;hasExp=true;}
+  }
   state.queue.forEach(item=>{
    const product=selectedProduct(item.productId),entry=product&&getRecipe(product,item.recipeId);
    if(!product||!entry){invalid.push(product?.name||item.productId);return;}
-   const desired=numeric(item.quantity),produced=outputCount(entry);
-   if(!(desired>0)||!(produced>0)){invalid.push(product.name);return;}
-   const runs=Math.ceil(desired/produced),inputs=Array.isArray(entry.recipe.recipeInputItems)?entry.recipe.recipeInputItems:[];
-   if(!inputs.length){invalid.push(product.name);return;}
-   inputs.forEach(input=>{
-    const id=idOf(input.id),count=numeric(input.count);
-    if(!id||!(count>=0)){invalid.push(product.name);return;}
-    if(!totals.has(id))totals.set(id,{id,name:input.name||"Ingrediente sem nome",count:0,icon:input.icon||"",craftable:state.index.has(id)});
-    const row=totals.get(id);row.count+=count*runs;
-   });
-   const exp=numeric(entry.recipe.abilityRewardExp);
-   if(Number.isFinite(exp)){expTotal+=exp*runs;hasExp=true;}
+   const quantity=Math.floor(numeric(item.quantity)),produced=outputCount(entry);
+   if(!(quantity>0)||!(produced>0)){invalid.push(product.name+" (quantidade ou produção inválida)");return;}
+   expand(product.id,quantity,[],0);
   });
-  return {totals:[...totals.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")),expTotal,hasExp,invalid};
+  return {raw:[...raw.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")),plan:[...plan.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")),pending:[...pending.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")),cycles:[...cycles],expTotal,hasExp,invalid:[...new Set(invalid)]};
  }
  function renderTotals(){
   const result=calculate(),host=$("crafting-material-totals");
   if(!state.queue.length){
    host.innerHTML='<div class="craft-calc-empty">Os materiais necessários aparecerão aqui.</div>';
-  }else if(!result.totals.length){
-   host.innerHTML='<div class="craft-calc-warning">Não foi possível calcular ingredientes para os itens selecionados. Confira se a receita possui ingredientes registrados.</div>';
   }else{
-   host.innerHTML='<div class="craft-calc-total-list">'+result.totals.map(row=>'<div class="craft-calc-total-row"><span>'+escape(row.name)+(row.craftable?'<small>Também possui receita própria</small>':"")+'</span><strong>× '+escape(Number.isInteger(row.count)?row.count:row.count.toLocaleString("pt-BR"))+'</strong></div>').join("")+'</div>';
+   let html="";
+   if(result.plan.length){
+    html+='<h4 class="craft-calc-subheading">Componentes fabricados</h4><div class="craft-calc-total-list">'+result.plan.map(row=>'<div class="craft-calc-total-row"><span>'+escape(row.name)+'<small>'+escape(row.recipeName)+' · necessário: '+escape(row.quantity)+'</small></span><strong>'+escape(row.runs)+' exec.</strong></div>').join("")+'</div>';
+   }
+   if(result.pending.length){
+    html+='<h4 class="craft-calc-subheading">Escolha as receitas dos componentes</h4><div class="craft-calc-pending-list">'+result.pending.map(row=>{
+     const chosen=state.componentRecipes[row.id]||"";
+     const options='<option value="">Selecione uma receita…</option>'+row.product.recipes.map(entry=>{
+      const count=outputCount(entry),label=count>0?count+" por execução":"produção não informada";
+      return '<option value="'+escape(entry.recipe.id)+'" '+(String(entry.recipe.id)===String(chosen)?"selected":"")+'>'+escape(entry.recipe.name||"Receita")+" · "+escape(label)+'</option>';
+     }).join("");
+     return '<div class="craft-calc-pending-row"><span>'+escape(row.name)+'<small>Quantidade necessária: '+escape(row.quantity)+'</small></span><select data-component-recipe="'+escape(row.id)+'" aria-label="Receita para '+escape(row.name)+'">'+options+'</select></div>';
+    }).join("")+'</div>';
+   }
+   if(result.raw.length){
+    html+='<h4 class="craft-calc-subheading">Materiais não fabricáveis</h4><div class="craft-calc-total-list">'+result.raw.map(row=>'<div class="craft-calc-total-row"><span>'+escape(row.name)+'</span><strong>× '+escape(Number.isInteger(row.count)?row.count:row.count.toLocaleString("pt-BR"))+'</strong></div>').join("")+'</div>';
+   }
+   if(!html)html='<div class="craft-calc-warning">Não foi possível calcular ingredientes para os itens selecionados. Confira as receitas registradas.</div>';
+   host.innerHTML=html;
   }
   const notes=[];
-  if(result.invalid.length)notes.push("Dados incompletos ou quantidade inválida: "+[...new Set(result.invalid)].map(escape).join(", ")+".");
-  if(result.hasExp)notes.push("EXP de fabricação estimada: "+result.expTotal.toLocaleString("pt-BR")+".");
+  if(result.pending.length)notes.push("A expansão está aguardando a escolha de "+result.pending.length+" receita(s) alternativa(s) de componentes.");
+  if(result.cycles.length)notes.push("Foi detectada uma dependência circular ou profundidade excessiva em: "+result.cycles.map(id=>escape(selectedProduct(id)?.name||id)).join(", ")+". Esses caminhos não foram expandidos.");
+  if(result.invalid.length)notes.push("Dados incompletos ou inválidos: "+result.invalid.map(escape).join(", ")+".");
+  if(result.hasExp)notes.push("EXP total estimada das execuções calculadas: "+result.expTotal.toLocaleString("pt-BR")+".");
   $("crafting-calculation-notes").innerHTML=notes.map(note=>"<p>"+note+"</p>").join("");
  }
  async function load(){
   try{
-   const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261204-calculator1",{cache:"no-store"});
+   const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261204-calculator2",{cache:"no-store"});
    if(!response.ok)throw new Error("Não foi possível carregar o arquivo de receitas (HTTP "+response.status+").");
-   const payload=await response.json();
-   const recipes=Array.isArray(payload.recipes)?payload.recipes:[];
+   const payload=await response.json(),recipes=Array.isArray(payload.recipes)?payload.recipes:[];
    state.products=buildProducts(recipes);
    state.index=new Map(state.products.map(product=>[product.id,product]));
   }catch(error){state.error=error.message||"Falha ao carregar as receitas.";}
@@ -127,6 +183,12 @@
   const button=event.target.closest('[data-action="remove"]');if(!button)return;
   state.queue.splice(Number(button.closest("[data-queue-index]").dataset.queueIndex),1);renderQueue();
  });
- $("crafting-clear").addEventListener("click",()=>{state.queue=[];renderQueue();});
+ $("crafting-material-totals").addEventListener("change",event=>{
+  const select=event.target.closest("[data-component-recipe]");if(!select)return;
+  const id=select.dataset.componentRecipe;
+  if(select.value)state.componentRecipes[id]=select.value;else delete state.componentRecipes[id];
+  renderTotals();
+ });
+ $("crafting-clear").addEventListener("click",()=>{state.queue=[];state.componentRecipes={};renderQueue();});
  render();load();
 })();
