@@ -65,7 +65,7 @@ function rank(record,q){
 async function search(){
  const query=input.value.trim(),q=normalize(query);
  clear.hidden=!query;input.setAttribute("aria-expanded","true");
- if(q.length<2){results.hidden=true;results.innerHTML="";status.textContent="Digite pelo menos duas letras para pesquisar.";return;}
+ if(q.length<2){results.hidden=true;input.setAttribute("aria-expanded","false");results.innerHTML="";status.textContent="Digite pelo menos duas letras para pesquisar.";return;}
  results.hidden=false;results.innerHTML='<div class="global-search-loading">Preparando a busca global…</div>';
  try{
   const source=await loadRecords();if(normalize(input.value.trim())!==q)return;
