@@ -122,3 +122,9 @@
 #crafting-calculator-view .craft-calc-selected-summary .craft-calc-item-heading .craft-calc-remove{margin-left:auto}
 #crafting-calculator-view .craft-calc-selected-summary .craft-calc-item-controls{grid-template-columns:112px minmax(0,1fr)}
 #crafting-calculator-view .craft-calc-selected-summary .craft-calc-image{flex:0 0 42px}
+
+/* Filtro de tipo/categoria na lista de fabricação. */
+#crafting-calculator-view .craft-calc-search{grid-template-columns:repeat(2,minmax(0,1fr))}
+#crafting-calculator-view .craft-calc-search label:first-child{grid-column:1/-1}
+#crafting-calculator-view .craft-calc-search select{min-width:0;width:100%}
+@media(max-width:420px){#crafting-calculator-view .craft-calc-search{grid-template-columns:minmax(0,1fr)}#crafting-calculator-view .craft-calc-search label:first-child{grid-column:auto}}
