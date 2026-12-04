@@ -7,7 +7,6 @@
  const $=id=>root.querySelector("#"+id);
  const state={index:new Map(),products:[],queue:[],componentRecipes:{},inventory:{},search:"",rarityFilter:"",activeProductId:"",loading:true,error:""};
  const escape=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
- const rarityLabels=["Comum","Incomum","Raro","Épico","Lendário"];
  const rarityColor=item=>{const grade=Number(item?.grade);return Number.isInteger(grade)&&grade>=0&&grade<=4?["var(--common)","var(--uncommon)","var(--rare)","var(--epic)","var(--legendary)"][grade]:"var(--common)"};
  const imageMarkup=(item,extraClass="")=>{
   let path=String(item&&item.icon||"").trim();if(!path)return '<span class="craft-calc-image-placeholder">✧</span>';
