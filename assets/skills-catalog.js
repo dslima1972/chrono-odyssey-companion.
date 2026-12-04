@@ -107,6 +107,7 @@ window.ChronoSkillsSearchAdapter={
  open(id){
   const skill=allSkills.find(entry=>String(entry.id)===String(id));
   if(!skill)return false;
+  ["skills-search","skills-classFilter","skills-weaponFilter","skills-typeFilter"].forEach(filterId=>{const control=$(filterId);if(control)control.value="";});
   selectedId=String(id);renderCards();
   document.querySelector('.header-nav [data-tab="skills"]')?.click();
   $("skills-detail")?.scrollIntoView({behavior:"smooth",block:"start"});
