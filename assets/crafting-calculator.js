@@ -13,7 +13,7 @@
   const number=Number(text);return Number.isFinite(number)?number:NaN;
  };
  const idOf=value=>String(value??"").replace(/^item-/,"");
- const outputCount=entry=>numeric(entry?.output?.count);
+ const getRecipe=(product,recipeId)=>{if(!product)return null;if(recipeId)return product.recipes.find(entry=>String(entry.recipe.id)===String(recipeId))||null;return product.recipes.length===1?product.recipes[0]:null;};
  const getRecipe=(product,recipeId)=>product.recipes.find(entry=>String(entry.recipe.id)===String(recipeId))||product.recipes[0];
  function buildProducts(recipes){
   const index=new Map();
@@ -53,7 +53,7 @@
     const product=selectedProduct(item.productId);
     if(!product)return "";
     const chosen=getRecipe(product,item.recipeId);
-    const options=product.recipes.map(entry=>'<option value="'+escape(entry.recipe.id)+'" '+(String(entry.recipe.id)===String(chosen?.recipe.id)?"selected":"")+'>'+escape(entry.recipe.name||"Receita")+" · "+escape(outputCount(entry))+" por execução"+'</option>').join("");
+    const options=(product.recipes.length>1?'<option value="">Escolha uma receita…</option>':"")+product.recipes.map(entry=>'<option value="'+escape(entry.recipe.id)+'" '+(String(entry.recipe.id)===String(chosen?.recipe.id)?"selected":"")+' >'+escape(entry.recipe.name||"Receita")+" · "+escape(outputCount(entry))+" por execução"+'</option>').join("");
     return '<article class="craft-calc-queue-item" data-queue-index="'+index+'"><div class="craft-calc-item-heading"><strong>'+escape(product.name)+'</strong><button type="button" class="craft-calc-remove" data-action="remove" aria-label="Remover '+escape(product.name)+'">Remover</button></div><div class="craft-calc-item-controls"><label>Quantidade desejada<input type="number" min="1" step="1" value="'+escape(item.quantity)+'" data-field="quantity"></label><label>Receita<select data-field="recipe">'+options+'</select></label></div></article>';
    }).join("");
   }
@@ -111,7 +111,7 @@
   if(!product||!(quantity>0))return;
   const existing=state.queue.find(item=>item.productId===product.id);
   if(existing)existing.quantity+=quantity;
-  else state.queue.push({productId:product.id,quantity,recipeId:String(product.recipes[0]?.recipe.id??"")});
+  else state.queue.push({productId:product.id,quantity,recipeId:product.recipes.length===1?String(product.recipes[0].recipe.id):""});
   $("crafting-product-select").value="";$("crafting-quantity").value="1";render();
  });
  $("crafting-queue").addEventListener("input",event=>{
