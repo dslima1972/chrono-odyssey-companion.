@@ -37,3 +37,9 @@
  #crafting-calculator-view .craft-calc-picker{grid-template-columns:minmax(0,1fr) 88px}
  #crafting-calculator-view .craft-calc-item-controls{grid-template-columns:96px minmax(0,1fr)}
 }
+#crafting-calculator-view .craft-calc-subheading{margin:16px 0 5px;color:var(--muted);font:600 9px/1.5 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#crafting-calculator-view .craft-calc-pending-list{display:grid;gap:9px}
+#crafting-calculator-view .craft-calc-pending-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line,rgba(160,170,180,.16))}
+#crafting-calculator-view .craft-calc-pending-row>span{min-width:0;color:var(--text);font:400 11px/1.45 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-pending-row small{display:block;margin-top:3px;color:var(--muted);font-size:9px}
+@media(max-width:420px){#crafting-calculator-view .craft-calc-pending-row{grid-template-columns:minmax(0,1fr)}}
