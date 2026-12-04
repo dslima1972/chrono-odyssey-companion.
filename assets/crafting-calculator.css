@@ -97,3 +97,20 @@
 #crafting-calculator-view .craft-calc-selected-row strong{color:var(--text);font:600 11px/1.4 Inter,system-ui,sans-serif}
 #crafting-calculator-view .craft-calc-selected-row small{color:var(--muted);font:400 9px/1.4 Inter,system-ui,sans-serif}
 @media(max-width:420px){#crafting-calculator-view .craft-calc-search{grid-template-columns:minmax(0,1fr)}}
+
+/* Expansão por material: os totais principais permanecem nos ingredientes diretos. */
+#crafting-calculator-view .craft-calc-material-item{border-bottom:1px solid var(--line,rgba(160,170,180,.16));padding:2px 0 8px}
+#crafting-calculator-view .craft-calc-material-item .craft-calc-inventory-row{border-bottom:0}
+#crafting-calculator-view .craft-calc-component-details{margin:0 0 4px 51px;color:var(--muted)}
+#crafting-calculator-view .craft-calc-component-details>summary{width:fit-content;max-width:100%;padding:5px 0;cursor:pointer;color:var(--accent,#c4a46b);font:600 9px/1.5 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-component-recipe{display:grid;gap:5px;max-width:340px;margin:6px 0;color:var(--muted);font:600 9px/1.4 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-component-recipe select{min-height:34px;padding:6px 8px}
+#crafting-calculator-view .craft-calc-component-ingredients{display:grid;gap:0;margin:4px 0 6px 8px;padding-left:10px;border-left:1px solid color-mix(in srgb,var(--accent,#c4a46b) 28%,transparent)}
+#crafting-calculator-view .craft-calc-component-ingredient{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 0}
+#crafting-calculator-view .craft-calc-component-ingredient .craft-calc-image{width:30px;height:30px;flex-basis:30px}
+#crafting-calculator-view .craft-calc-component-ingredient>span:nth-child(2){display:grid;gap:2px;min-width:0;flex:1}
+#crafting-calculator-view .craft-calc-component-ingredient strong{color:var(--text);font:600 10px/1.35 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-component-ingredient small{color:var(--muted);font:400 8px/1.3 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-component-ingredient>b{flex:0 0 auto;color:var(--text);font:600 10px/1.4 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-component-empty{margin:6px 0;color:var(--muted);font:400 9px/1.5 Inter,system-ui,sans-serif}
+@media(max-width:420px){#crafting-calculator-view .craft-calc-component-details{margin-left:43px}}
