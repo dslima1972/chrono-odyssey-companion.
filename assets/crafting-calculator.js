@@ -5,8 +5,10 @@
  if(!root||root.dataset.ready==="true")return;
  root.dataset.ready="true";
  const $=id=>root.querySelector("#"+id);
- const state={index:new Map(),products:[],queue:[],componentRecipes:{},inventory:{},search:"",activeProductId:"",loading:true,error:""};
+ const state={index:new Map(),products:[],queue:[],componentRecipes:{},inventory:{},search:"",rarityFilter:"",activeProductId:"",loading:true,error:""};
  const escape=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+ const rarityLabels=["Comum","Incomum","Raro","Épico","Lendário"];
+ const rarityColor=item=>{const grade=Number(item?.grade);return Number.isInteger(grade)&&grade>=0&&grade<=4?["var(--common)","var(--uncommon)","var(--rare)","var(--epic)","var(--legendary)"][grade]:"var(--common)"};
  const imageMarkup=(item,extraClass="")=>{
   let path=String(item&&item.icon||"").trim();if(!path)return '<span class="craft-calc-image-placeholder">✧</span>';
   if(path.startsWith("http")){try{path=new URL(path).pathname}catch(e){return '<span class="craft-calc-image-placeholder">✧</span>'}}
@@ -16,17 +18,20 @@
   const normalized=dot>0&&file.slice(0,dot)===file.slice(dot+1)?[...parts,file.slice(0,dot)].join("/"):path;
   const bases=[normalized,...(normalized!==path?[path]:[])],formats=[".webp",".png",".jpg",".jpeg"],candidates=[];
   bases.forEach(base=>formats.forEach(ext=>candidates.push("https://cdn.questlog.gg/chrono-odyssey/"+base+ext)));
-  return '<span class="craft-calc-image"><img class="'+escape(extraClass)+'" src="'+escape(candidates[0])+'" data-image-candidates="'+escape(JSON.stringify(candidates))+'" alt="" loading="lazy" decoding="async"></span>';
+  return '<span class="craft-calc-image" style="--rarity:'+escape(rarityColor(item))+'"><img class="'+escape(extraClass)+'" src="'+escape(candidates[0])+'" data-image-candidates="'+escape(JSON.stringify(candidates))+'" data-image-index="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
  };
+ function advanceImage(img){
+  let candidates=[];try{candidates=JSON.parse(img.dataset.imageCandidates||"[]")}catch(e){}
+  const next=Number(img.dataset.imageIndex||0)+1;
+  if(next<candidates.length){img.dataset.imageIndex=String(next);img.src=candidates[next];}
+  else img.closest(".craft-calc-image")?.classList.add("image-missing");
+ }
  function bindImageFallback(host){
   host.querySelectorAll("img[data-image-candidates]").forEach(img=>{
-   if(img.dataset.fallbackBound==="true")return;img.dataset.fallbackBound="true";
-   img.addEventListener("error",()=>{
-    let candidates=[];try{candidates=JSON.parse(img.dataset.imageCandidates||"[]")}catch(e){}
-    const next=Number(img.dataset.imageIndex||0)+1;
-    if(next<candidates.length){img.dataset.imageIndex=String(next);img.src=candidates[next];}
-    else img.closest(".craft-calc-image")?.classList.add("image-missing");
-   });
+   if(img.dataset.fallbackBound!=="true"){
+    img.dataset.fallbackBound="true";img.addEventListener("error",()=>advanceImage(img));
+   }
+   if(img.complete&&img.naturalWidth===0&&!img.dataset.imageRetried){img.dataset.imageRetried="true";advanceImage(img);}
   });
  }
  const inventoryKey="chrono-odyssey-crafting-inventory-v1";
@@ -48,7 +53,7 @@
   recipes.forEach(recipe=>{
    (Array.isArray(recipe.recipeOutputItems)?recipe.recipeOutputItems:[]).forEach(output=>{
     const id=idOf(output.id);if(!id)return;
-    if(!index.has(id))index.set(id,{id,name:output.name||"Item sem nome",icon:output.icon||"",category:output.mainCategory||"",recipes:[]});
+    if(!index.has(id))index.set(id,{id,name:output.name||"Item sem nome",icon:output.icon||"",grade:output.grade,category:output.mainCategory||"",recipes:[]});
     const product=index.get(id);
     product.recipes.push({recipe,output});
     if((!product.name||product.name==="Item sem nome")&&output.name)product.name=output.name;
@@ -63,7 +68,7 @@
  function renderPicker(){
   const host=$("crafting-product-results"),selected=selectedProduct(state.activeProductId),scrollTop=host.scrollTop;
   const query=state.search.trim().toLocaleLowerCase("pt-BR");
-  const rows=state.products.filter(product=>!query||product.name.toLocaleLowerCase("pt-BR").includes(query)||product.id.includes(query));
+  const rows=state.products.filter(product=>(!query||product.name.toLocaleLowerCase("pt-BR").includes(query)||product.id.includes(query))&&(!state.rarityFilter||String(product.grade)===state.rarityFilter));
   host.innerHTML=rows.length?rows.map(product=>'<button type="button" class="craft-calc-product-option '+(product.id===state.activeProductId?"selected":"")+'" data-product-id="'+escape(product.id)+'" role="option" aria-selected="'+(product.id===state.activeProductId)+'">'+imageMarkup(product)+'<span class="craft-calc-product-copy"><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+'</small></span><span class="craft-calc-product-recipes">'+product.recipes.length+' receita'+(product.recipes.length===1?"":"s")+'</span></button>').join(""):'<div class="craft-calc-empty">'+(state.loading?"Carregando itens…":"Nenhum item encontrado para essa busca.")+'</div>';
   host.scrollTop=scrollTop;
   bindImageFallback(host);
@@ -104,7 +109,7 @@
   function addRaw(input,amount){
    const id=idOf(input.id),count=numeric(input.count);
    if(!id||!(count>=0)||!Number.isFinite(amount)){invalid.push(input.name||"Ingrediente sem identificação");return;}
-   if(!raw.has(id))raw.set(id,{id,name:input.name||"Ingrediente sem nome",count:0,icon:input.icon||""});
+   if(!raw.has(id))raw.set(id,{id,name:input.name||"Ingrediente sem nome",count:0,icon:input.icon||"",grade:input.grade});
    raw.get(id).count+=amount;
   }
   function expand(id,amount,path,depth,recipeOverride){
@@ -168,7 +173,7 @@
     }).join("")+'</div>';
    }
    if(result.raw.length){
-    html+='<h4 class="craft-calc-subheading">Materiais não fabricáveis</h4><div class="craft-calc-inventory-hint">Informe quanto você já possui. O saldo faltante é atualizado automaticamente e salvo neste navegador.</div><div class="craft-calc-total-list">'+result.raw.map(row=>{
+    html+='<h4 class="craft-calc-subheading">Materiais necessários</h4><div class="craft-calc-inventory-hint">Informe quanto você já possui de cada material. O saldo faltante é atualizado automaticamente e salvo neste navegador.</div><div class="craft-calc-total-list">'+result.raw.map(row=>{
      const owned=Math.max(0,numeric(state.inventory[row.id])||0),missing=Math.max(0,row.count-owned);
      return '<div class="craft-calc-inventory-row">'+imageMarkup(row)+'<span class="craft-calc-inventory-copy"><strong>'+escape(row.name)+'</strong><small>#'+escape(row.id)+' · Necessário: '+escape(row.count.toLocaleString("pt-BR"))+'</small></span><label class="craft-calc-owned">Possui<input type="number" min="0" step="1" inputmode="numeric" value="'+escape(owned)+'" data-inventory-id="'+escape(row.id)+'" aria-label="Quantidade que possui de '+escape(row.name)+'"></label><strong class="craft-calc-missing '+(missing===0?"complete":"")+'">'+(missing===0?"Completo":"Faltam "+escape(missing.toLocaleString("pt-BR")))+'</strong></div>';
     }).join("")+'</div>';
@@ -176,6 +181,11 @@
    if(!html)html='<div class="craft-calc-warning">Não foi possível calcular ingredientes para os itens selecionados. Confira as receitas registradas.</div>';
    host.innerHTML=html;
    bindImageFallback(host);
+  }
+  const selectedHost=$("crafting-selected-summary");
+  if(selectedHost){
+   selectedHost.innerHTML=state.queue.length?state.queue.map(item=>{const product=selectedProduct(item.productId);if(!product)return "";const chosen=getRecipe(product,item.recipeId);return '<div class="craft-calc-selected-row">'+imageMarkup(product)+'<span><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+' · Quantidade: '+escape(item.quantity)+(chosen?' · '+escape(chosen.recipe.name||"Receita"):" · Receita pendente")+'</small></span></div>';}).join(""):'<div class="craft-calc-empty">Nenhum item selecionado.</div>';
+   bindImageFallback(selectedHost);
   }
   const notes=[];
   if(result.pending.length)notes.push("A expansão está aguardando a escolha de "+result.pending.length+" receita(s) alternativa(s) de componentes.");
@@ -195,6 +205,7 @@
   finally{state.loading=false;render();}
  }
  $("crafting-product-search").addEventListener("input",event=>{state.search=event.target.value;renderPicker();});
+ $("crafting-product-rarity").addEventListener("change",event=>{state.rarityFilter=event.target.value;renderPicker();});
  $("crafting-product-results").addEventListener("click",event=>{const option=event.target.closest("[data-product-id]");if(!option)return;state.activeProductId=option.dataset.productId;renderPicker();});
  $("crafting-quantity").addEventListener("input",()=>{const selected=selectedProduct(state.activeProductId);$("crafting-add").disabled=state.loading||!selected||!(numeric($("crafting-quantity").value)>0);});
  $("crafting-add").addEventListener("click",()=>{
