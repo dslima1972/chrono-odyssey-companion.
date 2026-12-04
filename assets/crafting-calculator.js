@@ -5,7 +5,7 @@
  if(!root||root.dataset.ready==="true")return;
  root.dataset.ready="true";
  const $=id=>root.querySelector("#"+id);
- const state={index:new Map(),catalog:new Map(),products:[],queue:[],componentRecipes:{},expandedComponents:new Set(),inventory:{},search:"",rarityFilter:"",activeProductId:"",loading:true,error:""};
+ const state={index:new Map(),catalog:new Map(),products:[],queue:[],componentRecipes:{},expandedComponents:new Set(),inventory:{},search:"",rarityFilter:"",categoryFilter:"",activeProductId:"",loading:true,error:""};
  const escape=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
  const rarityColor=item=>{const grade=Number(item?.grade);return Number.isInteger(grade)&&grade>=0&&grade<=4?["var(--common)","var(--uncommon)","var(--rare)","var(--epic)","var(--legendary)"][grade]:"var(--common)"};
  const imageMarkup=(item,extraClass="")=>{
@@ -52,7 +52,7 @@
   recipes.forEach(recipe=>{
    (Array.isArray(recipe.recipeOutputItems)?recipe.recipeOutputItems:[]).forEach(output=>{
     const id=idOf(output.id);if(!id)return;
-    if(!index.has(id))index.set(id,{id,name:output.name||"Item sem nome",icon:output.icon||"",grade:output.grade,category:output.mainCategory||"",recipes:[]});
+    if(!index.has(id))index.set(id,{id,name:output.name||"Item sem nome",icon:output.icon||"",grade:output.grade,category:output.mainCategory||"",subCategory:output.subCategory||"",recipes:[]});
     const product=index.get(id);
     product.recipes.push({recipe,output});
     if((!product.name||product.name==="Item sem nome")&&output.name)product.name=output.name;
@@ -67,7 +67,7 @@
  function renderPicker(){
   const host=$("crafting-product-results"),scrollTop=host.scrollTop;
   const query=state.search.trim().toLocaleLowerCase("pt-BR");
-  const rows=state.products.filter(product=>(!query||product.name.toLocaleLowerCase("pt-BR").includes(query)||product.id.includes(query))&&(!state.rarityFilter||String(product.grade)===state.rarityFilter));
+  const rows=state.products.filter(product=>(!query||product.name.toLocaleLowerCase("pt-BR").includes(query)||product.id.includes(query))&&(!state.rarityFilter||String(product.grade)===state.rarityFilter)&&(!state.categoryFilter||product.subCategory===state.categoryFilter));
   host.innerHTML=rows.length?rows.map(product=>{const isQueued=state.queue.some(item=>item.productId===product.id);return '<button type="button" class="craft-calc-product-option '+(isQueued?"selected":"")+'" data-product-id="'+escape(product.id)+'" role="option" aria-selected="'+isQueued+'">'+imageMarkup(product)+'<span class="craft-calc-product-copy"><strong>'+escape(product.name)+'</strong><small>#'+escape(product.id)+'</small></span><span class="craft-calc-product-recipes">'+(isQueued?"Selecionado":product.recipes.length+' receita'+(product.recipes.length===1?"":"s"))+'</span></button>';}).join(""):'<div class="craft-calc-empty">'+(state.loading?"Carregando itens…":"Nenhum item encontrado para essa busca.")+'</div>';
   host.scrollTop=scrollTop;
   bindImageFallback(host);
@@ -167,12 +167,24 @@
   if(result.hasExp)notes.push("EXP total estimada das execuções calculadas: "+result.expTotal.toLocaleString("pt-BR")+".");
   $("crafting-calculation-notes").innerHTML=notes.map(note=>"<p>"+note+"</p>").join("");
  }
+ function categoryLabel(value){
+  const labels={greatsword:"Espadão",longsword:"Espada longa",dualswords:"Espadas duplas",longbow:"Arco",crossbows:"Bestas",rapier:"Rapieira",staff:"Cajado",magicorb:"Orbe mágico",spellbook:"Livro de feitiços",lance:"Lança",halberd:"Alabarda",mace:"Maça",chainswords:"Espadas encadeadas",hatchets:"Machadinhas",battleaxe:"Machado de batalha",sabre:"Sabre",wristblades:"Lâminas de pulso",musket:"Mosquete",head:"Elmo",chest:"Peitoral",hands:"Luvas",legs:"Calças",feet:"Botas",back:"Capa",ring:"Anéis",belt:"Cinto",necklace:"Colar",lumber:"Madeiras",cloth:"Tecidos",leather:"Couros",ingot:"Lingotes",resource:"Recursos",potions:"Poções",food:"Comidas",drink:"Bebidas",campfood:"Comida de acampamento",sickle:"Foice",pickaxe:"Picareta",axe:"Machado",skinningknife:"Faca de esfolar",fishingpole:"Vara de pesca",campmain:"Equipamentos de acampamento"};
+  return labels[value]||String(value||"").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/[-_]/g," ").replace(/^./,char=>char.toLocaleUpperCase("pt-BR"));
+ }
+ function renderCategoryOptions(){
+  const select=$("crafting-product-category"),groups=new Map();
+  state.products.forEach(product=>{const key=product.subCategory;if(!key)return;const main=product.category||"outros";if(!groups.has(main))groups.set(main,new Set());groups.get(main).add(key);});
+  const groupLabels={weapon:"Armas",armor:"Armaduras",accessory:"Acessórios",material:"Materiais",consumable:"Consumíveis",misc:"Outros"};
+  select.innerHTML='<option value="">Todos os tipos</option>'+[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([main,types])=>'<optgroup label="'+escape(groupLabels[main]||categoryLabel(main))+'">'+[...types].sort((a,b)=>categoryLabel(a).localeCompare(categoryLabel(b),"pt-BR")).map(type=>'<option value="'+escape(type)+'">'+escape(categoryLabel(type))+'</option>').join("")+'</optgroup>').join("");
+  select.value=state.categoryFilter;
+ }
  async function load(){
   try{
    const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261204-calculator6",{cache:"no-store"});
    if(!response.ok)throw new Error("Não foi possível carregar o arquivo de receitas (HTTP "+response.status+").");
    const payload=await response.json(),recipes=Array.isArray(payload.recipes)?payload.recipes:[];
    state.products=buildProducts(recipes);
+   renderCategoryOptions();
    state.index=new Map(state.products.map(product=>[product.id,product]));
    try{const detailResponse=await fetch("./data/materials-and-chronotector-details.json?v=20261204-calculator6",{cache:"no-store"});if(detailResponse.ok){const detailPayload=await detailResponse.json();state.catalog=new Map(Object.values(detailPayload.catalog||{}).map(item=>[idOf(item.id||item.compoundId),item]));}}catch(detailError){console.warn("Catálogo complementar de materiais indisponível.",detailError);}
   }catch(error){state.error=error.message||"Falha ao carregar as receitas.";}
@@ -180,6 +192,7 @@
  }
  $("crafting-product-search").addEventListener("input",event=>{state.search=event.target.value;renderPicker();});
  $("crafting-product-rarity").addEventListener("change",event=>{state.rarityFilter=event.target.value;renderPicker();});
+ $("crafting-product-category").addEventListener("change",event=>{state.categoryFilter=event.target.value;renderPicker();});
  $("crafting-product-results").addEventListener("click",event=>{
   const option=event.target.closest("[data-product-id]");if(!option||state.loading)return;
   const product=selectedProduct(option.dataset.productId);if(!product)return;
