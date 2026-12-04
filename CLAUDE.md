@@ -7,9 +7,10 @@ Compêndio comunitário **não oficial** de **Chrono Odyssey**, em **português 
 ## Estrutura do repositório
 
 ```
-index.html                          estrutura do site (3 abas: Arsenal, Classes, Sobre os dados)
+index.html                          estrutura e navegação das páginas do site
 assets/app.js                       toda a lógica (JS sem build, escrito de forma compacta)
-assets/styles.css                   estilos (variáveis de cor em :root)
+assets/styles.css                   estilos globais
+assets/map.css                       estilos da página Mapa
 assets/classes/<classe>.jpg         arte de capa de cada classe (nome em minúsculas: berserker.jpg...)
 data/questlog-export.json           catálogo exportado do Questlog (fonte principal)
 data/item-details.json              fichas detalhadas por item, gerado pelo workflow (pode ainda não existir)
@@ -39,6 +40,7 @@ Não há build, framework nem gerenciador de pacotes. Editar os arquivos direto.
 - A ficha carrega `./data/item-details.json` de forma preguiçosa (`getItemDetails`) e procura a arma pelo `id`. Se não achar, mostra mensagem e o link para a ficha no Questlog.
 - Imagens das armas: `https://questlog.gg` + `icon`, com fallback de extensões (`.png`, `.webp`, `.jpg`, `.jpeg`) e ícone de texto quando falha.
 - Aba **Classes**: `CLASS_DATA` (nome, armas, função, estilo, visão geral, pontos fortes e de atenção, combinações, Matrix) e `CLASS_MAP` (tipo de arma → classe). A arte vem de `assets/classes/<nome em minúsculas>.jpg`, com fallback em ícone.
+- Página **Mapa** (`#map-view`): painel de exploração de Setera, com categorias de recursos/coleta, masmorras/chefes, exploração (Beacons of Time e Bound Stones) e pontos de interesse. A cartografia e as coordenadas permanecem no mapa externo TH.GL (`https://chronoodyssey.th.gl/maps/Setera`); o Companion apresenta uma prévia ilustrativa e não replica localizações.
 - **Cache**: `index.html` e o `fetch` de `item-details.json` usam `?v=20261122e`. **Sempre trocar esse valor ao alterar CSS, JS ou dados** para o celular não servir versão antiga.
 
 ## Classes e armas (confirmado nas telas de seleção do jogo)
