@@ -17,12 +17,12 @@
   <link rel="stylesheet" href="./assets/dressing-room.css?v=20261130-auto-sets1">
   <link rel="stylesheet" href="./assets/materials-catalog.css?v=20261201-mobile-resource-detail3">
   <link rel="stylesheet" href="./assets/crafting.css?v=20261130-crafting2">
-  <link rel="stylesheet" href="./assets/crafting-calculator.css?v=20261204-calculator5">
+  <link rel="stylesheet" href="./assets/crafting-calculator.css?v=20261204-calculator6">
   <script src="./assets/app.js?v=20261201-build-planner-integrated1" defer></script>
   <script src="./assets/global-search.js?v=20261203-global-search1" defer></script>
   <script src="./assets/skills-catalog.js?v=20261128skills-mobile5" defer></script>
   <script src="./assets/dressing-room.js?v=20261130-auto-sets1" defer></script>
-  <script src="./assets/crafting-calculator.js?v=20261204-calculator5" defer></script>
+  <script src="./assets/crafting-calculator.js?v=20261204-calculator6" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -289,18 +289,12 @@
             <label for="crafting-product-rarity">Raridade<select id="crafting-product-rarity"><option value="">Todas</option><option value="0">Comum</option><option value="1">Incomum</option><option value="2">Raro</option><option value="3">Épico</option><option value="4">Lendário</option></select></label>
           </div>
           <div class="craft-calc-product-results" id="crafting-product-results" role="listbox" aria-label="Itens disponíveis para fabricação"><div class="craft-calc-empty">Carregando lista de itens…</div></div>
-          <div class="craft-calc-product-action">
-            <div id="crafting-product-selected"><div class="craft-calc-selected-placeholder">Selecione um item na lista acima.</div></div>
-            <label for="crafting-quantity">Quantidade<input id="crafting-quantity" type="number" min="1" step="1" value="1"></label>
-            <button type="button" class="craft-calc-add" id="crafting-add" disabled>Adicionar item</button>
-          </div>
           <p class="craft-calc-status" id="crafting-status" aria-live="polite">Carregando receitas…</p>
-          <div class="craft-calc-queue" id="crafting-queue"><div class="craft-calc-empty">Carregando lista de fabricação…</div></div>
-          <button type="button" class="craft-calc-clear" id="crafting-clear">Limpar lista</button>
+          <button type="button" class="craft-calc-clear" id="crafting-clear">Limpar seleção</button>
         </section>
         <section class="craft-calc-panel" aria-labelledby="crafting-materials-title">
           <h3>Itens selecionados</h3>
-          <div class="craft-calc-selected-summary" id="crafting-selected-summary"><div class="craft-calc-empty">Nenhum item selecionado.</div></div>
+          <div class="craft-calc-queue craft-calc-selected-summary" id="crafting-selected-summary"><div class="craft-calc-empty">Nenhum item selecionado.</div></div>
           <h3 id="crafting-materials-title">Materiais necessários</h3>
           <div id="crafting-material-totals"><div class="craft-calc-empty">Os materiais necessários aparecerão aqui.</div></div>
           <div class="craft-calc-notes" id="crafting-calculation-notes" aria-live="polite"></div>

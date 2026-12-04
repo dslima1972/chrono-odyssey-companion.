@@ -114,3 +114,11 @@
 #crafting-calculator-view .craft-calc-component-ingredient>b{flex:0 0 auto;color:var(--text);font:600 10px/1.4 Inter,system-ui,sans-serif}
 #crafting-calculator-view .craft-calc-component-empty{margin:6px 0;color:var(--muted);font:400 9px/1.5 Inter,system-ui,sans-serif}
 @media(max-width:420px){#crafting-calculator-view .craft-calc-component-details{margin-left:43px}}
+
+/* Seleção e edição dos itens diretamente no painel de resumo. */
+#crafting-calculator-view .craft-calc-selected-summary{margin:0 0 18px}
+#crafting-calculator-view .craft-calc-selected-summary .craft-calc-queue-item{padding:12px 0}
+#crafting-calculator-view .craft-calc-selected-summary .craft-calc-item-heading{justify-content:flex-start}
+#crafting-calculator-view .craft-calc-selected-summary .craft-calc-item-heading .craft-calc-remove{margin-left:auto}
+#crafting-calculator-view .craft-calc-selected-summary .craft-calc-item-controls{grid-template-columns:112px minmax(0,1fr)}
+#crafting-calculator-view .craft-calc-selected-summary .craft-calc-image{flex:0 0 42px}
