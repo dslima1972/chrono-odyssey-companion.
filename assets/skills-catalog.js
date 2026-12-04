@@ -94,5 +94,23 @@ async function init(){
   $("skills-cards").innerHTML='<div class="no-results">Não foi possível carregar o catálogo. Erro: '+escapeHtml(error&&error.message||String(error))+'</div>';
  }
 }
-init();
+const skillsReady=init();
+window.ChronoSkillsSearchAdapter={
+ async getRecords(){
+  await skillsReady;
+  return allSkills.filter(skill=>kindOf(skill)!=="active_upgrade").map(skill=>{
+   const upgrades=upgradesFor(skill);
+   const upgradeText=upgrades.map(upgrade=>({name:upgrade.name,descriptions:upgrade.descriptions,translation:translations[String(upgrade.id)]||""}));
+   return {id:String(skill.id),kind:"skill",category:"Habilidades",item:skill,detail:{className:classNames[skill.classId]||skill.classId,weaponName:weaponNames[skill.weaponId]||skill.weaponId,kind:kindLabels[typeOf(skill)]||"Habilidade",descriptions:skill.descriptions||{},translation:translations[String(skill.id)]||"",upgrades:upgradeText}};
+  });
+ },
+ open(id){
+  const skill=allSkills.find(entry=>String(entry.id)===String(id));
+  if(!skill)return false;
+  selectedId=String(id);renderCards();
+  document.querySelector('.header-nav [data-tab="skills"]')?.click();
+  $("skills-detail")?.scrollIntoView({behavior:"smooth",block:"start"});
+  return true;
+ }
+};
 }());
