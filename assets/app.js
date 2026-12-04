@@ -2124,7 +2124,9 @@ initBuildPlanner();
 window.ChronoAppSearchAdapter={
  async getRecords(){
   await Promise.all(Object.values(globalSearchLoads));
-  const [weaponDetails,armorDetails,accessoryDetails]=await Promise.all([getItemDetails(),getArmorDetailsCatalog(),getAccessoryDetailsCatalog()]);
+  const detailResults=await Promise.allSettled([getItemDetails(),getArmorDetailsCatalog(),getAccessoryDetailsCatalog()]);
+  const [weaponDetails,armorDetails,accessoryDetails]=detailResults.map(result=>result.status==="fulfilled"?result.value:{});
+  detailResults.forEach((result,index)=>{if(result.status==="rejected")console.warn("Busca global: detalhes da categoria "+["Armas","Armaduras","Acessórios"][index]+" indisponíveis.",result.reason)});
   const records=[];
   weapons.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"weapon",category:"Armas",item,detail:weaponDetails[id]||weaponDetails[String(item.id)]||{}})});
   armors.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"armor",category:"Armaduras",item,detail:armorDetails[id]||armorDetails[String(item.id)]||{}})});
