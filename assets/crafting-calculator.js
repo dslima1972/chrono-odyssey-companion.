@@ -70,6 +70,7 @@
  function calculate(){
   const raw=new Map(),plan=new Map(),pending=new Map(),invalid=[],cycles=new Set(),processedRuns=new Map();
   let expTotal=0,hasExp=false;
+  const rootRecipes=new Map(state.queue.map(item=>[item.productId,item.recipeId]).filter(([,recipeId])=>!!recipeId));
   function addRaw(input,amount){
    const id=idOf(input.id),count=numeric(input.count);
    if(!id||!(count>=0)||!Number.isFinite(amount)){invalid.push(input.name||"Ingrediente sem identificação");return;}
@@ -82,7 +83,7 @@
    if(path.includes(id)){cycles.add(id);return;}
    const product=state.index.get(id);
    if(!product){addRaw({id,name:"Item sem nome",count:1},amount);return;}
-   const entry=getRecipe(product,recipeOverride||state.componentRecipes[id]);
+   const entry=getRecipe(product,recipeOverride||rootRecipes.get(id)||state.componentRecipes[id]);
    if(!entry){
     if(!pending.has(id))pending.set(id,{id,name:product.name,quantity:0,product});
     pending.get(id).quantity+=amount;
