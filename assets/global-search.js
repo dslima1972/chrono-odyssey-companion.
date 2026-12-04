@@ -69,8 +69,9 @@ async function search(){
  results.hidden=false;results.innerHTML='<div class="global-search-loading">Preparando a busca global…</div>';
  try{
   const source=await loadRecords();if(normalize(input.value.trim())!==q)return;
-  const found=source.filter(record=>record._search.includes(q)).sort((a,b)=>rank(a,q)-rank(b,q)||String(a.item?.name||"").localeCompare(String(b.item?.name||""),"pt-BR")).slice(0,18);
-  render(found,q);status.textContent=found.length+" resultados encontrados.";
+  const matches=source.filter(record=>record._search.includes(q));
+  const found=categoryOrder.flatMap(category=>matches.filter(record=>record.category===category).sort((a,b)=>rank(a,q)-rank(b,q)||String(a.item?.name||"").localeCompare(String(b.item?.name||""),"pt-BR")).slice(0,4));
+  render(found,q);status.textContent=matches.length+" resultados encontrados.";
  }catch(error){results.innerHTML='<div class="global-search-empty">Não foi possível carregar a busca. Tente novamente.</div>';status.textContent="Erro ao carregar a busca global.";recordsPromise=null;console.error("Busca global:",error);}
 }
 function scheduleSearch(){clearTimeout(timer);timer=setTimeout(search,180);}
