@@ -2113,4 +2113,41 @@ async function loadMaterialsData(){
 ["materials-search","materials-category-filter","materials-rarity-filter"].forEach(id=>$(id)?.addEventListener(id==="materials-search"?"input":"change",()=>renderResourceCatalog("materials")));
 ["chronotector-search","chronotector-rarity-filter"].forEach(id=>$(id)?.addEventListener(id==="chronotector-search"?"input":"change",()=>renderResourceCatalog("chronotector")));
 
-renderClasses();loadData().finally(()=>markBuildCatalogReady("weapon"));loadArmorData().finally(()=>markBuildCatalogReady("armor"));loadAccessoryData().finally(()=>markBuildCatalogReady("accessory"));initBuildPlanner();loadMaterialsData();
+renderClasses();
+const globalSearchLoads={
+ weapon:loadData().finally(()=>markBuildCatalogReady("weapon")),
+ armor:loadArmorData().finally(()=>markBuildCatalogReady("armor")),
+ accessory:loadAccessoryData().finally(()=>markBuildCatalogReady("accessory")),
+ materials:loadMaterialsData()
+};
+initBuildPlanner();
+window.ChronoAppSearchAdapter={
+ async getRecords(){
+  await Promise.all(Object.values(globalSearchLoads));
+  const [weaponDetails,armorDetails,accessoryDetails]=await Promise.all([getItemDetails(),getArmorDetailsCatalog(),getAccessoryDetailsCatalog()]);
+  const records=[];
+  weapons.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"weapon",category:"Armas",item,detail:weaponDetails[id]||weaponDetails[String(item.id)]||{}})});
+  armors.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"armor",category:"Armaduras",item,detail:armorDetails[id]||armorDetails[String(item.id)]||{}})});
+  accessories.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"accessory",category:"Acessórios",item,detail:accessoryDetails[id]||accessoryDetails[String(item.id)]||{}})});
+  materials.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"material",category:"Materiais e Recursos",item,detail:resourceDetails[id]||resourceDetails[String(item.id)]||{}})});
+  return records;
+ },
+ open(kind,id){
+  const navKey=kind==="weapon"||kind==="armor"||kind==="accessory"?"equipment":"materials";
+  document.querySelector('.header-nav [data-tab="'+navKey+'"]')?.click();
+  if(kind==="weapon"||kind==="armor"||kind==="accessory"){
+   const tab=kind==="weapon"?"weapons":kind==="armor"?"armor":"accessories";
+   document.querySelector('.equipment-switcher [data-equipment-tab="'+tab+'"]')?.click();
+   const item=(kind==="weapon"?weapons:kind==="armor"?armors:accessories).find(x=>String(x.id||x.compoundId).replace(/^item-/,"")===String(id));
+   if(!item)return false;
+   if(kind==="weapon"){selected=item;renderList()}
+   else if(kind==="armor"){selectedArmor=item;renderArmorList()}
+   else{selectedAccessory=item;renderAccessoryList()}
+  }else if(kind==="material"){
+   const item=materials.find(x=>String(x.id||x.compoundId).replace(/^item-/,"")===String(id));
+   if(!item)return false;
+   selectedMaterial=item;renderResourceCatalog("materials");
+  }
+  return true;
+ }
+};
