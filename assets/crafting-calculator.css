@@ -1,0 +1,39 @@
+/* Calculadora de Crafting — seleção múltipla e resumo de materiais */
+#crafting-calculator-view .craft-calc-intro{max-width:850px;color:var(--muted);line-height:1.7}
+#crafting-calculator-view .craft-calc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:24px;align-items:start;margin-top:22px}
+#crafting-calculator-view .craft-calc-panel{min-width:0;padding:0;border-top:1px solid color-mix(in srgb,var(--accent,#c4a46b) 35%,transparent)}
+#crafting-calculator-view .craft-calc-panel h3{margin:0;padding:14px 0 12px;color:var(--text);font:600 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.04em}
+#crafting-calculator-view .craft-calc-picker{display:grid;grid-template-columns:minmax(0,1fr) 112px auto;gap:9px;align-items:end}
+#crafting-calculator-view .craft-calc-picker label,
+#crafting-calculator-view .craft-calc-item-controls label{display:grid;gap:6px;min-width:0;color:var(--muted);font:600 10px/1.4 Inter,system-ui,sans-serif}
+#crafting-calculator-view input,
+#crafting-calculator-view select{box-sizing:border-box;width:100%;min-width:0;min-height:40px;padding:9px 10px;border:1px solid var(--line,rgba(160,170,180,.25));border-radius:3px;background:rgba(8,14,20,.55);color:var(--text,#e6e5df);font:400 11px Inter,system-ui,sans-serif}
+#crafting-calculator-view button{font:600 10px Inter,system-ui,sans-serif;cursor:pointer}
+#crafting-calculator-view .craft-calc-add{min-height:40px;padding:0 14px;border:1px solid color-mix(in srgb,var(--accent,#c4a46b) 55%,transparent);background:color-mix(in srgb,var(--accent,#c4a46b) 13%,transparent);color:var(--text)}
+#crafting-calculator-view button:disabled{opacity:.45;cursor:not-allowed}
+#crafting-calculator-view .craft-calc-status{min-height:18px;margin:9px 0 15px;color:var(--muted);font:400 10px/1.5 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-queue{display:grid;gap:10px}
+#crafting-calculator-view .craft-calc-queue-item{padding:11px 0;border-top:1px solid var(--line,rgba(160,170,180,.18))}
+#crafting-calculator-view .craft-calc-item-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+#crafting-calculator-view .craft-calc-item-heading strong{color:var(--text);font:600 12px/1.4 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-remove{border:0;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+#crafting-calculator-view .craft-calc-item-controls{display:grid;grid-template-columns:112px minmax(0,1fr);gap:9px}
+#crafting-calculator-view .craft-calc-empty{padding:18px 0;color:var(--muted);font:400 11px/1.6 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-total-list{display:grid}
+#crafting-calculator-view .craft-calc-total-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line,rgba(160,170,180,.16))}
+#crafting-calculator-view .craft-calc-total-row>span{min-width:0;color:var(--text);font:400 11px/1.45 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-total-row small{display:block;margin-top:3px;color:var(--muted);font-size:9px}
+#crafting-calculator-view .craft-calc-total-row>strong{flex:0 0 auto;color:var(--accent,#c4a46b);font:600 11px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#crafting-calculator-view .craft-calc-warning{padding:12px 0;color:#d7b779;font:400 11px/1.6 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-notes{margin-top:12px;color:var(--muted);font:400 10px/1.6 Inter,system-ui,sans-serif}
+#crafting-calculator-view .craft-calc-notes p{margin:5px 0}
+#crafting-calculator-view .craft-calc-clear{margin-top:12px;padding:8px 0;border:0;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ #crafting-calculator-view .craft-calc-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+ #crafting-calculator-view .craft-calc-picker{grid-template-columns:minmax(0,1fr) 96px}
+ #crafting-calculator-view .craft-calc-add{grid-column:1/-1}
+}
+@media(max-width:380px){
+ #crafting-calculator-view .craft-calc-picker{grid-template-columns:minmax(0,1fr) 88px}
+ #crafting-calculator-view .craft-calc-item-controls{grid-template-columns:96px minmax(0,1fr)}
+}
