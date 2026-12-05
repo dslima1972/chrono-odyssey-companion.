@@ -591,7 +591,7 @@ async function loadItemDetails(w,panelRoot){
  const id=String(w.id||w.compoundId||"");if(!id||!panelRoot)return;
  const target=panelRoot.querySelector(".detail-live");if(!target)return;
  try{
-  const all=await getItemDetails(),item=all[id]||all[id.replace(/^item-/,"")];
+  const [all]=await Promise.all([getItemDetails(),getEquipmentDescriptionTranslations()]),item=all[id]||all[id.replace(/^item-/,"")];
   if(!item)throw new Error("Esta arma ainda não consta nos arquivos locais do catálogo.");
   const current=panelRoot.querySelector(".detail-live");
   if(current&&selected&&String(selected.id||selected.compoundId)===id){current.innerHTML=detailedWeaponMarkup(w,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);loadCraftingForItem(w,current);}
@@ -868,7 +868,7 @@ async function getArmorDetailsCatalog(){
 async function loadArmorDetails(item,panelRoot){
  const id=String(item.id||item.compoundId||"");if(!panelRoot)return;
  try{
-  const all=await getArmorDetailsCatalog(),record=all[id]||all[id.replace(/^item-/,"")],current=panelRoot.querySelector(".detail-live");
+  const [all]=await Promise.all([getArmorDetailsCatalog(),getEquipmentDescriptionTranslations()]),record=all[id]||all[id.replace(/^item-/,"")],current=panelRoot.querySelector(".detail-live");
   if(!current||!record||!selectedArmor||String(selectedArmor.id||selectedArmor.compoundId)!==id)return;
   current.innerHTML=detailedArmorMarkup(record,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);loadCraftingForItem(item,current);
   const meta=current.closest(".detail-panel")?.querySelector(".detail-header-meta");
@@ -1076,7 +1076,7 @@ async function getAccessoryDetailsCatalog(){
 async function loadAccessoryDetails(item,panelRoot){
  const id=String(item.id||item.compoundId||"");if(!panelRoot)return;
  try{
-  const all=await getAccessoryDetailsCatalog(),record=all[id]||all[id.replace(/^item-/,"")],current=panelRoot.querySelector(".detail-live");
+  const [all]=await Promise.all([getAccessoryDetailsCatalog(),getEquipmentDescriptionTranslations()]),record=all[id]||all[id.replace(/^item-/,"")],current=panelRoot.querySelector(".detail-live");
   if(!record)throw new Error("Ficha individual não encontrada para este acessório.");
   if(current&&selectedAccessory&&String(selectedAccessory.id||selectedAccessory.compoundId)===id){
    current.innerHTML=detailedAccessoryMarkup(record,item);
@@ -1670,6 +1670,7 @@ function hydrateBuildDetails(){
  const generation=++buildHydrationGeneration;
  buildHydrationSignature=signature;
  buildHydrationPromise=(async()=>{
+  await getEquipmentDescriptionTranslations();
   await waitForBuildCatalogs(kinds);
   if(generation!==buildHydrationGeneration)return false;
   const selected=buildSelectedEquipment();
