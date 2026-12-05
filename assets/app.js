@@ -908,7 +908,8 @@ async function loadArmorData(){
  try{
   const response=await fetch("./data/armor-export.json",{cache:"no-store"});if(!response.ok)throw new Error("Catálogo ainda não enviado.");
   const data=await response.json(),items=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
-  try{const weightResponse=await fetch("./data/armor-weight-index.json?v=20261205a",{cache:"no-store"});if(weightResponse.ok)armorWeightIndex=(await weightResponse.json()).items||{};}catch(error){armorWeightIndex={}}\n  armors=items.filter(x=>!x.isDisabled&&!/\(Test\)/i.test(String(x.name||"")));
+  try{const weightResponse=await fetch("./data/armor-weight-index.json?v=20261205a",{cache:"no-store"});if(weightResponse.ok)armorWeightIndex=(await weightResponse.json()).items||{};}catch(error){armorWeightIndex={}}
+  armors=items.filter(x=>!x.isDisabled&&!/\(Test\)/i.test(String(x.name||"")));
   buildArmorSetGroups();refreshBuildAfterCatalogLoad();fillArmorFilters();renderArmorList();
   const completeSets=armorSetGroups.filter(group=>group.complete).length,incompleteSets=armorSetGroups.filter(group=>!group.complete).length;
   $("armor-data-status").textContent=armors.length+" peças carregadas. "+completeSets+" conjuntos completos (5/5) e "+incompleteSets+" grupos candidatos incompletos; capas e itens sem identificação de conjunto ficam fora da contagem de cinco peças.";
