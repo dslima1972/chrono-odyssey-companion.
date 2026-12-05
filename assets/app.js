@@ -565,12 +565,21 @@ function renderEquipmentFooter(item,includeDurability=false){
  const fields=[["Nível requerido",info.requiredLevel],["Peso",info.weight],...(includeDurability?[["Durabilidade máxima",info.maxDurability]]:[]),["Pode reforçar",info.canReinforce===true?"Sim":info.canReinforce===false?"Não":null],["Sockets de gema",grade.gemSocket===true?"Sim":grade.gemSocket===false?"Não":null],["Quantidade de perks",grade.perkCount??item?.itemStats?.perkCount]].filter(([,value])=>value!==undefined&&value!==null&&value!=="");
  return fields.length?'<footer class="accessory-inspect-footer">'+fields.map(([label,value])=>'<span><b>'+escapeHtml(label)+'</b> '+escapeHtml(String(value))+'</span>').join('<i>·</i>')+'</footer>':"";
 }
+let equipmentDescriptionTranslations=null,equipmentDescriptionTranslationsPromise=null;
+async function getEquipmentDescriptionTranslations(){
+ if(!equipmentDescriptionTranslationsPromise)equipmentDescriptionTranslationsPromise=(async()=>{const response=await fetch("./data/equipment-descriptions-pt-BR.json?v=20261205-descriptions1",{cache:"force-cache"});if(!response.ok)throw new Error("Traduções de descrições indisponíveis.");const data=await response.json();equipmentDescriptionTranslations=data.translations||{};return equipmentDescriptionTranslations})().catch(error=>{equipmentDescriptionTranslationsPromise=null;return {}});
+ return equipmentDescriptionTranslationsPromise;
+}
+function translateEquipmentDescription(type,description){
+ const source=String(description||"").trim();if(!source)return "";
+ return equipmentDescriptionTranslations?.[type]?.[source]||source;
+}
 function equipmentDescriptionMarkup(item){
- const description=String(item?.description||"").trim();
+ const description=translateEquipmentDescription("item",item?.description);
  return description?'<section class="equipment-item-description"><p>'+escapeHtml(description)+'</p></section>':"";
 }
 function detailedWeaponMarkup(w,item){
- return renderWeaponStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,false)+equipmentDescriptionMarkup(item)+craftingSectionMarkup(w);
+ return renderWeaponStats(item)+renderAccessoryReadOnlyOptions(item,equipmentDescriptionTranslations)+renderEquipmentFooter(item,false)+equipmentDescriptionMarkup(item)+craftingSectionMarkup(w);
 }
 async function getItemDetails(){if(!itemDetailsDataPromise)itemDetailsDataPromise=(async()=>{const manifestResponse=await fetch("./data/weapon-details-manifest.json?v=20261122f",{cache:"no-store"});if(!manifestResponse.ok)throw new Error("Manifesto local de detalhes das armas não encontrado (HTTP "+manifestResponse.status+").");const manifest=await manifestResponse.json();if(!Array.isArray(manifest.parts)||!manifest.parts.length)throw new Error("O manifesto não contém a lista de partes dos detalhes das armas.");const responses=await Promise.all(manifest.parts.map(async name=>{const response=await fetch("./data/"+encodeURIComponent(name)+"?v=20261122f",{cache:"no-store"});if(!response.ok)throw new Error("Não foi possível carregar "+name+" (HTTP "+response.status+").");return response.json()}));const allItems={};for(const part of responses)Object.assign(allItems,part.items||{});itemDetailsGeneratedAt=manifest.generatedAt?new Date(manifest.generatedAt).toLocaleString("pt-BR"):"não informada";return allItems})();return itemDetailsDataPromise}
 function equipmentInspectMarkup(item,category){
@@ -842,7 +851,7 @@ function renderArmorStats(item){
 }
 function renderOptionalItemOptions(item){const content=renderSuffixes(item)+renderPerks(item);return content?'<details class="detail-disclosure item-options-disclosure"><summary>Sufixos e perks</summary><div class="item-options-content">'+content+'</div></details>':""}
 function detailedArmorMarkup(item,catalogItem){
- return renderArmorStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,true)+equipmentDescriptionMarkup(item)+craftingSectionMarkup(catalogItem||item);
+ return renderArmorStats(item)+renderAccessoryReadOnlyOptions(item,equipmentDescriptionTranslations)+renderEquipmentFooter(item,true)+equipmentDescriptionMarkup(item)+craftingSectionMarkup(catalogItem||item);
 }
 function armorDetailMarkup(item){return equipmentInspectMarkup(item,"armor")}
 async function getArmorDetailsCatalog(){
@@ -1013,7 +1022,7 @@ function renderAccessoryStats(item){
  rows+=entries.map(entry=>'<div class="accessory-inspect-stat"><strong>'+escapeHtml(formatStatValue(entry.key,entry.value))+'</strong><span>'+escapeHtml(entry.label)+'</span>'+(entry.chance?'<small>'+escapeHtml(entry.chance)+'</small>':"")+'</div>').join("");
  return '<section class="accessory-inspect-stats">'+(progression?renderGearScoreControl(item,progression.levels,"Atributo"):"")+'<div class="accessory-inspect-stat-list">'+(rows||'<p class="detail-muted">A fonte não retornou atributos básicos para este item.</p>')+'</div></section>';
 }
-function renderAccessoryReadOnlyOptions(item){
+function renderAccessoryReadOnlyOptions(item,translations=equipmentDescriptionTranslations){
  const stats=item?.itemStats||{},info=item?.itemInfo||{},grade=itemGradeInfo(item),score=itemCurrentGearScore(item);
  const uniquePerks=perkEntries(info.uniquePerk??stats.uniquePerk);
  const specialPerks=perkEntries(info.specialPerks??stats.specialPerks);
@@ -1021,7 +1030,7 @@ function renderAccessoryReadOnlyOptions(item){
  const uniqueKeys=new Set(uniquePerks.map(perkIdentity).filter(Boolean));
  const specialKeys=new Set(specialPerks.map(perkIdentity).filter(Boolean));
  const uniqueSection=uniquePerks.length
-  ?'<section class="accessory-inspect-unique-perk">'+uniquePerks.map(perk=>'<div class="accessory-inspect-unique-entry"><strong>'+escapeHtml(perk.name||"Unique Perk")+'</strong><p>'+escapeHtml(perk.description||"Descrição não informada na ficha.")+'</p></div>').join("")+'</section>':"";
+  ?'<section class="accessory-inspect-unique-perk">'+uniquePerks.map(perk=>'<div class="accessory-inspect-unique-entry"><strong>'+escapeHtml(perk.name||"Unique Perk")+'</strong><p>'+escapeHtml(translations?.uniquePerk?.[String(perk.description||"").trim()]||perk.description||"Descrição não informada na ficha.")+'</p></div>').join("")+'</section>':"";
  const suffixAllowed=grade.suffix!==false,suffixSource=stats.suffixes;
  const suffixes=suffixSource&&typeof suffixSource==="object"?Object.values(suffixSource).filter(x=>x&&typeof x==="object"):[];
  const suffixRows=suffixes.map(suffix=>{
@@ -1042,7 +1051,7 @@ function renderAccessoryReadOnlyOptions(item){
  const perkSection=perkRows.length?'<details class="accessory-inspect-accordion"><summary><span>Possible Perks</span><em>'+perkRows.length+(Number.isFinite(limit)?' · até '+Math.max(0,limit):"")+'</em></summary><div class="accessory-inspect-options">'+perkRows.join("")+'</div></details>':"";
  const specialRows=specialPerks.map(perk=>{
   const chance=Number.isFinite(Number(perk.chancePercentage))?'<small class="accessory-inspect-chance">'+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
-  return '<div class="accessory-inspect-special-entry"><strong>'+escapeHtml(perk.name||"Special Perk")+'</strong><p>'+escapeHtml(perk.description||"Descrição não informada na ficha.")+'</p>'+chance+'</div>';
+  return '<div class="accessory-inspect-special-entry"><strong>'+escapeHtml(perk.name||"Special Perk")+'</strong><p>'+escapeHtml(translations?.specialPerk?.[String(perk.description||"").trim()]||perk.description||"Descrição não informada na ficha.")+'</p>'+chance+'</div>';
  }).join("");
  const specialSection=specialRows?'<details class="accessory-inspect-accordion accessory-inspect-special"><summary><span>Special Perks</span><em>'+specialPerks.length+'</em></summary><div class="accessory-inspect-options">'+specialRows+'</div></details>':"";
  return '<section class="accessory-inspect-rolls">'+uniqueSection+suffixSection+perkSection+specialSection+'</section>';
@@ -1050,7 +1059,7 @@ function renderAccessoryReadOnlyOptions(item){
 function detailedAccessoryMarkup(record,item){
  const info=record?.itemInfo||{},footer=[["Nível requerido",info.requiredLevel],["Peso",info.weight],["Pode reforçar",info.canReinforce===true?"Sim":info.canReinforce===false?"Não":null]].filter(([,value])=>value!==undefined&&value!==null&&value!=="");
  const extras=footer.length?'<footer class="accessory-inspect-footer">'+footer.map(([label,value])=>'<span><b>'+escapeHtml(label)+'</b> '+escapeHtml(String(value))+'</span>').join('<i>·</i>')+'</footer>':"";
- return renderAccessoryStats(record)+renderAccessoryReadOnlyOptions(record)+extras+equipmentDescriptionMarkup(record)+craftingSectionMarkup(item||record);
+ return renderAccessoryStats(record)+renderAccessoryReadOnlyOptions(record,equipmentDescriptionTranslations)+extras+equipmentDescriptionMarkup(record)+craftingSectionMarkup(item||record);
 }
 
 async function getAccessoryDetailsCatalog(){
@@ -1354,7 +1363,7 @@ function renderBuildCompactOptions(item){
   const specialKeys=new Set(candidates.filter(candidate=>candidate.special).map(candidate=>candidate.key));
   selection.perks=selected.filter(key=>{if(!specialKeys.has(key))return true;if(keptSpecial)return false;keptSpecial=true;return true});
   const selectedSpecial=selection.perks.some(key=>specialKeys.has(key));
-  if(Number.isFinite(limit)&&limit>0)candidates.forEach(({perk,key,special})=>{if(!key||seen.has(key))return;seen.add(key);const description=String(perk.description||"").trim(),checked=selection.perks.includes(key),disabled=!checked&&(selection.perks.length>=limit||(special&&selectedSpecial));perks.push('<label class="build-config-perk'+(special?" build-config-perk-special":"") +'"><input type="checkbox" data-perk-select '+(special?'data-perk-special="true" ':"")+'data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+limit+'" '+(checked?"checked ":"")+(disabled?"disabled ":"")+'><span><strong>'+escapeHtml(perk.name||"Perk")+(special?' <small class="build-config-perk-tag">Especial</small>':"")+'</strong>'+(description?'<small class="build-config-perk-description">'+escapeHtml(description)+'</small>':"")+'<small class="build-config-option-stats">'+optionStatsMarkup(perk,score)+'</small></span></label>')});
+  if(Number.isFinite(limit)&&limit>0)candidates.forEach(({perk,key,special})=>{if(!key||seen.has(key))return;seen.add(key);const description=String(translateEquipmentDescription(special?"specialPerk":"uniquePerk",perk.description)||"").trim(),checked=selection.perks.includes(key),disabled=!checked&&(selection.perks.length>=limit||(special&&selectedSpecial));perks.push('<label class="build-config-perk'+(special?" build-config-perk-special":"") +'"><input type="checkbox" data-perk-select '+(special?'data-perk-special="true" ':"")+'data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+limit+'" '+(checked?"checked ":"")+(disabled?"disabled ":"")+'><span><strong>'+escapeHtml(perk.name||"Perk")+(special?' <small class="build-config-perk-tag">Especial</small>':"")+'</strong>'+(description?'<small class="build-config-perk-description">'+escapeHtml(description)+'</small>':"")+'<small class="build-config-option-stats">'+optionStatsMarkup(perk,score)+'</small></span></label>')});
   const perkBlock=perks.length?'<div class="build-config-perks"><div class="build-config-label">Perks <small data-perk-counter><span>'+selection.perks.length+'/'+limit+'</span></small></div><div class="build-config-perk-list">'+perks.join("")+'</div></div>':"";
   const controls=gear+suffix+perkBlock;
   return controls||'<p class="build-config-empty">Este equipamento não possui opções de Equipment Score, sufixos ou perks configuráveis na ficha disponível.</p>';
@@ -1375,7 +1384,7 @@ async function openBuildItemConfig(slot){
 }
 function buildEquipmentPerkSummary(entry){
  const item=entry.record?{...entry.item,...entry.record}:entry.item,stats=item?.itemStats||{},info=item?.itemInfo||{},selected=equipmentRollSelection(entry.item).perks||[],rows=[],seen=new Set();
- const add=(perk,type)=>{const key=String(perk.id||perk.name||perk.description||"").toLowerCase();if(!key||seen.has(type+":"+key))return;seen.add(type+":"+key);rows.push({type,name:String(perk.name||(type==="unique"?"Unique Perk":"Special Perk")),description:String(perk.description||"").trim()})};
+ const add=(perk,type)=>{const key=String(perk.id||perk.name||perk.description||"").toLowerCase();if(!key||seen.has(type+":"+key))return;seen.add(type+":"+key);rows.push({type,name:String(perk.name||(type==="unique"?"Unique Perk":"Special Perk")),description:String(translateEquipmentDescription(type==="unique"?"uniquePerk":"specialPerk",perk.description)||"").trim()})};
  perkEntries(info.uniquePerk??stats.uniquePerk).forEach(perk=>add(perk,"unique"));
  perkEntries(info.specialPerks??stats.specialPerks).forEach(perk=>{const key="special:"+String(perk.id||perk.name||perk.description||"").toLowerCase();if(selected.includes(key))add(perk,"special")});
  return rows;
