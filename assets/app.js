@@ -1377,6 +1377,7 @@ function renderBuildItemConfig(){
  panel.innerHTML='<div class="build-item-config-backdrop" data-build-config-close></div><div class="build-item-config-dialog" role="dialog" aria-modal="true" aria-label="Configuração do equipamento">'+heading+'<div class="build-item-config-controls">'+(entry.record?renderBuildCompactOptions(entry.record):'<p class="build-config-empty">Carregando opções de configuração…</p>')+'</div></div>';
 }
 async function openBuildItemConfig(slot){
+ await getEquipmentDescriptionTranslations();
  selectedBuildSlot=slot;renderBuildItemConfig();
  const entry=buildSelectedSlotRecord(slot);if(!entry)return;
  await loadBuildItemRecord(entry.kind,entry.item.id||entry.item.compoundId,slot);
