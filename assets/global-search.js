@@ -70,7 +70,7 @@ async function search(){
  try{
   const source=await loadRecords();if(normalize(input.value.trim())!==q)return;
   const matches=source.filter(record=>record._search.includes(q));
-  const found=categoryOrder.flatMap(category=>matches.filter(record=>record.category===category).sort((a,b)=>rank(a,q)-rank(b,q)||String(a.item?.name||"").localeCompare(String(b.item?.name||""),"pt-BR")).slice(0,4));
+  const found=categoryOrder.flatMap(category=>matches.filter(record=>record.category===category).sort((a,b)=>rank(a,q)-rank(b,q)||String(a.item?.name||"").localeCompare(String(b.item?.name||""),"pt-BR")));
   render(found,q);status.textContent=matches.length+" resultados encontrados.";
  }catch(error){results.innerHTML='<div class="global-search-empty">Não foi possível carregar a busca. Tente novamente.</div>';status.textContent="Erro ao carregar a busca global.";recordsPromise=null;console.error("Busca global:",error);}
 }
