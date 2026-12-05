@@ -644,7 +644,7 @@ async function loadData(){try{let data=null,sourceFile="";for(const file of ["./
 
 $("search").addEventListener("input",renderList);$("class-filter").addEventListener("change",()=>{updateWeaponTypeOptions();renderList()});["type-filter","rarity-filter"].forEach(id=>$(id).addEventListener("change",renderList));
 
-let armors=[],selectedArmor=null,armorMode="pieces",armorDetailsPromise=null;
+let armors=[],selectedArmor=null,armorMode="pieces",armorDetailsPromise=null,armorWeightIndex={};
 let accessories=[],selectedAccessory=null,accessoryDetailsPromise=null;
 let materials=[],chronotectors=[],selectedMaterial=null,selectedChronotector=null,resourceDetails={};
 const ARMOR_TYPES={head:"Elmo",helmet:"Elmo",shoulder:"Ombros",shoulders:"Ombros",chest:"Peitoral",body:"Peitoral",hands:"Luvas",gloves:"Luvas",waist:"Cintura",legs:"Calça",pants:"Calça",feet:"Botas",boots:"Botas",back:"Capa",cloak:"Capa"};
@@ -694,7 +694,7 @@ function bindStatFilter(category,render){
 function accessoryType(item){const key=String(item.subCategory||"").trim().toLowerCase();return ({belt:"Cinto",necklace:"Colar",ring:"Anel"})[key]||"Tipo não identificado"}
 function accessoryIcon(item){return ({belt:"⌁",necklace:"◈",ring:"◉"})[String(item.subCategory||"").toLowerCase()]||"✧"}
 function armorType(item){const key=String(item.subCategory||item.category||"").trim().toLowerCase();return ARMOR_TYPES[key]||String(item.subCategory||item.category||"Tipo não identificado")}
-function armorWeightClass(item){const value=typeof item==="string"?item:item?.itemInfo?.armorType??item?.armorType;const key=String(value||"").trim().toLowerCase();return ({heavy:"Heavy",medium:"Medium",light:"Light"})[key]||""}
+function armorWeightClass(item){const id=String(item?.id||item?.compoundId||"").replace(/^item-/,"");const value=typeof item==="string"?item:item?.itemInfo?.armorType??item?.armorType??armorWeightIndex[id];const key=String(value||"").trim().toLowerCase();return ({heavy:"Heavy",medium:"Medium",light:"Light"})[key]||""}
 function armorIcon(item){const key=String(item.subCategory||item.category||"").trim().toLowerCase();return ARMOR_TYPE_ICONS[key]||"✧"}
 let armorSetGroups=[],armorSetLabelsById=new Map(),armorSetGroupsById=new Map();
 const ARMOR_SET_SLOTS=new Set(["head","chest","hands","legs","feet"]);
@@ -908,7 +908,7 @@ async function loadArmorData(){
  try{
   const response=await fetch("./data/armor-export.json",{cache:"no-store"});if(!response.ok)throw new Error("Catálogo ainda não enviado.");
   const data=await response.json(),items=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
-  armors=items.filter(x=>!x.isDisabled&&!/\(Test\)/i.test(String(x.name||"")));
+  try{const weightResponse=await fetch("./data/armor-weight-index.json?v=20261205a",{cache:"no-store"});if(weightResponse.ok)armorWeightIndex=(await weightResponse.json()).items||{};}catch(error){armorWeightIndex={}}\n  armors=items.filter(x=>!x.isDisabled&&!/\(Test\)/i.test(String(x.name||"")));
   buildArmorSetGroups();refreshBuildAfterCatalogLoad();fillArmorFilters();renderArmorList();
   const completeSets=armorSetGroups.filter(group=>group.complete).length,incompleteSets=armorSetGroups.filter(group=>!group.complete).length;
   $("armor-data-status").textContent=armors.length+" peças carregadas. "+completeSets+" conjuntos completos (5/5) e "+incompleteSets+" grupos candidatos incompletos; capas e itens sem identificação de conjunto ficam fora da contagem de cinco peças.";
