@@ -1125,13 +1125,15 @@ document.addEventListener("input",event=>{
 document.addEventListener("change",event=>{
  const input=event.target;
  if(input.matches("[data-perk-select]")){
-  const list=input.closest(".build-config-perks, .perk-options"),limit=Number(input.dataset.perkLimit),checked=list?[...list.querySelectorAll("[data-perk-select]:checked")]:[];
+  const list=input.closest(".build-config-perks, .perk-options"),limit=Number(input.dataset.perkLimit),checked=list?[...list.querySelectorAll("[data-perk-select]:checked")]:[],specialChecked=checked.filter(box=>box.dataset.perkSpecial==="true");
   if(input.checked&&Number.isFinite(limit)&&checked.length>limit){input.checked=false;return}
+  if(input.checked&&input.dataset.perkSpecial==="true"&&specialChecked.length>1){input.checked=false;return}
   const rollId=input.dataset.itemRollId;
   if(rollId){const state=equipmentRollState[rollId]||(equipmentRollState[rollId]={suffix:"",perks:[],gearScore:null});state.perks=checked.map(box=>box.dataset.perkKey).filter(Boolean)}
   if(list){
    const counter=list.querySelector("[data-perk-counter] span");if(counter)counter.textContent=checked.length+"/"+limit;
-   list.querySelectorAll("[data-perk-select]").forEach(box=>{box.disabled=limit<=0||(!box.checked&&checked.length>=limit)});
+   const hasSpecial=specialChecked.length>0;
+   list.querySelectorAll("[data-perk-select]").forEach(box=>{box.disabled=limit<=0||(!box.checked&&(checked.length>=limit||(box.dataset.perkSpecial==="true"&&hasSpecial)))});
   }
    if(input.closest(".build-item-config")){renderBuildItemConfig();renderBuildTotals();}
  }
@@ -1343,9 +1345,13 @@ function renderBuildCompactOptions(item){
   const source=stats.suffixes,suffixes=source&&typeof source==="object"?Object.values(source).filter(x=>x&&typeof x==="object"):[];
   const suffixAllowed=grade.suffix!==false&&(grade.suffix===true||suffixes.length>0),currentSuffix=String(equipmentRollSelection(item).suffix||"");
   const suffix=suffixAllowed?'<div class="build-config-suffix"><label class="build-config-field"><span>Sufixo</span><select data-suffix-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'"><option value="">Sem sufixo</option>'+suffixes.map((option,index)=>'<option value="'+index+'" '+(currentSuffix===String(index)?"selected":"")+'>'+escapeHtml(option.name||("Sufixo "+(index+1)))+'</option>').join("")+'</select></label>'+(currentSuffix!==""&&suffixes[Number(currentSuffix)]?'<div class="build-config-option-stats">'+optionStatsMarkup(suffixes[Number(currentSuffix)],score)+'</div>':"")+'</div>':"";
-  const limit=Number(grade.perkCount??stats.perkCount),normalPerks=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)],specialPerks=perkEntries(item?.itemInfo?.specialPerks??stats.specialPerks),candidates=[...normalPerks.map(perk=>({perk,key:String(perk.id||perk.name||"").toLowerCase(),special:false})),...specialPerks.map(perk=>({perk,key:"special:"+String(perk.id||perk.name||perk.description||"").toLowerCase(),special:true}))],seen=new Set(),selected=equipmentRollSelection(item).perks||[],perks=[];
-  if(Number.isFinite(limit)&&limit>0)candidates.forEach(({perk,key,special})=>{if(!key||seen.has(key))return;seen.add(key);const description=String(perk.description||"").trim();perks.push('<label class="build-config-perk'+(special?" build-config-perk-special":"") +'"><input type="checkbox" data-perk-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+limit+'" '+(selected.includes(key)?"checked":"")+'><span><strong>'+escapeHtml(perk.name||"Perk")+(special?' <small class="build-config-perk-tag">Especial</small>':"")+'</strong>'+(description?'<small class="build-config-perk-description">'+escapeHtml(description)+'</small>':"")+'<small class="build-config-option-stats">'+optionStatsMarkup(perk,score)+'</small></span></label>')});
-  const perkBlock=perks.length?'<div class="build-config-perks"><div class="build-config-label">Perks <small data-perk-counter><span>'+selected.length+'/'+limit+'</span></small></div><div class="build-config-perk-list">'+perks.join("")+'</div></div>':"";
+  const limit=Number(grade.perkCount??stats.perkCount),normalPerks=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)],specialPerks=perkEntries(item?.itemInfo?.specialPerks??stats.specialPerks),candidates=[...normalPerks.map(perk=>({perk,key:String(perk.id||perk.name||"").toLowerCase(),special:false})),...specialPerks.map(perk=>({perk,key:"special:"+String(perk.id||perk.name||perk.description||"").toLowerCase(),special:true}))],seen=new Set(),selection=equipmentRollSelection(item),selected=Array.isArray(selection.perks)?[...selection.perks]:[],perks=[];
+  let keptSpecial=false;
+  const specialKeys=new Set(candidates.filter(candidate=>candidate.special).map(candidate=>candidate.key));
+  selection.perks=selected.filter(key=>{if(!specialKeys.has(key))return true;if(keptSpecial)return false;keptSpecial=true;return true});
+  const selectedSpecial=selection.perks.some(key=>specialKeys.has(key));
+  if(Number.isFinite(limit)&&limit>0)candidates.forEach(({perk,key,special})=>{if(!key||seen.has(key))return;seen.add(key);const description=String(perk.description||"").trim(),checked=selection.perks.includes(key),disabled=!checked&&(selection.perks.length>=limit||(special&&selectedSpecial));perks.push('<label class="build-config-perk'+(special?" build-config-perk-special":"") +'"><input type="checkbox" data-perk-select '+(special?'data-perk-special="true" ':"")+'data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+limit+'" '+(checked?"checked ":"")+(disabled?"disabled ":"")+'><span><strong>'+escapeHtml(perk.name||"Perk")+(special?' <small class="build-config-perk-tag">Especial</small>':"")+'</strong>'+(description?'<small class="build-config-perk-description">'+escapeHtml(description)+'</small>':"")+'<small class="build-config-option-stats">'+optionStatsMarkup(perk,score)+'</small></span></label>')});
+  const perkBlock=perks.length?'<div class="build-config-perks"><div class="build-config-label">Perks <small data-perk-counter><span>'+selection.perks.length+'/'+limit+'</span></small></div><div class="build-config-perk-list">'+perks.join("")+'</div></div>':"";
   const controls=gear+suffix+perkBlock;
   return controls||'<p class="build-config-empty">Este equipamento não possui opções de Equipment Score, sufixos ou perks configuráveis na ficha disponível.</p>';
 }
