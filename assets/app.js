@@ -1017,7 +1017,7 @@ function renderAccessoryReadOnlyOptions(item){
  const uniqueKeys=new Set(uniquePerks.map(perkIdentity).filter(Boolean));
  const specialKeys=new Set(specialPerks.map(perkIdentity).filter(Boolean));
  const uniqueSection=uniquePerks.length
-  ?'<section class="accessory-inspect-unique-perk"><div class="accessory-inspect-special-label">Unique Perk</div>'+uniquePerks.map(perk=>'<div class="accessory-inspect-unique-entry"><strong>'+escapeHtml(perk.name||"Unique Perk")+'</strong><p>'+escapeHtml(perk.description||"Descrição não informada na ficha.")+'</p></div>').join("")+'</section>':"";
+  ?'<section class="accessory-inspect-unique-perk">'+uniquePerks.map(perk=>'<div class="accessory-inspect-unique-entry"><strong>'+escapeHtml(perk.name||"Unique Perk")+'</strong><p>'+escapeHtml(perk.description||"Descrição não informada na ficha.")+'</p></div>').join("")+'</section>':"";
  const suffixAllowed=grade.suffix!==false,suffixSource=stats.suffixes;
  const suffixes=suffixSource&&typeof suffixSource==="object"?Object.values(suffixSource).filter(x=>x&&typeof x==="object"):[];
  const suffixRows=suffixes.map(suffix=>{
