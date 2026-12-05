@@ -1343,8 +1343,8 @@ function renderBuildCompactOptions(item){
   const source=stats.suffixes,suffixes=source&&typeof source==="object"?Object.values(source).filter(x=>x&&typeof x==="object"):[];
   const suffixAllowed=grade.suffix!==false&&(grade.suffix===true||suffixes.length>0),currentSuffix=String(equipmentRollSelection(item).suffix||"");
   const suffix=suffixAllowed?'<div class="build-config-suffix"><label class="build-config-field"><span>Sufixo</span><select data-suffix-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'"><option value="">Sem sufixo</option>'+suffixes.map((option,index)=>'<option value="'+index+'" '+(currentSuffix===String(index)?"selected":"")+'>'+escapeHtml(option.name||("Sufixo "+(index+1)))+'</option>').join("")+'</select></label>'+(currentSuffix!==""&&suffixes[Number(currentSuffix)]?'<div class="build-config-option-stats">'+optionStatsMarkup(suffixes[Number(currentSuffix)],score)+'</div>':"")+'</div>':"";
-  const limit=Number(grade.perkCount??stats.perkCount),candidates=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)],seen=new Set(),selected=equipmentRollSelection(item).perks||[],perks=[];
-  if(Number.isFinite(limit)&&limit>0)candidates.forEach(perk=>{const key=String(perk.id||perk.name||"").toLowerCase();if(!key||seen.has(key))return;seen.add(key);perks.push('<label class="build-config-perk"><input type="checkbox" data-perk-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+limit+'" '+(selected.includes(key)?"checked":"")+'><span><strong>'+escapeHtml(perk.name||"Perk")+'</strong><small class="build-config-option-stats">'+optionStatsMarkup(perk,score)+'</small></span></label>')});
+  const limit=Number(grade.perkCount??stats.perkCount),normalPerks=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)],specialPerks=perkEntries(item?.itemInfo?.specialPerks??stats.specialPerks),candidates=[...normalPerks.map(perk=>({perk,key:String(perk.id||perk.name||"").toLowerCase(),special:false})),...specialPerks.map(perk=>({perk,key:"special:"+String(perk.id||perk.name||perk.description||"").toLowerCase(),special:true}))],seen=new Set(),selected=equipmentRollSelection(item).perks||[],perks=[];
+  if(Number.isFinite(limit)&&limit>0)candidates.forEach(({perk,key,special})=>{if(!key||seen.has(key))return;seen.add(key);const description=String(perk.description||"").trim();perks.push('<label class="build-config-perk'+(special?" build-config-perk-special":"") +'"><input type="checkbox" data-perk-select data-item-roll-id="'+escapeHtml(equipmentRollKey(item))+'" data-perk-key="'+escapeHtml(key)+'" data-perk-limit="'+limit+'" '+(selected.includes(key)?"checked":"")+'><span><strong>'+escapeHtml(perk.name||"Perk")+(special?' <small class="build-config-perk-tag">Especial</small>':"")+'</strong>'+(description?'<small class="build-config-perk-description">'+escapeHtml(description)+'</small>':"")+'<small class="build-config-option-stats">'+optionStatsMarkup(perk,score)+'</small></span></label>')});
   const perkBlock=perks.length?'<div class="build-config-perks"><div class="build-config-label">Perks <small data-perk-counter><span>'+selected.length+'/'+limit+'</span></small></div><div class="build-config-perk-list">'+perks.join("")+'</div></div>':"";
   const controls=gear+suffix+perkBlock;
   return controls||'<p class="build-config-empty">Este equipamento não possui opções de Equipment Score, sufixos ou perks configuráveis na ficha disponível.</p>';
@@ -1363,6 +1363,13 @@ async function openBuildItemConfig(slot){
  await loadBuildItemRecord(entry.kind,entry.item.id||entry.item.compoundId,slot);
  if(selectedBuildSlot===slot){renderBuildSelectedStats();renderBuildItemConfig()}
 }
+function buildEquipmentPerkSummary(entry){
+ const item=entry.record?{...entry.item,...entry.record}:entry.item,stats=item?.itemStats||{},info=item?.itemInfo||{},selected=equipmentRollSelection(entry.item).perks||[],rows=[],seen=new Set();
+ const add=(perk,type)=>{const key=String(perk.id||perk.name||perk.description||"").toLowerCase();if(!key||seen.has(type+":"+key))return;seen.add(type+":"+key);rows.push({type,name:String(perk.name||(type==="unique"?"Unique Perk":"Special Perk")),description:String(perk.description||"").trim()})};
+ perkEntries(info.uniquePerk??stats.uniquePerk).forEach(perk=>add(perk,"unique"));
+ perkEntries(info.specialPerks??stats.specialPerks).forEach(perk=>{const key="special:"+String(perk.id||perk.name||perk.description||"").toLowerCase();if(selected.includes(key))add(perk,"special")});
+ return rows;
+}
 function buildTotalsContribution(entry){
  const item=entry.record?{...entry.item,...entry.record}:entry.item,record=entry.record||entry.item;
  let recordId=0;
@@ -1375,8 +1382,8 @@ function buildTotalsContribution(entry){
  const stats=item?.itemStats||{},suffixes=stats.suffixes&&typeof stats.suffixes==="object"?Object.values(stats.suffixes).filter(x=>x&&typeof x==="object"):[];
  const chosen=suffixes[Number(selection.suffix)];
  if(chosen)optionStatEntries(chosen,score).forEach(stat=>contributions.push(stat));
- const candidates=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)],selectedPerks=selection.perks||[],seen=new Set();
- candidates.forEach(perk=>{const perkKey=String(perk.id||perk.name||"").toLowerCase();if(!perkKey||seen.has(perkKey)||!selectedPerks.includes(perkKey))return;seen.add(perkKey);optionStatEntries(perk,score).forEach(stat=>contributions.push(stat))});
+ const normalPerks=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)],specialPerks=perkEntries(item?.itemInfo?.specialPerks??stats.specialPerks),candidates=[...normalPerks.map(perk=>({perk,key:String(perk.id||perk.name||"").toLowerCase()})),...specialPerks.map(perk=>({perk,key:"special:"+String(perk.id||perk.name||perk.description||"").toLowerCase()}))],selectedPerks=selection.perks||[],seen=new Set();
+ candidates.forEach(({perk,key:perkKey})=>{if(!perkKey||seen.has(perkKey)||!selectedPerks.includes(perkKey))return;seen.add(perkKey);optionStatEntries(perk,score).forEach(stat=>contributions.push(stat))});
  buildTotalsContributionCache.set(key,contributions);
  if(buildTotalsContributionCache.size>400)buildTotalsContributionCache.delete(buildTotalsContributionCache.keys().next().value);
  return contributions;
@@ -1398,7 +1405,7 @@ function renderBuildTotals(){
   current.value+=value;if(!current.suffix&&suffix)current.suffix=suffix;totals.set(identity,current);
  };
  selected.forEach(entry=>buildTotalsContribution(entry).forEach(stat=>add(stat.key,stat.label,stat.value,stat.formatted===true)));
- const groupOrder=["attributes","attack","defense","life","lifeskill","utility"];
+ const perkRows=selected.flatMap(buildEquipmentPerkSummary),groupOrder=["attributes","attack","defense","life","lifeskill","utility"];
  const groupLabels={attributes:"Atributos",attack:"Ataque",defense:"Defesa",life:"Vida e Recuperação",lifeskill:"Life Skill",utility:"Utilidade"};
  const classify=stat=>{
   const key=normalizeStatIdentity(stat.identity||stat.key||stat.label),label=normalizeStatIdentity(stat.label||"");
@@ -1413,7 +1420,8 @@ function renderBuildTotals(){
  const groups=new Map(groupOrder.map(key=>[key,[]]));
  [...totals.values()].sort((a,b)=>a.label.localeCompare(b.label,"pt-BR")).forEach(stat=>groups.get(classify(stat)).push(stat));
  const groupMarkup=groupOrder.filter(key=>groups.get(key).length).map(key=>'<section class="build-total-group build-total-group-'+key+'"><header><h4>'+groupLabels[key]+'</h4><small>'+groups.get(key).length+(groups.get(key).length===1?' atributo':' atributos')+'</small></header><div class="build-total-group-grid">'+groups.get(key).map(stat=>'<div class="build-total-stat"><span>'+escapeHtml(stat.label)+'</span><strong>'+escapeHtml(stat.value.toLocaleString("pt-BR",{maximumFractionDigits:2}))+(stat.suffix||"")+'</strong></div>').join("")+'</div></section>').join("");
- target.innerHTML=averageMarkup+(groupMarkup||'<p class="build-empty">As fichas selecionadas ainda não disponibilizaram atributos numéricos somáveis.</p>');
+ const perksMarkup=perkRows.length?'<section class="build-total-group build-total-group-perks"><header><h4>Perks especiais e únicos</h4><small>'+perkRows.length+(perkRows.length===1?" perk":" perks")+'</small></header><div class="build-total-group-grid build-total-perk-list">'+perkRows.map(perk=>'<div class="build-total-perk build-total-perk-'+perk.type+'"><strong>'+escapeHtml(perk.name)+' <small>'+(perk.type==="unique"?"Unique":"Special")+'</small></strong>'+(perk.description?'<p>'+escapeHtml(perk.description)+'</p>':"")+'</div>').join("")+'</div></section>':"";
+ target.innerHTML=averageMarkup+(groupMarkup||'<p class="build-empty">As fichas selecionadas ainda não disponibilizaram atributos numéricos somáveis.</p>')+perksMarkup;
 }
 function renderBuildSelectedStats(){renderBuildTotals();renderBuildItemConfig()}
 function buildPickerStatsMarkup(record,item,kind){
@@ -1609,6 +1617,7 @@ function captureBuildSummary(){
  root.querySelectorAll(".build-total-group").forEach(group=>{
   const groupName=group.querySelector("header h4")?.textContent?.trim()||"Outros";
   group.querySelectorAll(".build-total-stat").forEach(row=>{const label=row.querySelector("span")?.textContent?.trim(),display=row.querySelector("strong")?.textContent?.trim();if(label&&display)stats.push({group:groupName,label,display,value:parseBuildSummaryNumber(display)})});
+  group.querySelectorAll(".build-total-perk").forEach(row=>{const label=row.querySelector("strong")?.textContent?.trim(),description=row.querySelector("p")?.textContent?.trim()||"",display=description?label+" — "+description:label;if(label)stats.push({group:groupName,label,display,value:null,kind:"perk"})});
  });
  return {average,averageDisplay,stats};
 }
@@ -1697,7 +1706,7 @@ function renderBuildComparison(){
  const groups=groupNames.map(group=>{
   const rows=keys.filter(key=>key.startsWith(group+"::")).map(key=>{
    const x=mapA.get(key),y=mapB.get(key),vx=x?.value??0,vy=y?.value??0;
-   return '<div class="bp2-compare-row"><span class="bp2-compare-stat-name">'+escapeHtml(x?.label||y?.label||"Atributo")+'</span><strong class="bp2-compare-value '+(x&&y?cls(vx,vy):"")+'">'+(x?escapeHtml(x.display):"—")+'</strong><strong class="bp2-compare-value '+(x&&y?cls(vy,vx):"")+'">'+(y?escapeHtml(y.display):"—")+(x&&y?arrow(vx,vy):"")+'</strong></div>';
+   const isPerk=x?.kind==="perk"||y?.kind==="perk";return '<div class="bp2-compare-row'+(isPerk?" bp2-compare-perk-row":"") +'"><span class="bp2-compare-stat-name">'+escapeHtml(x?.label||y?.label||"Atributo")+'</span><strong class="bp2-compare-value '+(!isPerk&&x&&y?cls(vx,vy):"")+'">'+(x?escapeHtml(x.display):"—")+'</strong><strong class="bp2-compare-value '+(!isPerk&&x&&y?cls(vy,vx):"")+'">'+(y?escapeHtml(y.display):"—")+(!isPerk&&x&&y?arrow(vx,vy):"")+'</strong></div>';
   }).join("");
   return '<section class="bp2-compare-group"><h5>'+escapeHtml(group)+'</h5>'+rows+'</section>';
  }).join("");
