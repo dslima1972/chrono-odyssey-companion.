@@ -565,8 +565,12 @@ function renderEquipmentFooter(item,includeDurability=false){
  const fields=[["Nível requerido",info.requiredLevel],["Peso",info.weight],...(includeDurability?[["Durabilidade máxima",info.maxDurability]]:[]),["Pode reforçar",info.canReinforce===true?"Sim":info.canReinforce===false?"Não":null],["Sockets de gema",grade.gemSocket===true?"Sim":grade.gemSocket===false?"Não":null],["Quantidade de perks",grade.perkCount??item?.itemStats?.perkCount]].filter(([,value])=>value!==undefined&&value!==null&&value!=="");
  return fields.length?'<footer class="accessory-inspect-footer">'+fields.map(([label,value])=>'<span><b>'+escapeHtml(label)+'</b> '+escapeHtml(String(value))+'</span>').join('<i>·</i>')+'</footer>':"";
 }
+function equipmentDescriptionMarkup(item){
+ const description=String(item?.description||"").trim();
+ return description?'<section class="equipment-item-description"><p>'+escapeHtml(description)+'</p></section>':"";
+}
 function detailedWeaponMarkup(w,item){
- return renderWeaponStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,false)+craftingSectionMarkup(w);
+ return renderWeaponStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,false)+equipmentDescriptionMarkup(item)+craftingSectionMarkup(w);
 }
 async function getItemDetails(){if(!itemDetailsDataPromise)itemDetailsDataPromise=(async()=>{const manifestResponse=await fetch("./data/weapon-details-manifest.json?v=20261122f",{cache:"no-store"});if(!manifestResponse.ok)throw new Error("Manifesto local de detalhes das armas não encontrado (HTTP "+manifestResponse.status+").");const manifest=await manifestResponse.json();if(!Array.isArray(manifest.parts)||!manifest.parts.length)throw new Error("O manifesto não contém a lista de partes dos detalhes das armas.");const responses=await Promise.all(manifest.parts.map(async name=>{const response=await fetch("./data/"+encodeURIComponent(name)+"?v=20261122f",{cache:"no-store"});if(!response.ok)throw new Error("Não foi possível carregar "+name+" (HTTP "+response.status+").");return response.json()}));const allItems={};for(const part of responses)Object.assign(allItems,part.items||{});itemDetailsGeneratedAt=manifest.generatedAt?new Date(manifest.generatedAt).toLocaleString("pt-BR"):"não informada";return allItems})();return itemDetailsDataPromise}
 function equipmentInspectMarkup(item,category){
@@ -838,7 +842,7 @@ function renderArmorStats(item){
 }
 function renderOptionalItemOptions(item){const content=renderSuffixes(item)+renderPerks(item);return content?'<details class="detail-disclosure item-options-disclosure"><summary>Sufixos e perks</summary><div class="item-options-content">'+content+'</div></details>':""}
 function detailedArmorMarkup(item,catalogItem){
- return renderArmorStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,true)+craftingSectionMarkup(catalogItem||item);
+ return renderArmorStats(item)+renderAccessoryReadOnlyOptions(item)+renderEquipmentFooter(item,true)+equipmentDescriptionMarkup(item)+craftingSectionMarkup(catalogItem||item);
 }
 function armorDetailMarkup(item){return equipmentInspectMarkup(item,"armor")}
 async function getArmorDetailsCatalog(){
@@ -1046,7 +1050,7 @@ function renderAccessoryReadOnlyOptions(item){
 function detailedAccessoryMarkup(record,item){
  const info=record?.itemInfo||{},footer=[["Nível requerido",info.requiredLevel],["Peso",info.weight],["Pode reforçar",info.canReinforce===true?"Sim":info.canReinforce===false?"Não":null]].filter(([,value])=>value!==undefined&&value!==null&&value!=="");
  const extras=footer.length?'<footer class="accessory-inspect-footer">'+footer.map(([label,value])=>'<span><b>'+escapeHtml(label)+'</b> '+escapeHtml(String(value))+'</span>').join('<i>·</i>')+'</footer>':"";
- return renderAccessoryStats(record)+renderAccessoryReadOnlyOptions(record)+extras+craftingSectionMarkup(item||record);
+ return renderAccessoryStats(record)+renderAccessoryReadOnlyOptions(record)+extras+equipmentDescriptionMarkup(record)+craftingSectionMarkup(item||record);
 }
 
 async function getAccessoryDetailsCatalog(){
@@ -1399,7 +1403,12 @@ function renderBuildTotals(){
   const totalEquipmentSlots=2+BUILD_ARMOR_SLOTS.length+BUILD_ACCESSORY_SLOTS.length;
   const scoreSum=selected.reduce((sum,entry)=>{const item=entry.record?{...entry.item,...entry.record}:entry.item;const value=itemCurrentGearScore(item);return sum+(Number.isFinite(value)&&value>0?value:0)},0);
   const average=scoreSum/totalEquipmentSlots;
-  const averageMarkup='<div class="build-summary-average"><span>Média do Equip Score</span><strong>'+average.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+'</strong><small>'+selected.length+' de '+totalEquipmentSlots+' posições equipadas · vagas contam como 0</small></div>';
+  const weightValues=selected.map(entry=>{const record=entry.record||{},item=entry.item||{},raw=record.itemInfo?.weight??item.itemInfo?.weight;return raw===null||raw===undefined||raw===""?null:Number(raw)});
+  const hasAllWeights=weightValues.every(value=>Number.isFinite(value));
+  const totalWeight=weightValues.reduce((sum,value)=>sum+(Number.isFinite(value)?value:0),0);
+  const weightText=hasAllWeights?totalWeight.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:3}):(buildHydrationPromise?"Carregando…":"—");
+  const weightMarkup='<div class="build-summary-weight"><span>Peso total</span><strong>'+weightText+'</strong><small>'+(hasAllWeights?'Soma do peso informado nas fichas dos equipamentos': 'Aguardando os pesos das fichas selecionadas')+'</small></div>';
+  const averageMarkup='<div class="build-summary-highlights">'+'<div class="build-summary-average"><span>Média do Equip Score</span><strong>'+average.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+'</strong><small>'+selected.length+' de '+totalEquipmentSlots+' posições equipadas · vagas contam como 0</small></div>'+weightMarkup+'</div>';
  if(!selected.length){target.innerHTML=averageMarkup+'<p class="build-empty">Selecione equipamentos para visualizar a soma dos atributos da build.</p>';return}
  const totals=new Map();
  const add=(key,label,raw,alreadyFormatted=false)=>{
