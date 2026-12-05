@@ -8,6 +8,9 @@
   gap:9px!important;
   margin-bottom:18px!important;
 }
+#equipment-view #armor-view .catalog-filters{
+  grid-template-columns:minmax(220px,1.6fr) repeat(5,minmax(0,1fr));
+}
 #equipment-view #accessories-view .catalog-filters{
   grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(0,1fr));
 }
@@ -804,4 +807,46 @@
  flex:0 0 14px!important;
  object-fit:contain!important;
  padding:0!important;margin:0!important;
+}
+
+
+/* Destaque visual separado para Unique Perks e Special Perks. */
+#equipment-view .accessory-inspect-unique-perk{
+  margin:16px 0 2px;padding:12px 13px 13px;
+  border-left:2px solid #d98b45;
+  background:linear-gradient(90deg,rgba(217,139,69,.11),rgba(217,139,69,.025) 78%,transparent);
+}
+#equipment-view .accessory-inspect-special-label{
+  margin:0 0 8px;color:#e7a15b;
+  font:700 9px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing:1.25px;text-transform:uppercase;
+}
+#equipment-view .accessory-inspect-unique-entry strong{
+  display:block;color:#f0c18f;font:600 12px/1.5 Inter,system-ui,sans-serif;
+}
+#equipment-view .accessory-inspect-unique-entry p{
+  margin:4px 0 0;color:#e6a15d;font:400 11px/1.65 Inter,system-ui,sans-serif;
+}
+#equipment-view .accessory-inspect-special>summary span,
+#equipment-view .accessory-inspect-special .accessory-inspect-special-entry strong{
+  color:#83bdf2!important;
+}
+#equipment-view .accessory-inspect-special .accessory-inspect-options{
+  border-top:1px solid rgba(105,166,220,.22);
+}
+#equipment-view .accessory-inspect-special-entry{
+  padding:9px 0;border-bottom:1px solid rgba(105,166,220,.13);
+}
+#equipment-view .accessory-inspect-special-entry:last-child{border-bottom:0}
+#equipment-view .accessory-inspect-special-entry strong{
+  display:block;color:#91c7f5;font:600 11px/1.5 Inter,system-ui,sans-serif;
+}
+#equipment-view .accessory-inspect-special-entry p{
+  margin:3px 0 0;color:#78b5eb;font:400 11px/1.65 Inter,system-ui,sans-serif;
+}
+#equipment-view .accessory-inspect-special-entry .accessory-inspect-chance{
+  display:block;margin-top:4px;color:#8da9c2;font-size:9px;
+}
+#equipment-view .detail-header-meta{
+  display:flex;flex-wrap:wrap;gap:5px 9px;
 }

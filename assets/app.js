@@ -644,7 +644,7 @@ async function loadData(){try{let data=null,sourceFile="";for(const file of ["./
 
 $("search").addEventListener("input",renderList);$("class-filter").addEventListener("change",()=>{updateWeaponTypeOptions();renderList()});["type-filter","rarity-filter"].forEach(id=>$(id).addEventListener("change",renderList));
 
-let armors=[],selectedArmor=null,armorMode="pieces",armorDetailsPromise=null;
+let armors=[],selectedArmor=null,armorMode="pieces",armorDetailsPromise=null,armorWeightIndex={};
 let accessories=[],selectedAccessory=null,accessoryDetailsPromise=null;
 let materials=[],chronotectors=[],selectedMaterial=null,selectedChronotector=null,resourceDetails={};
 const ARMOR_TYPES={head:"Elmo",helmet:"Elmo",shoulder:"Ombros",shoulders:"Ombros",chest:"Peitoral",body:"Peitoral",hands:"Luvas",gloves:"Luvas",waist:"Cintura",legs:"Calça",pants:"Calça",feet:"Botas",boots:"Botas",back:"Capa",cloak:"Capa"};
@@ -694,6 +694,7 @@ function bindStatFilter(category,render){
 function accessoryType(item){const key=String(item.subCategory||"").trim().toLowerCase();return ({belt:"Cinto",necklace:"Colar",ring:"Anel"})[key]||"Tipo não identificado"}
 function accessoryIcon(item){return ({belt:"⌁",necklace:"◈",ring:"◉"})[String(item.subCategory||"").toLowerCase()]||"✧"}
 function armorType(item){const key=String(item.subCategory||item.category||"").trim().toLowerCase();return ARMOR_TYPES[key]||String(item.subCategory||item.category||"Tipo não identificado")}
+function armorWeightClass(item){const id=String(item?.id||item?.compoundId||"").replace(/^item-/,"");const value=typeof item==="string"?item:item?.itemInfo?.armorType??item?.armorType??armorWeightIndex[id];const key=String(value||"").trim().toLowerCase();return ({heavy:"Heavy",medium:"Medium",light:"Light"})[key]||""}
 function armorIcon(item){const key=String(item.subCategory||item.category||"").trim().toLowerCase();return ARMOR_TYPE_ICONS[key]||"✧"}
 let armorSetGroups=[],armorSetLabelsById=new Map(),armorSetGroupsById=new Map();
 const ARMOR_SET_SLOTS=new Set(["head","chest","hands","legs","feet"]);
@@ -756,8 +757,8 @@ function armorSetName(item){
 }
 function armorSetLabel(item){return armorSetName(item)||"Conjunto não identificado"}
 function armorFiltered(ignoreStat=false){
- const q=$("armor-search").value.trim().toLowerCase(),t=$("armor-type-filter").value,r=$("armor-rarity-filter").value,s=$("armor-set-filter").value,stat=ignoreStat?"":($("armor-stat-filter")?.value||"");
- return armors.filter(x=>(!q||String(x.name||"").toLowerCase().includes(q)||String(x.id||"").includes(q)||armorSetLabel(x).toLowerCase().includes(q))&&(!t||armorType(x)===t)&&(!r||rarity(x)===r)&&(!s||armorSetLabel(x)===s)&&(!stat||itemHasStat(x,"armor",stat))).sort(compareItemPriority);
+ const q=$("armor-search").value.trim().toLowerCase(),t=$("armor-type-filter").value,r=$("armor-rarity-filter").value,s=$("armor-set-filter").value,weight=$("armor-weight-filter")?.value||"",stat=ignoreStat?"":($("armor-stat-filter")?.value||"");
+ return armors.filter(x=>(!q||String(x.name||"").toLowerCase().includes(q)||String(x.id||"").includes(q)||armorSetLabel(x).toLowerCase().includes(q))&&(!t||armorType(x)===t)&&(!r||rarity(x)===r)&&(!s||armorSetLabel(x)===s)&&(!weight||armorWeightClass(x)===weight)&&(!stat||itemHasStat(x,"armor",stat))).sort(compareItemPriority);
 }
 function fillArmorFilters(){
  const types=[...new Set(armors.map(armorType).filter(x=>x&&x!=="Tipo não identificado"))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
@@ -858,7 +859,7 @@ async function loadArmorDetails(item,panelRoot){
   if(!current||!record||!selectedArmor||String(selectedArmor.id||selectedArmor.compoundId)!==id)return;
   current.innerHTML=detailedArmorMarkup(record,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);loadCraftingForItem(item,current);
   const meta=current.closest(".detail-panel")?.querySelector(".detail-header-meta");
-  if(meta)meta.innerHTML=[record?.itemInfo?.tier!=null?"Tier "+record.itemInfo.tier:"",rarity(item),"Todas as classes",armorType(item)].filter(Boolean).map((value,index)=>'<span class="accessory-inspect-meta-value'+(index===1?" rarity-value":"")+'">'+escapeHtml(value)+'</span>').join("");
+  if(meta)meta.innerHTML=[record?.itemInfo?.tier!=null?"Tier "+record.itemInfo.tier:"",rarity(item),"Todas as classes",armorType(item),armorWeightClass(record)].filter(Boolean).map((value,index)=>'<span class="accessory-inspect-meta-value'+(index===1?" rarity-value":"")+'">'+escapeHtml(value)+'</span>').join("");
   const idFooter=current.querySelector(".detail-id-footer");if(idFooter)idFooter.textContent="ID: "+String(item.id||item.compoundId||"");
  }catch(e){
   const current=panelRoot.querySelector(".detail-live");
@@ -887,8 +888,8 @@ function renderArmorList(){
   return '<div class="catalog-item-entry">'+itemMarkup+'</div>';
  };
  if(armorMode==="sets"){
-  const q=$("armor-search").value.trim().toLowerCase(),type=$("armor-type-filter").value,grade=$("armor-rarity-filter").value,set=$("armor-set-filter").value,stat=$("armor-stat-filter")?.value||"";
-  const groups=armorSetGroups.filter(group=>(!set||group.label===set)&&(!q||group.label.toLowerCase().includes(q)||group.items.some(x=>String(x.name||"").toLowerCase().includes(q)||String(x.id||"").includes(q)))&&(!type||group.items.some(x=>armorType(x)===type))&&(!grade||group.items.some(x=>rarity(x)===grade))&&(!stat||group.items.some(x=>itemHasStat(x,"armor",stat))));
+  const q=$("armor-search").value.trim().toLowerCase(),type=$("armor-type-filter").value,grade=$("armor-rarity-filter").value,set=$("armor-set-filter").value,weight=$("armor-weight-filter")?.value||"",stat=$("armor-stat-filter")?.value||"";
+  const groups=armorSetGroups.filter(group=>(!set||group.label===set)&&(!q||group.label.toLowerCase().includes(q)||group.items.some(x=>String(x.name||"").toLowerCase().includes(q)||String(x.id||"").includes(q)))&&(!type||group.items.some(x=>armorType(x)===type))&&(!grade||group.items.some(x=>rarity(x)===grade))&&(!weight||group.items.some(x=>armorWeightClass(x)===weight))&&(!stat||group.items.some(x=>itemHasStat(x,"armor",stat))));
   $("armor-catalog-count").textContent=groups.length+" CONJUNTOS / "+armors.length+" PEÇAS";
   if(!groups.length){$("armor-list").innerHTML='<div class="empty-state">Nenhum conjunto corresponde aos filtros selecionados.</div>';mountArmorDetail();return}
   $("armor-list").innerHTML=groups.map(group=>'<section class="armor-set-group '+(group.complete?"complete":"incomplete")+'"><header><strong>'+escapeHtml(group.label)+'</strong><span>'+(group.complete?"5/5 peças · completo":group.items.length+'/5 peças · incompleto')+'</span></header><div>'+group.items.map(rowMarkup).join("")+'</div></section>').join("");
@@ -907,6 +908,7 @@ async function loadArmorData(){
  try{
   const response=await fetch("./data/armor-export.json",{cache:"no-store"});if(!response.ok)throw new Error("Catálogo ainda não enviado.");
   const data=await response.json(),items=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
+  try{const weightResponse=await fetch("./data/armor-weight-index.json?v=20261205a",{cache:"no-store"});if(weightResponse.ok)armorWeightIndex=(await weightResponse.json()).items||{};}catch(error){armorWeightIndex={}}
   armors=items.filter(x=>!x.isDisabled&&!/\(Test\)/i.test(String(x.name||"")));
   buildArmorSetGroups();refreshBuildAfterCatalogLoad();fillArmorFilters();renderArmorList();
   const completeSets=armorSetGroups.filter(group=>group.complete).length,incompleteSets=armorSetGroups.filter(group=>!group.complete).length;
@@ -914,7 +916,7 @@ async function loadArmorData(){
   $("armor-catalog-count").textContent=armors.length+" PEÇAS";
  }catch(e){$("armor-data-status").textContent="Aguardando data/armor-export.json. Nenhum registro de armadura foi presumido ou criado.";renderArmorList()}
 }
-["armor-search","armor-type-filter","armor-rarity-filter","armor-set-filter","armor-stat-filter"].forEach(id=>$(id).addEventListener(id==="armor-search"?"input":"change",renderArmorList));
+["armor-search","armor-type-filter","armor-rarity-filter","armor-set-filter","armor-weight-filter","armor-stat-filter"].forEach(id=>$(id).addEventListener(id==="armor-search"?"input":"change",renderArmorList));
 document.querySelectorAll(".armor-mode").forEach(b=>b.addEventListener("click",()=>{armorMode=b.dataset.armorMode;document.querySelectorAll(".armor-mode").forEach(x=>x.classList.toggle("active",x===b));renderArmorList()}));
 function accessoryFiltered(){
  const q=$("accessory-search").value.trim().toLowerCase(),t=$("accessory-type-filter").value,r=$("accessory-rarity-filter").value,s=$("accessory-stat-filter")?.value||"";
@@ -1009,6 +1011,13 @@ function renderAccessoryStats(item){
 }
 function renderAccessoryReadOnlyOptions(item){
  const stats=item?.itemStats||{},info=item?.itemInfo||{},grade=itemGradeInfo(item),score=itemCurrentGearScore(item);
+ const uniquePerks=perkEntries(info.uniquePerk??stats.uniquePerk);
+ const specialPerks=perkEntries(info.specialPerks??stats.specialPerks);
+ const perkIdentity=perk=>String(perk.id||perk.name||perk.description||"").toLowerCase();
+ const uniqueKeys=new Set(uniquePerks.map(perkIdentity).filter(Boolean));
+ const specialKeys=new Set(specialPerks.map(perkIdentity).filter(Boolean));
+ const uniqueSection=uniquePerks.length
+  ?'<section class="accessory-inspect-unique-perk"><div class="accessory-inspect-special-label">Unique Perk</div>'+uniquePerks.map(perk=>'<div class="accessory-inspect-unique-entry"><strong>'+escapeHtml(perk.name||"Unique Perk")+'</strong><p>'+escapeHtml(perk.description||"Descrição não informada na ficha.")+'</p></div>').join("")+'</section>':"";
  const suffixAllowed=grade.suffix!==false,suffixSource=stats.suffixes;
  const suffixes=suffixSource&&typeof suffixSource==="object"?Object.values(suffixSource).filter(x=>x&&typeof x==="object"):[];
  const suffixRows=suffixes.map(suffix=>{
@@ -1021,19 +1030,18 @@ function renderAccessoryReadOnlyOptions(item){
  const limit=Number(grade.perkCount??stats.perkCount),candidates=[...perkEntries(stats.commonPerks),...perkEntries(stats.perks)];
  const seen=new Set(),perkRows=[];
  for(const perk of candidates){
-  const key=String(perk.id||perk.name||"").toLowerCase();if(!key||seen.has(key))continue;seen.add(key);
+  const key=perkIdentity(perk);if(!key||seen.has(key)||uniqueKeys.has(key)||specialKeys.has(key))continue;seen.add(key);
   const value=gearScoreValueMarkup(perk,score,perk.statType);
   const chance=Number.isFinite(Number(perk.chancePercentage))?'<small>'+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
-  
   perkRows.push('<div class="accessory-inspect-option"><strong>'+escapeHtml(perk.name||"Perk")+'</strong><span class="accessory-inspect-stat-value">'+value+'</span>'+ (chance?'<small class="accessory-inspect-chance">'+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"")+'</div>');
  }
- const unique=[...perkEntries(info.uniquePerk??stats.uniquePerk),...perkEntries(info.specialPerks??stats.specialPerks)];
- for(const perk of unique){
-  const key=String(perk.id||perk.name||perk.description||"").toLowerCase();if(!key||seen.has("unique:"+key))continue;seen.add("unique:"+key);
-  perkRows.push('<div class="accessory-inspect-option accessory-inspect-unique"><strong>'+escapeHtml(perk.name||"Perk especial")+'</strong><span class="accessory-inspect-description">'+escapeHtml(perk.description||"")+'</span></div>');
- }
  const perkSection=perkRows.length?'<details class="accessory-inspect-accordion"><summary><span>Possible Perks</span><em>'+perkRows.length+(Number.isFinite(limit)?' · até '+Math.max(0,limit):"")+'</em></summary><div class="accessory-inspect-options">'+perkRows.join("")+'</div></details>':"";
- return '<section class="accessory-inspect-rolls">'+suffixSection+perkSection+'</section>';
+ const specialRows=specialPerks.map(perk=>{
+  const chance=Number.isFinite(Number(perk.chancePercentage))?'<small class="accessory-inspect-chance">'+Number(perk.chancePercentage).toLocaleString("pt-BR",{maximumFractionDigits:2})+'%</small>':"";
+  return '<div class="accessory-inspect-special-entry"><strong>'+escapeHtml(perk.name||"Special Perk")+'</strong><p>'+escapeHtml(perk.description||"Descrição não informada na ficha.")+'</p>'+chance+'</div>';
+ }).join("");
+ const specialSection=specialRows?'<details class="accessory-inspect-accordion accessory-inspect-special"><summary><span>Special Perks</span><em>'+specialPerks.length+'</em></summary><div class="accessory-inspect-options">'+specialRows+'</div></details>':"";
+ return '<section class="accessory-inspect-rolls">'+uniqueSection+suffixSection+perkSection+specialSection+'</section>';
 }
 function detailedAccessoryMarkup(record,item){
  const info=record?.itemInfo||{},footer=[["Nível requerido",info.requiredLevel],["Peso",info.weight],["Pode reforçar",info.canReinforce===true?"Sim":info.canReinforce===false?"Não":null]].filter(([,value])=>value!==undefined&&value!==null&&value!=="");
