@@ -4,9 +4,12 @@
 
 #equipment-view .catalog-filters{
   display:grid!important;
-  grid-template-columns:minmax(220px,1.6fr) repeat(5,minmax(0,1fr));
+  grid-template-columns:minmax(220px,1.6fr) repeat(4,minmax(0,1fr));
   gap:9px!important;
   margin-bottom:18px!important;
+}
+#equipment-view #armor-view .catalog-filters{
+  grid-template-columns:minmax(220px,1.6fr) repeat(5,minmax(0,1fr));
 }
 #equipment-view #accessories-view .catalog-filters{
   grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(0,1fr));
