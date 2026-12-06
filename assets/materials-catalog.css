@@ -221,6 +221,8 @@
    Busca ocupa uma linha; selects usam duas colunas sem compressão ou rolagem horizontal. */
 @media(max-width:760px){
   #equipment-view .catalog-filters,
+  #equipment-view #armor-view .catalog-filters,
+  #equipment-view #accessories-view .catalog-filters,
   #materials-view .resource-filters,
   #chronotector-view .resource-filters{
     display:grid!important;
