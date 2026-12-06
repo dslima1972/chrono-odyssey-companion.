@@ -215,3 +215,40 @@
  #materials-view .resource-inspect-card,
  #chronotector-view .resource-inspect-card{display:block!important}
 }
+
+
+/* Filtros mobile — padrão alinhado ao catálogo de Armas.
+   Busca ocupa uma linha; selects usam duas colunas sem compressão ou rolagem horizontal. */
+@media(max-width:760px){
+  #equipment-view .catalog-filters,
+  #equipment-view #armor-view .catalog-filters,
+  #equipment-view #accessories-view .catalog-filters,
+  #materials-view .resource-filters,
+  #chronotector-view .resource-filters{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:9px!important;
+    width:100%!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+
+  #equipment-view .catalog-filters .search-wrap,
+  #materials-view .resource-filters .search-wrap,
+  #chronotector-view .resource-filters .search-wrap{
+    grid-column:1/-1!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+
+  #equipment-view .catalog-filters select,
+  #materials-view .resource-filters select,
+  #chronotector-view .resource-filters select{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
