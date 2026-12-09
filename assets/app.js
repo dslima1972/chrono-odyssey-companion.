@@ -38,19 +38,36 @@ document.addEventListener("click",function(event){
 },true);
 
 // URLs por seção: cada aba da navegação tem seu endereço (#/equipamentos, #/classes...).
+// Equipamentos tem ainda um endereço por subpágina (#/equipamentos/armas, /armaduras, /acessorios).
 // Recarregar abre a seção do link e o botão voltar do navegador funciona.
 const TAB_SLUGS={overview:"",classes:"classes",skills:"habilidades",equipment:"equipamentos",materials:"materiais",chronotector:"chronotector","crafting-calculator":"crafting",map:"mapa",build:"build-planner",provador:"provador",about:"sobre"};
 const SLUG_TABS={};Object.keys(TAB_SLUGS).forEach(key=>{SLUG_TABS[TAB_SLUGS[key]]=key});
-function tabFromHash(){const raw=(location.hash||"").replace(/^#\/?/,"").replace(/\/$/,"");if(raw===""||raw==="/")return "overview";return SLUG_TABS[raw]||null;}
+const EQUIP_SLUGS={weapons:"armas",armor:"armaduras",accessories:"acessorios"};
+const SLUG_EQUIP={};Object.keys(EQUIP_SLUGS).forEach(key=>{SLUG_EQUIP[EQUIP_SLUGS[key]]=key});
+let syncingHash=false;
+function hashParts(){const raw=(location.hash||"").replace(/^#\/?/,"").replace(/\/$/,"");return raw===""||raw==="/"?[]:raw.split("/");}
+function tabFromHash(){const parts=hashParts();if(!parts.length)return "overview";return SLUG_TABS[parts[0]]||null;}
+function equipFromHash(){const parts=hashParts();if(parts[0]!=="equipamentos")return null;return SLUG_EQUIP[parts[1]]||"weapons";}
+function currentEquipTab(){const btn=document.querySelector('.equipment-switcher [data-equipment-tab].active');return btn?btn.dataset.equipmentTab:"weapons";}
 function goToTab(key){const btn=document.querySelector('.header-nav [data-tab="'+key+'"]');if(btn&&!btn.classList.contains("active"))btn.click();}
+function goToEquip(key){const btn=document.querySelector('.equipment-switcher [data-equipment-tab="'+key+'"]');if(btn&&!btn.classList.contains("active"))btn.click();}
 document.querySelectorAll(".header-nav [data-tab]").forEach(button=>{
  button.addEventListener("click",()=>{
-  const want="#/"+(TAB_SLUGS[button.dataset.tab]||"");
+  if(syncingHash)return;
+  let want="#/"+(TAB_SLUGS[button.dataset.tab]||"");
+  if(button.dataset.tab==="equipment")want+="/"+(EQUIP_SLUGS[currentEquipTab()]||"armas");
   if(location.hash!==want)location.hash=want;
  });
 });
-window.addEventListener("hashchange",()=>{const key=tabFromHash();if(key)goToTab(key);});
-(function(){const key=tabFromHash();if(key&&key!=="overview")goToTab(key);})();
+document.querySelectorAll(".equipment-switcher [data-equipment-tab]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  if(syncingHash)return;
+  const want="#/equipamentos/"+(EQUIP_SLUGS[button.dataset.equipmentTab]||"armas");
+  if(location.hash!==want)location.hash=want;
+ });
+});
+window.addEventListener("hashchange",()=>{const key=tabFromHash();if(!key)return;syncingHash=true;goToTab(key);if(key==="equipment")goToEquip(equipFromHash());syncingHash=false;});
+(function(){const key=tabFromHash();if(!key)return;syncingHash=true;if(key!=="overview")goToTab(key);if(key==="equipment")goToEquip(equipFromHash());syncingHash=false;})();
 
 const CLASS_MAP={
   "Greatsword":"Swordsman","Sword and Shield":"Swordsman","Dual Blades":"Swordsman",
