@@ -52,7 +52,7 @@
   align-content:center;align-items:center;gap:3px 12px;width:100%;min-height:88px;
   padding:12px;border:1px solid color-mix(in srgb,var(--rarity) 55%,var(--line));
   border-left:3px solid var(--rarity);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 25%,#201b14),rgba(32,27,20,.96) 78%);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 40%,#201b14),rgba(32,27,20,.96) 78%);
   color:var(--text);text-align:left;cursor:pointer;
   transition:border-color .15s,background .15s
 }
@@ -81,7 +81,7 @@
   align-content:center;align-items:center;gap:3px 12px;width:100%;min-width:0;min-height:88px;
   padding:12px;text-align:left;border:1px solid color-mix(in srgb,var(--rarity) 55%,var(--line));
   border-left:3px solid var(--rarity);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 25%,#201b14),rgba(32,27,20,.96) 78%);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 40%,#201b14),rgba(32,27,20,.96) 78%);
   color:var(--text);cursor:pointer;transition:border-color .15s,background .15s
 }
 #weapons-view .catalog-card:hover,
@@ -180,7 +180,7 @@
   border-left:3px solid var(--rarity)!important;
   background:linear-gradient(
     135deg,
-    color-mix(in srgb,var(--rarity) 25%,transparent),
+    color-mix(in srgb,var(--rarity) 40%,transparent),
     rgba(32,27,20,.96) 78%
   )!important;
   box-shadow:none!important;
