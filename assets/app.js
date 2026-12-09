@@ -128,7 +128,7 @@ let itemDetailsDataPromise;
 let craftingDataPromise;
 async function getCraftingRecipesIndex(){
  if(!craftingDataPromise)craftingDataPromise=(async()=>{
-  const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261130crafting1",{cache:"no-store"});
+  const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261130crafting1",{cache:"no-cache"});
   if(!response.ok)throw new Error("Arquivo de receitas não encontrado (HTTP "+response.status+").");
   const payload=await response.json();
   const index=new Map();
@@ -581,7 +581,7 @@ function equipmentDescriptionMarkup(item){
 function detailedWeaponMarkup(w,item){
  return renderWeaponStats(item)+renderAccessoryReadOnlyOptions(item,equipmentDescriptionTranslations)+renderEquipmentFooter(item,false)+equipmentDescriptionMarkup(item)+craftingSectionMarkup(w);
 }
-async function getItemDetails(){if(!itemDetailsDataPromise)itemDetailsDataPromise=(async()=>{const manifestResponse=await fetch("./data/weapon-details-manifest.json?v=20261122f",{cache:"no-store"});if(!manifestResponse.ok)throw new Error("Manifesto local de detalhes das armas não encontrado (HTTP "+manifestResponse.status+").");const manifest=await manifestResponse.json();if(!Array.isArray(manifest.parts)||!manifest.parts.length)throw new Error("O manifesto não contém a lista de partes dos detalhes das armas.");const responses=await Promise.all(manifest.parts.map(async name=>{const response=await fetch("./data/"+encodeURIComponent(name)+"?v=20261122f",{cache:"no-store"});if(!response.ok)throw new Error("Não foi possível carregar "+name+" (HTTP "+response.status+").");return response.json()}));const allItems={};for(const part of responses)Object.assign(allItems,part.items||{});itemDetailsGeneratedAt=manifest.generatedAt?new Date(manifest.generatedAt).toLocaleString("pt-BR"):"não informada";return allItems})();return itemDetailsDataPromise}
+async function getItemDetails(){if(!itemDetailsDataPromise)itemDetailsDataPromise=(async()=>{const manifestResponse=await fetch("./data/weapon-details-manifest.json?v=20261122f",{cache:"no-cache"});if(!manifestResponse.ok)throw new Error("Manifesto local de detalhes das armas não encontrado (HTTP "+manifestResponse.status+").");const manifest=await manifestResponse.json();if(!Array.isArray(manifest.parts)||!manifest.parts.length)throw new Error("O manifesto não contém a lista de partes dos detalhes das armas.");const responses=await Promise.all(manifest.parts.map(async name=>{const response=await fetch("./data/"+encodeURIComponent(name)+"?v=20261122f",{cache:"no-cache"});if(!response.ok)throw new Error("Não foi possível carregar "+name+" (HTTP "+response.status+").");return response.json()}));const allItems={};for(const part of responses)Object.assign(allItems,part.items||{});itemDetailsGeneratedAt=manifest.generatedAt?new Date(manifest.generatedAt).toLocaleString("pt-BR"):"não informada";return allItems})();return itemDetailsDataPromise}
 function equipmentInspectMarkup(item,category){
  const name=item.name||(category==="weapon"?"Arma":category==="armor"?"Armadura":"Acessório"),id=item.id||item.compoundId||"",nameSize=name.length>54?19:name.length>40?22:name.length>28?26:name.length>18?31:38,image=category==="accessory"?accessoryImageMarkup(item,"accessory-inspect-image"):weaponImageMarkup(item,"accessory-inspect-image");
  return '<article class="detail-panel accessory-inspect-card equipment-inspect-card" style="--rarity:'+rarityStyle(item)+';--item-name-size:'+nameSize+'px"><header class="accessory-inspect-header"><div class="accessory-inspect-heading"><div class="accessory-inspect-meta detail-header-meta"></div><h3>'+escapeHtml(name)+'</h3></div><div class="accessory-inspect-art">'+image+'</div></header><div class="detail-live"><p class="detail-muted"><span class="spinner"></span>Carregando ficha do catálogo local…</p></div></article>';
@@ -652,7 +652,8 @@ function renderClasses(){
   });
  }));
 }
-async function loadData(){try{let data=null,sourceFile="";for(const file of ["./data/questlog-export.json","./data/weapons.json"]){const res=await fetch(file,{cache:"no-store"});if(res.ok){data=await res.json();sourceFile=file;break}}if(!data)throw new Error("Arquivo do catálogo não encontrado");const candidates=[data.items,data.pageData,data.records,data.registros,data?.result?.data?.json?.pageData,data?.result?.data?.pageData,data?.data?.items,data?.data?.pageData];const rawItems=Array.isArray(data)?data:(candidates.find(Array.isArray)||[]);const testItems=rawItems.filter(w=>/\(Test\)/i.test(String(w.name||"")));weapons=rawItems.filter(w=>!w.isDisabled&&!/\(Test\)/i.test(String(w.name||"")));fillFilters();renderList();refreshBuildAfterCatalogLoad();const stamp=data.updatedAt?new Date(data.updatedAt).toLocaleString("pt-BR"):"data da exportação: 02/10/2026";$("data-status").textContent=rawItems.length+" registros recebidos; "+weapons.length+" armas exibidas; "+testItems.length+" registros de teste ocultados. Fonte: "+sourceFile+". "+stamp+".";if(!weapons.length)$("data-status").textContent="O arquivo foi encontrado, mas não contém uma lista de itens reconhecida. Verifique o formato do export."}catch(e){$("weapon-list").innerHTML='<div class="empty-state">Os dados locais do catálogo ainda não foram publicados. Quando os dados do catálogo forem adicionados à pasta data, as armas aparecerão aqui.</div>';$("data-status").textContent="Aguardando o arquivo local do catálogo de armas no repositório."}}
+function fetchTimeout(url,options={},ms=20000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(url,{...options,signal:c.signal}).finally(()=>clearTimeout(t));}
+async function loadData(){try{let data=null,sourceFile="";for(const file of ["./data/questlog-export.json","./data/weapons.json"]){const res=await fetchTimeout(file,{cache:"no-cache"});if(res.ok){data=await res.json();sourceFile=file;break}}if(!data)throw new Error("Arquivo do catálogo não encontrado");const candidates=[data.items,data.pageData,data.records,data.registros,data?.result?.data?.json?.pageData,data?.result?.data?.pageData,data?.data?.items,data?.data?.pageData];const rawItems=Array.isArray(data)?data:(candidates.find(Array.isArray)||[]);const testItems=rawItems.filter(w=>/\(Test\)/i.test(String(w.name||"")));weapons=rawItems.filter(w=>!w.isDisabled&&!/\(Test\)/i.test(String(w.name||"")));fillFilters();renderList();refreshBuildAfterCatalogLoad();const stamp=data.updatedAt?new Date(data.updatedAt).toLocaleString("pt-BR"):"data da exportação: 02/10/2026";$("data-status").textContent=rawItems.length+" registros recebidos; "+weapons.length+" armas exibidas; "+testItems.length+" registros de teste ocultados. Fonte: "+sourceFile+". "+stamp+".";if(!weapons.length)$("data-status").textContent="O arquivo foi encontrado, mas não contém uma lista de itens reconhecida. Verifique o formato do export."}catch(e){$("weapon-list").innerHTML='<div class="empty-state">Os dados locais do catálogo ainda não foram publicados. Quando os dados do catálogo forem adicionados à pasta data, as armas aparecerão aqui.</div>';$("data-status").textContent="Aguardando o arquivo local do catálogo de armas no repositório."}}
 // A navegação é delegada no início do arquivo para continuar funcional mesmo se outro módulo falhar.
 
 $("search").addEventListener("input",renderList);$("class-filter").addEventListener("change",()=>{updateWeaponTypeOptions();renderList()});["type-filter","rarity-filter"].forEach(id=>$(id).addEventListener("change",renderList));
@@ -668,7 +669,7 @@ const statIndexReady={weapon:false,armor:false,accessory:false};
 const statIndexSelectIds={weapon:"weapon-stat-filter",armor:"armor-stat-filter",accessory:"accessory-stat-filter"};
 async function getStatIndex(category){
  if(!statIndexPromises[category])statIndexPromises[category]=(async()=>{
-  const response=await fetch("./data/"+category+"-stats-index.json?v=20261123b",{cache:"no-store"});
+  const response=await fetch("./data/"+category+"-stats-index.json?v=20261123b",{cache:"no-cache"});
   if(!response.ok)throw new Error("Índice de estatísticas não encontrado.");
   const data=await response.json();return data.items||{};
  })();
@@ -856,11 +857,11 @@ function detailedArmorMarkup(item,catalogItem){
 function armorDetailMarkup(item){return equipmentInspectMarkup(item,"armor")}
 async function getArmorDetailsCatalog(){
  if(!armorDetailsPromise)armorDetailsPromise=(async()=>{
-  const response=await fetch("./data/armor-details-manifest.json?v=20261123b",{cache:"no-store"});
+  const response=await fetch("./data/armor-details-manifest.json?v=20261123b",{cache:"no-cache"});
   if(!response.ok)throw new Error("Manifesto local de detalhes das armaduras não encontrado.");
   const manifest=await response.json();
   if(!Array.isArray(manifest.parts)||!manifest.parts.length)throw new Error("Manifesto de armaduras sem partes.");
-  const parts=await Promise.all(manifest.parts.map(async name=>{const res=await fetch("./data/"+encodeURIComponent(name)+"?v=20261123b",{cache:"no-store"});if(!res.ok)throw new Error("Falha ao carregar "+name);return res.json()}));
+  const parts=await Promise.all(manifest.parts.map(async name=>{const res=await fetch("./data/"+encodeURIComponent(name)+"?v=20261123b",{cache:"no-cache"});if(!res.ok)throw new Error("Falha ao carregar "+name);return res.json()}));
   const all={};parts.forEach(part=>Object.assign(all,part.items||{}));return all;
  })();
  return armorDetailsPromise;
@@ -919,9 +920,9 @@ function renderArmorList(){
 window.addEventListener("resize",()=>{if($("armor-view")?.classList.contains("active"))mountArmorDetail()},{passive:true});
 async function loadArmorData(){
  try{
-  const response=await fetch("./data/armor-export.json",{cache:"no-store"});if(!response.ok)throw new Error("Catálogo ainda não enviado.");
+  const response=await fetchTimeout("./data/armor-export.json",{cache:"no-cache"});if(!response.ok)throw new Error("Catálogo ainda não enviado.");
   const data=await response.json(),items=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
-  try{const weightResponse=await fetch("./data/armor-weight-index.json?v=20261205a",{cache:"no-store"});if(weightResponse.ok)armorWeightIndex=(await weightResponse.json()).items||{};}catch(error){armorWeightIndex={}}
+  try{const weightResponse=await fetch("./data/armor-weight-index.json?v=20261205a",{cache:"no-cache"});if(weightResponse.ok)armorWeightIndex=(await weightResponse.json()).items||{};}catch(error){armorWeightIndex={}}
   armors=items.filter(x=>!x.isDisabled&&!/\(Test\)/i.test(String(x.name||"")));
   buildArmorSetGroups();refreshBuildAfterCatalogLoad();fillArmorFilters();renderArmorList();
   const completeSets=armorSetGroups.filter(group=>group.complete).length,incompleteSets=armorSetGroups.filter(group=>!group.complete).length;
@@ -1064,11 +1065,11 @@ function detailedAccessoryMarkup(record,item){
 
 async function getAccessoryDetailsCatalog(){
  if(!accessoryDetailsPromise)accessoryDetailsPromise=(async()=>{
-  const response=await fetch("./data/accessory-details-manifest.json?v=20261123b",{cache:"no-store"});
+  const response=await fetch("./data/accessory-details-manifest.json?v=20261123b",{cache:"no-cache"});
   if(!response.ok)throw new Error("Manifesto de acessórios não encontrado.");
   const manifest=await response.json();
   if(!Array.isArray(manifest.parts)||!manifest.parts.length)throw new Error("Manifesto de acessórios sem partes.");
-  const parts=await Promise.all(manifest.parts.map(async name=>{const res=await fetch("./data/"+encodeURIComponent(name)+"?v=20261123b",{cache:"no-store"});if(!res.ok)throw new Error("Falha ao carregar "+name);return res.json()}));
+  const parts=await Promise.all(manifest.parts.map(async name=>{const res=await fetch("./data/"+encodeURIComponent(name)+"?v=20261123b",{cache:"no-cache"});if(!res.ok)throw new Error("Falha ao carregar "+name);return res.json()}));
   const all={};parts.forEach(part=>Object.assign(all,part.items||{}));return all;
  })();
  return accessoryDetailsPromise;
@@ -1101,7 +1102,7 @@ function selectAccessory(id){
 }
 async function loadAccessoryData(){
  try{
-  const response=await fetch("./data/accessory-export.json?v=20261123a",{cache:"no-store"});if(!response.ok)throw new Error("Catálogo ainda não enviado.");
+  const response=await fetchTimeout("./data/accessory-export.json?v=20261123a",{cache:"no-cache"});if(!response.ok)throw new Error("Catálogo ainda não enviado.");
   const data=await response.json(),items=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
   accessories=items.filter(x=>!x.isDisabled);fillAccessoryFilters();renderAccessoryList();refreshBuildAfterCatalogLoad();
   $("accessory-data-status").textContent=accessories.length+" acessórios carregados: "+accessories.filter(x=>x.subCategory==="necklace").length+" colares, "+accessories.filter(x=>x.subCategory==="ring").length+" anéis e "+accessories.filter(x=>x.subCategory==="belt").length+" cintos. Fichas detalhadas locais do Companion.";
@@ -2127,7 +2128,7 @@ window.addEventListener("resize",()=>{
 },{passive:true});
 async function loadMaterialsData(){
  try{
-  const response=await fetch("./data/materials-and-chronotector-details.json?v=20261130details1",{cache:"no-store"});
+  const response=await fetchTimeout("./data/materials-and-chronotector-details.json?v=20261130details1",{cache:"no-cache"});
   if(!response.ok)throw new Error("Arquivo de detalhes de materiais não encontrado.");
   const payload=await response.json();
   const catalog=payload.catalog||{};

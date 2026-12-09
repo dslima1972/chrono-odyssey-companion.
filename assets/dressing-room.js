@@ -126,8 +126,8 @@ document.addEventListener("click",event=>{
  }
 });
 Promise.all([
- fetch("./data/armor-export.json",{cache:"no-store"}),
- fetch("./data/dressing-room-sets.json",{cache:"no-store"})
+ fetch("./data/armor-export.json",{cache:"no-cache"}),
+ fetch("./data/dressing-room-sets.json",{cache:"no-cache"})
 ]).then(async responses=>{
  if(!responses[0].ok)throw new Error("Catálogo de equipamentos indisponível.");
  if(!responses[1].ok)throw new Error("Lista automática de conjuntos indisponível.");

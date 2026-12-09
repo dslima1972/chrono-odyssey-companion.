@@ -181,13 +181,13 @@
  }
  async function load(){
   try{
-   const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261204-calculator6",{cache:"no-store"});
+   const response=await fetch("./data/chrono-odyssey-recipes.json?v=20261204-calculator6",{cache:"no-cache"});
    if(!response.ok)throw new Error("Não foi possível carregar o arquivo de receitas (HTTP "+response.status+").");
    const payload=await response.json(),recipes=Array.isArray(payload.recipes)?payload.recipes:[];
    state.products=buildProducts(recipes);
    renderCategoryOptions();
    state.index=new Map(state.products.map(product=>[product.id,product]));
-   try{const detailResponse=await fetch("./data/materials-and-chronotector-details.json?v=20261204-calculator6",{cache:"no-store"});if(detailResponse.ok){const detailPayload=await detailResponse.json();state.catalog=new Map(Object.values(detailPayload.catalog||{}).map(item=>[idOf(item.id||item.compoundId),item]));}}catch(detailError){console.warn("Catálogo complementar de materiais indisponível.",detailError);}
+   try{const detailResponse=await fetch("./data/materials-and-chronotector-details.json?v=20261204-calculator6",{cache:"no-cache"});if(detailResponse.ok){const detailPayload=await detailResponse.json();state.catalog=new Map(Object.values(detailPayload.catalog||{}).map(item=>[idOf(item.id||item.compoundId),item]));}}catch(detailError){console.warn("Catálogo complementar de materiais indisponível.",detailError);}
   }catch(error){state.error=error.message||"Falha ao carregar as receitas.";}
   finally{state.loading=false;render();}
  }

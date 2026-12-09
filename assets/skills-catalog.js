@@ -83,7 +83,7 @@ window.addEventListener("resize",function(){if($("skills-view")?.classList.conta
 ["skills-search","skills-classFilter","skills-weaponFilter","skills-typeFilter"].forEach(id=>{const control=$(id);if(control)control.addEventListener(id==="skills-search"?"input":"change",renderCards);});
 async function init(){
  try{
-  const response=await fetch(DATA_URL,{cache:"no-store"});if(!response.ok)throw new Error("Falha ao carregar JSON de habilidades ("+response.status+") em "+DATA_URL);
+  const response=await fetch(DATA_URL,{cache:"no-cache"});if(!response.ok)throw new Error("Falha ao carregar JSON de habilidades ("+response.status+") em "+DATA_URL);
   const data=await response.json();allSkills=Array.isArray(data.skills)?data.skills:[];
   try{const tr=await fetch(TRANSLATIONS_URL);if(tr.ok){const t=await tr.json();translations=t.translations||{};}}catch(e){console.warn("Traduções não carregadas; usando texto original.",e);}
   allSkills.sort((a,b)=>{const c=(classOrder[a.classId]??99)-(classOrder[b.classId]??99);if(c)return c;const w=weaponOrder.indexOf(a.weaponId)-weaponOrder.indexOf(b.weaponId);if(w)return w;return (Number(a.skillTreeIndex)||0)-(Number(b.skillTreeIndex)||0)||(Number(a.masteryIndex)||0)-(Number(b.masteryIndex)||0);});
