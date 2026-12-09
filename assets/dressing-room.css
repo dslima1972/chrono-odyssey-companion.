@@ -9,31 +9,31 @@
 .dressing-room-sets>aside,.dressing-room-sets>.dressing-preview{
  min-width:0;
  padding:15px;
- border:1px solid rgba(130,151,166,.2);
+ border:1px solid rgba(158,151,138,.2);
  border-radius:8px;
- background:rgba(13,20,28,.62);
+ background:rgba(25,22,16,.62);
 }
 .dressing-panel-title,.dressing-preview-heading{
  display:flex;flex-direction:column;gap:5px;margin-bottom:13px;
 }
 .dressing-panel-title>span,.dressing-preview-heading>span{
- color:var(--muted,#91a0ad);font-size:9px;font-weight:700;letter-spacing:1.2px;
+ color:var(--muted,#a7a197);font-size:9px;font-weight:700;letter-spacing:1.2px;
 }
 .dressing-panel-title>strong,.dressing-preview-heading>strong{
- color:#e8edf1;font-size:14px;font-weight:600;
+ color:#efedea;font-size:14px;font-weight:600;
 }
 .dressing-items{display:grid;gap:8px;max-height:720px;overflow:auto;padding-right:3px}
 .dressing-set-card{
  position:relative;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:7px;
- align-items:center;min-width:0;padding:6px;border:1px solid rgba(130,151,166,.18);
- border-radius:6px;background:rgba(7,13,19,.42);transition:border-color .16s,background .16s;
+ align-items:center;min-width:0;padding:6px;border:1px solid rgba(158,151,138,.18);
+ border-radius:6px;background:rgba(16,14,10,.42);transition:border-color .16s,background .16s;
 }
 .dressing-set-card.is-selected{
  border-color:rgba(196,163,105,.78);background:rgba(177,139,76,.1);
 }
 .dressing-set-select,.dressing-favorite-open{
  display:flex;align-items:center;gap:9px;min-width:0;width:100%;padding:0;border:0;
- color:#e6ebef;background:transparent;text-align:left;cursor:pointer;
+ color:#edebe8;background:transparent;text-align:left;cursor:pointer;
 }
 .dressing-set-select img{
  width:55px;height:65px;flex:0 0 55px;object-fit:cover;object-position:top center;
@@ -44,7 +44,7 @@
 }
 .dressing-favorite-toggle,.dressing-favorite-remove{
  display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;
- color:#9caab5;background:transparent;font-size:22px;line-height:1;cursor:pointer;
+ color:#afaaa2;background:transparent;font-size:22px;line-height:1;cursor:pointer;
 }
 .dressing-favorite-toggle:hover,.dressing-favorite-toggle.is-favorite{color:#e5b75e}
 .dressing-preview{display:flex;flex-direction:column}
@@ -58,15 +58,15 @@
  display:block;width:100%;height:100%;max-height:780px;object-fit:contain;object-position:center;
 }
 .dressing-preview-error{
- max-width:340px;padding:24px;color:#aab5bf;text-align:center;font-size:12px;line-height:1.6;
+ max-width:340px;padding:24px;color:#bab6af;text-align:center;font-size:12px;line-height:1.6;
 }
 .dressing-favorites-list{display:grid;gap:8px}
 .dressing-favorites-empty{
- margin:0;padding:13px 3px;color:#9ba8b3;font-size:11px;line-height:1.6;
+ margin:0;padding:13px 3px;color:#aea9a0;font-size:11px;line-height:1.6;
 }
 .dressing-favorite-card{
  display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;gap:5px;
- padding:6px;border-bottom:1px solid rgba(130,151,166,.16);
+ padding:6px;border-bottom:1px solid rgba(158,151,138,.16);
 }
 .dressing-favorite-open img{
  width:43px;height:52px;flex:0 0 43px;object-fit:cover;object-position:top center;border-radius:4px;
@@ -109,7 +109,7 @@
 }
 .dressing-room-sets .dressing-set-name{
  display:block;
- color:#e6ebef;
+ color:#edebe8;
  font-size:11px;
  font-weight:650;
  line-height:1.3;
@@ -135,7 +135,7 @@
  background:rgba(255,255,255,.045);
 }
 .dressing-room-sets .dressing-set-items-empty{
- color:#9ba8b3;
+ color:#aea9a0;
  font-size:10px;
 }
 @media(max-width:1050px){
@@ -176,13 +176,13 @@
  align-items:baseline;
  justify-content:space-between;
  gap:8px;
- color:#e6ebef;
+ color:#edebe8;
  font-size:12px;
  font-weight:650;
  line-height:1.35;
 }
 .dressing-room-sets .dressing-set-name small{
- color:#d4b36d;
+ color:#dbbf7a;
  font-size:10px;
  font-weight:600;
 }
@@ -214,19 +214,19 @@
  min-width:0;
  min-height:36px;
  padding:7px 10px;
- border:1px solid rgba(130,151,166,.25);
+ border:1px solid rgba(158,151,138,.25);
  border-radius:5px;
  outline:none;
- color:#e6ebef;
- background:rgba(7,13,19,.65);
+ color:#edebe8;
+ background:rgba(16,14,10,.65);
  font:inherit;
  font-size:11px;
 }
 .dressing-set-filters input:focus,.dressing-set-filters select:focus{
  border-color:rgba(196,163,105,.8);
 }
-.dressing-set-filters input::placeholder{color:#8997a3}
-.dressing-set-filters select option{color:#e6ebef;background:#17212b}
+.dressing-set-filters input::placeholder{color:#9d988f}
+.dressing-set-filters select option{color:#edebe8;background:#27221c}
 @media(max-width:1250px){
  .dressing-room-sets{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
  .dressing-room-sets>.dressing-favorites{grid-column:1/-1}
@@ -247,7 +247,7 @@
 /* Provador — fundos sólidos por raridade, sem transparência azulada */
 .dressing-room-sets .dressing-set-item-images img.rarity-common{
  background:linear-gradient(145deg,#8b9299,#5d646b)!important;
- border:1px solid #b5bdc4!important;
+ border:1px solid #c1beb8!important;
 }
 .dressing-room-sets .dressing-set-item-images img.rarity-uncommon{
  background:linear-gradient(145deg,#347c45,#20542e)!important;
@@ -276,11 +276,11 @@
  min-height:520px;
  padding:12px;
  overflow:hidden;
- border:1px solid rgba(133,151,165,.2);
+ border:1px solid rgba(158,151,140,.2);
  border-radius:8px;
  background:
-  radial-gradient(ellipse at 50% 42%,rgba(104,119,130,.12),transparent 68%),
-  linear-gradient(145deg,rgba(28,38,48,.72),rgba(8,13,19,.88));
+  radial-gradient(ellipse at 50% 42%,rgba(124,119,110,.12),transparent 68%),
+  linear-gradient(145deg,rgba(44,39,32,.72),rgba(17,14,10,.88));
 }
 .dressing-room-sets .dressing-preview-frame{
  position:relative;
@@ -293,13 +293,13 @@
  aspect-ratio:2 / 3;
  padding:0;
  overflow:hidden;
- border:1px solid rgba(151,164,173,.48);
+ border:1px solid rgba(168,164,156,.48);
  border-radius:5px;
- background:#101820;
+ background:#1c1914;
  box-shadow:
   0 12px 28px rgba(0,0,0,.32),
   inset 0 1px 0 rgba(255,255,255,.09),
-  0 0 0 3px rgba(5,10,15,.52);
+  0 0 0 3px rgba(13,11,7,.52);
 }
 .dressing-room-sets .dressing-preview-frame::before{
  content:"";
@@ -326,10 +326,10 @@
  padding:10px 12px 12px;
  border:0;
  border-radius:2px 2px 0 0;
- background:linear-gradient(180deg,rgba(5,10,15,.78),rgba(5,10,15,.42) 72%,transparent);
+ background:linear-gradient(180deg,rgba(13,11,7,.78),rgba(13,11,7,.42) 72%,transparent);
 }
 .dressing-room-sets .dressing-preview-heading>span{
- color:#d1d8dd;
+ color:#dad8d4;
  font-size:8px;
  letter-spacing:1.35px;
 }
@@ -367,7 +367,7 @@
 
 /* Provador — estado de conjunto sem imagem cadastrada */
 .dressing-room-sets .dressing-set-image-status{
- color:#b8a47f;
+ color:#c2b089;
  font-size:10px;
  line-height:1.35;
 }
@@ -380,8 +380,8 @@
  padding:4px;
  border:1px dashed rgba(196,163,105,.38);
  border-radius:4px;
- color:#aab5bf;
- background:rgba(7,13,19,.35);
+ color:#bab6af;
+ background:rgba(16,14,10,.35);
  font-size:8px;
  line-height:1.25;
  text-align:center;
@@ -389,7 +389,7 @@
 .dressing-room-sets .dressing-preview-error{
  max-width:340px;
  padding:24px;
- color:#c3b18f;
+ color:#ccbc9a;
  text-align:center;
  font-size:13px;
  line-height:1.6;
