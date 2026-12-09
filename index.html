@@ -25,17 +25,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/styles.css?v=20261209-warm1">
+  <link rel="stylesheet" href="./assets/styles.css?v=20261209-5itens1">
   <link rel="stylesheet" href="./assets/global-search.css?v=20261209-warm1">
-  <link rel="stylesheet" href="./assets/skills-catalog.css?v=20261209-warm1">
-  <link rel="stylesheet" href="./assets/weapons-catalog.css?v=20261209-warm1">
-  <link rel="stylesheet" href="./assets/equipment-catalog.css?v=20261209-warm1">
+  <link rel="stylesheet" href="./assets/skills-catalog.css?v=20261209-5itens1">
+  <link rel="stylesheet" href="./assets/weapons-catalog.css?v=20261209-5itens1">
+  <link rel="stylesheet" href="./assets/equipment-catalog.css?v=20261209-5itens1">
   <link rel="stylesheet" href="./assets/dressing-room.css?v=20261209-warm1">
-  <link rel="stylesheet" href="./assets/materials-catalog.css?v=20261209-warm1">
+  <link rel="stylesheet" href="./assets/materials-catalog.css?v=20261209-5itens1">
   <link rel="stylesheet" href="./assets/crafting.css?v=20261209-warm1">
   <link rel="stylesheet" href="./assets/crafting-calculator.css?v=20261209-warm1">
   <link rel="stylesheet" href="./assets/map.css?v=20261209-warm1">
-  <script src="./assets/app.js?v=20261209-hashequip1" defer></script>
+  <script src="./assets/app.js?v=20261209-5itens1" defer></script>
   <script src="./assets/global-search.js?v=20261203-global-search1" defer></script>
   <script src="./assets/skills-catalog.js?v=20261128skills-mobile5-cache1" defer></script>
   <script src="./assets/dressing-room.js?v=20261130-auto-sets1-cache1" defer></script>
@@ -132,10 +132,7 @@
     <button type="button" class="equipment-switch" data-equipment-tab="accessories" role="tab" aria-selected="false">Acessórios</button>
   </div>
   <section id="weapons-view" class="equipment-panel active">
-      <div class="section-heading">
-        <div><div class="eyebrow left">CATÁLOGO DE EQUIPAMENTOS</div><h2>Armas</h2></div>
-        <div class="catalog-count" id="catalog-count">CARREGANDO…</div>
-      </div>
+      <div class="catalog-count" id="catalog-count">CARREGANDO…</div>
       <div class="filters catalog-filters">
         <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar arma pelo nome…" autocomplete="off"></label>
         <select id="class-filter" aria-label="Filtrar por classe"><option value="">Todas as classes</option></select>
@@ -151,11 +148,7 @@
       <div class="catalog-detail-host" id="weapon-detail-host" hidden></div>
     </section>
   <section id="armor-view" class="equipment-panel" hidden>
-      <div class="section-heading">
-        <div><div class="eyebrow left">CATÁLOGO DE EQUIPAMENTOS</div><h2>Armaduras</h2></div>
-        <div class="catalog-count" id="armor-catalog-count">AGUARDANDO CATÁLOGO</div>
-      </div>
-      <p class="intro-copy">Todas as classes podem utilizar qualquer armadura. Explore as peças individualmente ou reúna os equipamentos que pertencem ao mesmo conjunto.</p>
+      <div class="catalog-count" id="armor-catalog-count">AGUARDANDO CATÁLOGO</div>
       <div class="filters armor-filters catalog-filters">
         <label class="search-wrap"><span>⌕</span><input id="armor-search" type="search" placeholder="Buscar armadura pelo nome…" autocomplete="off"></label>
         <select id="armor-type-filter" aria-label="Filtrar por tipo de armadura"><option value="">Todos os tipos</option></select>
@@ -173,8 +166,7 @@
       <p class="armor-data-note" id="armor-data-status">O catálogo de armaduras será armazenado separadamente do catálogo de armas.</p>
     </section>
   <section id="accessories-view" class="equipment-panel" hidden>
-      <div class="section-heading"><div><div class="eyebrow left">CATÁLOGO DE EQUIPAMENTOS</div><h2>Acessórios</h2></div><div class="catalog-count" id="accessory-catalog-count">CARREGANDO…</div></div>
-      <p class="intro-copy">Explore colares, anéis e cintos. Atributos, sufixos e efeitos são exibidos conforme os registros disponíveis no catálogo local do Companion.</p>
+      <div class="catalog-count" id="accessory-catalog-count">CARREGANDO…</div>
       <div class="filters armor-filters catalog-filters">
         <label class="search-wrap"><span>⌕</span><input id="accessory-search" type="search" placeholder="Buscar acessório pelo nome…" autocomplete="off"></label>
         <select id="accessory-type-filter" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option><option value="necklace">Colares</option><option value="ring">Anéis</option><option value="belt">Cintos</option></select>
@@ -229,8 +221,8 @@
 }());
 </script></section>
     <section id="classes-view" class="view">
-      <div class="section-heading"><div><div class="eyebrow left">CAMINHOS DE COMBATE</div><h2>Classes</h2></div></div>
-      <iframe id="classes-compendium-frame" title="Página interativa de classes de Chrono Odyssey" src="./pages/classes/index.html?embed=1&v=20261209-brilho1" loading="lazy" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>
+      
+      <iframe id="classes-compendium-frame" title="Página interativa de classes de Chrono Odyssey" src="./pages/classes/index.html?embed=1&v=20261209-videos1" loading="lazy" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>
       <div id="class-grid" hidden></div><div id="class-detail" hidden></div>
       <script>
         (function(){
@@ -247,7 +239,7 @@
     
     <section id="skills-view" class="view">
 
-<div class="skills-catalog"><section class="heading"><div><div class="eyebrow">COMPÊNDIO DO SENTINELA · CATÁLOGO</div><h1>Habilidades</h1><p>Explore habilidades, efeitos e aprimoramentos de todas as classes.</p></div><div class="count" id="skills-count">CARREGANDO CATÁLOGO…</div></section>
+<div class="skills-catalog"><div class="count" id="skills-count">CARREGANDO CATÁLOGO…</div>
 <section class="filters" aria-label="Filtros do catálogo">
 <label class="field"><span>⌕</span><input id="skills-search" type="search" placeholder="Buscar habilidade pelo nome…" autocomplete="off"></label>
 <select id="skills-classFilter" aria-label="Filtrar por classe"><option value="">Todas as classes</option><option value="swordman">Swordsman</option><option value="archer">Ranger</option><option value="paladin">Paladin</option><option value="sorcerer">Sorcerer</option><option value="berserker">Berserker</option><option value="assassin">Assassin</option></select>
@@ -259,15 +251,11 @@
 <section class="cards" id="skills-cards" aria-label="Lista de habilidades"><div class="loading">Carregando habilidades e ícones originais…</div></section>
 <aside class="detail" id="skills-detail"><div class="empty"><div><div class="ornament">✧</div><strong>Selecione uma habilidade</strong><span>Escolha um card para consultar níveis, descrição e aprimoramentos.</span></div></div></aside>
 </div>
-<p class="note">Os cards usam os ícones originais registrados pelo Questlog. Habilidades-base e passivas de sinergia aparecem na lista; aprimoramentos ativos são apresentados dentro da ficha da habilidade relacionada. Descrições sem valores especificados permanecem como estão na fonte.</p></div>
+</div>
     </section>
 
     <section id="materials-view" class="view">
-      <div class="section-heading">
-        <div><div class="eyebrow left">CATÁLOGO DE CRAFTE E COLETA</div><h2>Materiais e Recursos</h2></div>
-        <div class="catalog-count" id="materials-catalog-count">CARREGANDO…</div>
-      </div>
-      <p class="intro-copy">Consulte os materiais registrados no Questlog, incluindo gemas, recursos de coleta, materiais elementais e itens de aprimoramento. Os filtros organizam os registros por categoria e raridade.</p>
+      <div class="catalog-count" id="materials-catalog-count">CARREGANDO…</div>
       <div class="filters catalog-filters resource-filters">
         <label class="search-wrap"><span>⌕</span><input id="materials-search" type="search" placeholder="Buscar material pelo nome ou ID…" autocomplete="off"></label>
         <select id="materials-category-filter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
@@ -277,14 +265,10 @@
         <div class="weapon-list resource-list catalog-grid-view" id="materials-list"><div class="loading"><span class="spinner"></span>Carregando materiais…</div></div>
         <aside class="detail-panel empty-detail resource-detail" id="materials-detail"><div class="detail-ornament">✧</div><h3>Selecione um item</h3><p>Escolha um registro no catálogo para consultar os dados disponíveis.</p></aside>
       </div>
-      <p class="armor-data-note" id="materials-data-status">Aguardando dados locais do Questlog.</p>
+      <p class="armor-data-note" id="materials-data-status">Aguardando dados locais.</p>
     </section>
     <section id="chronotector-view" class="view">
-      <div class="section-heading">
-        <div><div class="eyebrow left">CATÁLOGO INDEPENDENTE</div><h2>Chronotector</h2></div>
-        <div class="catalog-count" id="chronotector-catalog-count">CARREGANDO…</div>
-      </div>
-      <p class="intro-copy">Registros de movimentos Chronotector apresentados separadamente do catálogo geral de materiais e recursos.</p>
+      <div class="catalog-count" id="chronotector-catalog-count">CARREGANDO…</div>
       <div class="filters catalog-filters resource-filters chronotector-filters">
         <label class="search-wrap"><span>⌕</span><input id="chronotector-search" type="search" placeholder="Buscar Chronotector pelo nome ou ID…" autocomplete="off"></label>
         <select id="chronotector-rarity-filter" aria-label="Filtrar por raridade"><option value="">Todas as raridades</option></select>
@@ -293,16 +277,10 @@
         <div class="weapon-list resource-list catalog-grid-view" id="chronotector-list"><div class="loading"><span class="spinner"></span>Carregando Chronotectors…</div></div>
         <aside class="detail-panel empty-detail resource-detail" id="chronotector-detail"><div class="detail-ornament">✧</div><h3>Selecione um registro</h3><p>Escolha um Chronotector para consultar os dados disponíveis.</p></aside>
       </div>
-      <p class="armor-data-note" id="chronotector-data-status">Aguardando dados locais do Questlog.</p>
+      <p class="armor-data-note" id="chronotector-data-status">Aguardando dados locais.</p>
     </section>
     <section id="map-view" class="view setera-map-view">
-      <header class="map-page-heading">
-        <div>
-          <div class="eyebrow left">EXPLORAÇÃO · SETERA</div>
-          <h2>Mapa de Setera</h2>
-          <p class="intro-copy">Explore o mundo, encontre localizações e use os filtros diretamente no mapa interativo.</p>
-        </div>
-      </header>
+      
 
       <div class="map-embed-frame">
         <iframe
@@ -313,15 +291,10 @@
           referrerpolicy="strict-origin-when-cross-origin">
         </iframe>
       </div>
-      <div class="map-source-credit">
-        Mapa interativo fornecido por <a href="https://chronoodyssey.th.gl/maps/Setera" rel="noopener noreferrer">TH.GL</a>.
-      </div>
+      
 
-      <section class="map-category-section" aria-labelledby="map-category-title">
-        <div class="map-section-heading">
-          <div><div class="eyebrow left">ENCONTRE O QUE PROCURA</div><h3 id="map-category-title">Categorias de exploração</h3></div>
-          <span>FILTROS NO MAPA TH.GL</span>
-        </div>
+      <section class="map-category-section">
+        
         <div class="map-category-grid">
           <article class="map-category">
             <span class="map-category-icon" aria-hidden="true">⛏</span>
@@ -342,17 +315,11 @@
         </div>
       </section>
 
-      <div class="map-source-note">
-        <span aria-hidden="true">ⓘ</span>
-        <p>As localizações e os filtros são mantidos pelo TH.GL. O Companion não replica coordenadas nem marcações do mapa; o botão acima abre a fonte interativa atualizada.</p>
-      </div>
+      
     </section>
 
     <section id="crafting-calculator-view" class="view">
-      <div class="section-heading">
-        <div><div class="eyebrow left">PLANEJAMENTO DE FABRICAÇÃO</div><h2>Calculadora de Crafting</h2></div>
-      </div>
-      <p class="intro-copy craft-calc-intro">Monte uma lista com vários itens, defina a quantidade desejada de cada um e consulte os ingredientes necessários. Quando um item tiver receitas alternativas, você poderá escolher qual deseja utilizar.</p>
+      
       <div class="craft-calc-layout">
         <section class="craft-calc-panel" aria-labelledby="crafting-selection-title">
           <h3 id="crafting-selection-title">Lista de fabricação</h3>
@@ -375,8 +342,7 @@
       </div>
     </section>
     <section id="about-view" class="view">
-      <div class="section-heading"><div><div class="eyebrow left">INDEPENDÊNCIA E TRANSPARÊNCIA</div><h2>Sobre o projeto</h2></div></div>
-      <p class="intro-copy">O Chrono Odyssey Companion é um compêndio comunitário independente, mantido para reunir informações e ferramentas de consulta sobre o jogo em um só lugar.</p>
+      
       <div class="about-grid">
         <article class="info-card"><span class="info-symbol">⌘</span><h3>Base de dados própria</h3><p>Os catálogos e fichas consultados pelo site são armazenados em arquivos locais do próprio projeto. O Companion busca manter os registros organizados, revisar informações e sinalizar dados ausentes, sem depender de links externos para consulta.</p></article>
         <article class="info-card"><span class="info-symbol">◈</span><h3>Precisão e transparência</h3><p>Nomes, categorias, raridades e atributos são apresentados conforme os registros disponíveis e as informações que puderam ser verificadas. Dados ausentes não são estimados nem preenchidos por suposição.</p></article>
@@ -384,6 +350,7 @@
         <article class="info-card"><span class="info-symbol">⚑</span><h3>Projeto não oficial e não comercial</h3><p>Este é um projeto comunitário independente, gratuito e sem finalidade comercial, desenvolvido por fãs. Não é oficial e não possui vínculo, parceria, patrocínio ou aprovação da Chrono Studio, Kakao Games ou de quaisquer empresas responsáveis pelo jogo.</p><p class="fine-print">Chrono Odyssey, seus nomes, marcas, personagens, imagens e demais propriedades intelectuais pertencem aos respectivos titulares. O Companion não reivindica a propriedade desses elementos e é mantido para fins informativos e comunitários.</p></article>
         <article class="info-card"><span class="info-symbol">✧</span><h3>Estado do catálogo</h3><p id="data-status">Os dados locais do catálogo serão carregados nesta seção.</p></article>
       </div>
+      <p class="about-credit">Fontes de dados: Questlog · Guias de referência: Icy Veins · Mapa interativo: TH.GL</p>
     </section>
 
     <section id="build-view" class="view build-planner-v2">
@@ -479,11 +446,7 @@
   <p class="bp2-data-status" id="build-data-status">Carregando fichas detalhadas para montar as sugestões por atributos…</p>
 </section>
 <section id="provador-view" class="view">
-  <div class="section-heading">
-    <div><div class="eyebrow left">PERSONALIZAÇÃO DE APARÊNCIA</div><h2>Provador</h2></div>
-    <div class="catalog-count" id="dressing-count">CARREGANDO CONJUNTOS…</div>
-  </div>
-  <p class="intro-copy">Explore os conjuntos completos e visualize cada personagem com a aparência original da imagem. Marque seus preferidos para reuni-los no painel de favoritos.</p>
+  <div class="catalog-count" id="dressing-count">CARREGANDO CONJUNTOS…</div>
   <div class="dressing-room-sets">
     <aside class="dressing-catalog">
       <div class="dressing-panel-title"><span>GALERIA</span><strong>Conjuntos disponíveis</strong></div>
