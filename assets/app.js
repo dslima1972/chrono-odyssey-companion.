@@ -107,7 +107,10 @@ function fillRarityOptions(id){const el=$(id);if(!el)return;const selected=el.va
 function updateWeaponTypeOptions(){const className=$("class-filter").value,current=$("type-filter").value;const available=[...new Set(weapons.filter(w=>!className||weaponClass(w)===className).map(weaponType).filter(x=>x&&x!=="Tipo não identificado"))].sort((a,b)=>a.localeCompare(b,"pt-BR"));$("type-filter").innerHTML='<option value="">Todos os tipos</option>'+available.map(x=>'<option>'+escapeHtml(x)+'</option>').join("");$("type-filter").value=available.includes(current)?current:""}
 function fillFilters(){const classes=[...new Set(weapons.map(weaponClass).filter(Boolean))].sort();$("class-filter").innerHTML='<option value="">Todas as classes</option>'+classes.map(x=>'<option>'+escapeHtml(x)+'</option>').join("");updateWeaponTypeOptions();fillRarityOptions("rarity-filter")}
 function compareItemPriority(a,b){const ga=Number(a.grade),gb=Number(b.grade),va=Number.isFinite(ga)?ga:99,vb=Number.isFinite(gb)?gb:99;return va-vb||String(a.name||"").localeCompare(String(b.name||""),"pt-BR")}
-function filtered(){const q=$("search").value.trim().toLowerCase(),c=$("class-filter").value,t=$("type-filter").value,r=$("rarity-filter").value,s=$("weapon-stat-filter")?.value||"";return weapons.filter(w=>(!q||String(w.name||"").toLowerCase().includes(q)||String(w.id||"").includes(q))&&(!c||weaponClass(w)===c)&&(!t||weaponType(w)===t)&&(!r||rarity(w)===r)&&(!s||itemHasStat(w,"weapon",s))).sort(compareItemPriority)}
+let searchPinned={kind:null,id:null};
+function pinSearchResult(rows,kind){if(searchPinned.kind!==kind||!searchPinned.id)return rows;const i=rows.findIndex(x=>String(x.id||x.compoundId)===String(searchPinned.id));if(i>0){const item=rows.splice(i,1)[0];rows.unshift(item);}return rows;}
+function clearSearchPin(kind,id){if(searchPinned.kind!==kind||String(searchPinned.id)!==String(id))searchPinned={kind:null,id:null};}
+function filtered(){const q=$("search").value.trim().toLowerCase(),c=$("class-filter").value,t=$("type-filter").value,r=$("rarity-filter").value,s=$("weapon-stat-filter")?.value||"";return pinSearchResult(weapons.filter(w=>(!q||String(w.name||"").toLowerCase().includes(q)||String(w.id||"").includes(q))&&(!c||weaponClass(w)===c)&&(!t||weaponType(w)===t)&&(!r||rarity(w)===r)&&(!s||itemHasStat(w,"weapon",s))).sort(compareItemPriority),"weapon")}
 function mountWeaponDetail(){
  const layout=$("catalog-layout"),list=$("weapon-list"),detail=$("weapon-detail");if(!layout||!list||!detail)return;
  const mobile=window.matchMedia("(max-width:760px)").matches;
@@ -609,7 +612,7 @@ async function loadItemDetails(w,panelRoot){
  }
 }
 function mountInlineDetail(panelId,hostId){const panel=$(panelId),host=$(hostId);if(panel&&host){host.appendChild(panel);host.hidden=false;panel.classList.remove("empty-detail");}}
-function selectWeapon(id){const currentId=String(selected?.id||selected?.compoundId||"");if(selected&&currentId===String(id)){selected=null}else{selected=weapons.find(w=>String(w.id)===String(id)||String(w.compoundId)===String(id))||null}renderList();}
+function selectWeapon(id){clearSearchPin("weapon",id);const currentId=String(selected?.id||selected?.compoundId||"");if(selected&&currentId===String(id)){selected=null}else{selected=weapons.find(w=>String(w.id)===String(id)||String(w.compoundId)===String(id))||null}renderList();}
 function classWeaponIconMarkup(type,className){
  const classSlug=String(className||"").toLowerCase().replace(/[^a-z]/g,"");
  const weaponSlug=String(type||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -777,7 +780,7 @@ function armorSetName(item){
 function armorSetLabel(item){return armorSetName(item)||"Conjunto não identificado"}
 function armorFiltered(ignoreStat=false){
  const q=$("armor-search").value.trim().toLowerCase(),t=$("armor-type-filter").value,r=$("armor-rarity-filter").value,s=$("armor-set-filter").value,weight=$("armor-weight-filter")?.value||"",stat=ignoreStat?"":($("armor-stat-filter")?.value||"");
- return armors.filter(x=>(!q||String(x.name||"").toLowerCase().includes(q)||String(x.id||"").includes(q)||armorSetLabel(x).toLowerCase().includes(q))&&(!t||armorType(x)===t)&&(!r||rarity(x)===r)&&(!s||armorSetLabel(x)===s)&&(!weight||armorWeightClass(x)===weight)&&(!stat||itemHasStat(x,"armor",stat))).sort(compareItemPriority);
+ return pinSearchResult(armors.filter(x=>(!q||String(x.name||"").toLowerCase().includes(q)||String(x.id||"").includes(q)||armorSetLabel(x).toLowerCase().includes(q))&&(!t||armorType(x)===t)&&(!r||rarity(x)===r)&&(!s||armorSetLabel(x)===s)&&(!weight||armorWeightClass(x)===weight)&&(!stat||itemHasStat(x,"armor",stat))).sort(compareItemPriority),"armor");
 }
 function fillArmorFilters(){
  const types=[...new Set(armors.map(armorType).filter(x=>x&&x!=="Tipo não identificado"))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
@@ -885,7 +888,7 @@ async function loadArmorDetails(item,panelRoot){
   if(current&&selectedArmor&&String(selectedArmor.id||selectedArmor.compoundId)===id)current.innerHTML='<p class="detail-muted">A ficha detalhada não pôde ser carregada. Verifique se os arquivos locais estão atualizados.</p>';
  }
 }
-function selectArmor(id){const currentId=String(selectedArmor?.id||selectedArmor?.compoundId||"");if(selectedArmor&&currentId===String(id)){selectedArmor=null}else{selectedArmor=armors.find(x=>String(x.id)===String(id)||String(x.compoundId)===String(id))||null}renderArmorList();}
+function selectArmor(id){clearSearchPin("armor",id);const currentId=String(selectedArmor?.id||selectedArmor?.compoundId||"");if(selectedArmor&&currentId===String(id)){selectedArmor=null}else{selectedArmor=armors.find(x=>String(x.id)===String(id)||String(x.compoundId)===String(id))||null}renderArmorList();}
 function mountArmorDetail(){
  const layout=$("armor-catalog-layout"),list=$("armor-list"),detail=$("armor-detail");if(!layout||!list||!detail)return;
  const mobile=window.matchMedia("(max-width:760px)").matches;
@@ -939,7 +942,7 @@ async function loadArmorData(){
 document.querySelectorAll(".armor-mode").forEach(b=>b.addEventListener("click",()=>{armorMode=b.dataset.armorMode;document.querySelectorAll(".armor-mode").forEach(x=>x.classList.toggle("active",x===b));renderArmorList()}));
 function accessoryFiltered(){
  const q=$("accessory-search").value.trim().toLowerCase(),t=$("accessory-type-filter").value,r=$("accessory-rarity-filter").value,s=$("accessory-stat-filter")?.value||"";
- return accessories.filter(x=>(!q||String(x.name||"").toLowerCase().includes(q)||String(x.id||"").includes(q))&&(!t||String(x.subCategory||"").toLowerCase()===t)&&(!r||rarity(x)===r)&&(!s||itemHasStat(x,"accessory",s))).sort(compareItemPriority);
+ return pinSearchResult(accessories.filter(x=>(!q||String(x.name||"").toLowerCase().includes(q)||String(x.id||"").includes(q))&&(!t||String(x.subCategory||"").toLowerCase()===t)&&(!r||rarity(x)===r)&&(!s||itemHasStat(x,"accessory",s))).sort(compareItemPriority),"accessory");
 }
 function fillAccessoryFilters(){fillRarityOptions("accessory-rarity-filter")}
 function mountAccessoryDetail(){
@@ -1100,7 +1103,7 @@ async function loadAccessoryDetails(item,panelRoot){
  }
 }
 function selectAccessory(id){
- const currentId=String(selectedAccessory?.id||selectedAccessory?.compoundId||"");
+ clearSearchPin("accessory",id);const currentId=String(selectedAccessory?.id||selectedAccessory?.compoundId||"");
  if(selectedAccessory&&currentId===String(id)){selectedAccessory=null}
  else{selectedAccessory=accessories.find(x=>String(x.id)===String(id)||String(x.compoundId)===String(id))||null}
  renderAccessoryList();
@@ -2095,6 +2098,7 @@ function renderResourceCatalog(kind){
   (!category||String(item.subCategory||"")===category)&&
   (!grade||rarity(item)===grade)
  ).sort((a,b)=>Number(a.grade)-Number(b.grade)||String(a.name||"").localeCompare(String(b.name||""),"pt-BR"));
+ pinSearchResult(rows,"material");
  count.textContent=items.length?rows.length+" / "+items.length+" REGISTROS":"AGUARDANDO DADOS";
  let selected=isChrono?selectedChronotector:selectedMaterial;
  const selectedId=String(selected?.id||selected?.compoundId||"");
@@ -2193,6 +2197,7 @@ window.ChronoAppSearchAdapter={
    if(!item)return false;
    const filterIds=kind==="weapon"?["search","class-filter","type-filter","rarity-filter"]:kind==="armor"?["armor-search","armor-type-filter","armor-rarity-filter","armor-set-filter","armor-stat-filter"]:["accessory-search","accessory-type-filter","accessory-rarity-filter","accessory-stat-filter"];
    filterIds.forEach(filterId=>{const control=$(filterId);if(control)control.value="";});
+   searchPinned={kind,id:String(id)};
    if(kind==="weapon"){selected=item;renderList()}
    else if(kind==="armor"){selectedArmor=item;renderArmorList()}
    else{selectedAccessory=item;renderAccessoryList()}
@@ -2200,8 +2205,10 @@ window.ChronoAppSearchAdapter={
    const item=materials.find(x=>String(x.id||x.compoundId).replace(/^item-/,"")===String(id));
    if(!item)return false;
    ["materials-search","materials-category-filter","materials-rarity-filter"].forEach(filterId=>{const control=$(filterId);if(control)control.value="";});
+   searchPinned={kind:"material",id:String(id)};
    selectedMaterial=item;renderResourceCatalog("materials");
   }
+  if(window.matchMedia("(max-width:760px)").matches){const detailId=kind==="weapon"?"weapon-detail":kind==="armor"?"armor-detail":kind==="accessory"?"accessory-detail":kind==="material"?"materials-detail":null;const panel=detailId?document.getElementById(detailId):null;if(panel&&panel.closest(".catalog-item-entry"))requestAnimationFrame(()=>panel.scrollIntoView({behavior:"smooth",block:"nearest"}));}
   return true;
  }
 };
