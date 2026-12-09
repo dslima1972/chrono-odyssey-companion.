@@ -581,6 +581,11 @@ function equipmentDescriptionMarkup(item){
 function detailedWeaponMarkup(w,item){
  return renderWeaponStats(item)+renderAccessoryReadOnlyOptions(item,equipmentDescriptionTranslations)+renderEquipmentFooter(item,false)+equipmentDescriptionMarkup(item)+craftingSectionMarkup(w);
 }
+const detailPartVersions={weapon:"20261122f",armor:"20261123b",accessory:"20261123b"};
+const detailPartIndexPromises={weapon:null,armor:null,accessory:null};
+const detailPartCache={};
+async function getDetailPartIndex(category){if(!detailPartIndexPromises[category])detailPartIndexPromises[category]=(async()=>{const response=await fetch("./data/"+category+"-details-index.json?v=20261123c",{cache:"no-cache"});if(!response.ok)throw new Error("Índice de partes de detalhes não encontrado.");const data=await response.json();return data.items||{};})();return detailPartIndexPromises[category];}
+async function getSingleItemDetail(category,id){const cleanId=String(id||"").replace(/^item-/,"");try{const index=await getDetailPartIndex(category);const partName=index[cleanId]||index[String(id)];if(partName){const key=category+":"+partName;if(!detailPartCache[key])detailPartCache[key]=(async()=>{const response=await fetch("./data/"+encodeURIComponent(partName)+"?v="+detailPartVersions[category],{cache:"no-cache"});if(!response.ok)throw new Error("Não foi possível carregar "+partName);const data=await response.json();return data.items||{};})();const items=await detailPartCache[key];const record=items[cleanId]||items[String(id)];if(record)return record;}}catch(error){console.warn("Ficha individual indisponível, carregando catálogo completo da categoria.",error);}const all=category==="weapon"?await getItemDetails():category==="armor"?await getArmorDetailsCatalog():await getAccessoryDetailsCatalog();return all[cleanId]||all[String(id)]||null;}
 async function getItemDetails(){if(!itemDetailsDataPromise)itemDetailsDataPromise=(async()=>{const manifestResponse=await fetch("./data/weapon-details-manifest.json?v=20261122f",{cache:"no-cache"});if(!manifestResponse.ok)throw new Error("Manifesto local de detalhes das armas não encontrado (HTTP "+manifestResponse.status+").");const manifest=await manifestResponse.json();if(!Array.isArray(manifest.parts)||!manifest.parts.length)throw new Error("O manifesto não contém a lista de partes dos detalhes das armas.");const responses=await Promise.all(manifest.parts.map(async name=>{const response=await fetch("./data/"+encodeURIComponent(name)+"?v=20261122f",{cache:"no-cache"});if(!response.ok)throw new Error("Não foi possível carregar "+name+" (HTTP "+response.status+").");return response.json()}));const allItems={};for(const part of responses)Object.assign(allItems,part.items||{});itemDetailsGeneratedAt=manifest.generatedAt?new Date(manifest.generatedAt).toLocaleString("pt-BR"):"não informada";return allItems})();return itemDetailsDataPromise}
 function equipmentInspectMarkup(item,category){
  const name=item.name||(category==="weapon"?"Arma":category==="armor"?"Armadura":"Acessório"),id=item.id||item.compoundId||"",nameSize=name.length>54?19:name.length>40?22:name.length>28?26:name.length>18?31:38,image=category==="accessory"?accessoryImageMarkup(item,"accessory-inspect-image"):weaponImageMarkup(item,"accessory-inspect-image");
@@ -591,7 +596,7 @@ async function loadItemDetails(w,panelRoot){
  const id=String(w.id||w.compoundId||"");if(!id||!panelRoot)return;
  const target=panelRoot.querySelector(".detail-live");if(!target)return;
  try{
-  const [all]=await Promise.all([getItemDetails(),getEquipmentDescriptionTranslations()]),item=all[id]||all[id.replace(/^item-/,"")];
+  const [item]=await Promise.all([getSingleItemDetail("weapon",id),getEquipmentDescriptionTranslations()]);
   if(!item)throw new Error("Esta arma ainda não consta nos arquivos locais do catálogo.");
   const current=panelRoot.querySelector(".detail-live");
   if(current&&selected&&String(selected.id||selected.compoundId)===id){current.innerHTML=detailedWeaponMarkup(w,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);loadCraftingForItem(w,current);}
@@ -869,7 +874,7 @@ async function getArmorDetailsCatalog(){
 async function loadArmorDetails(item,panelRoot){
  const id=String(item.id||item.compoundId||"");if(!panelRoot)return;
  try{
-  const [all]=await Promise.all([getArmorDetailsCatalog(),getEquipmentDescriptionTranslations()]),record=all[id]||all[id.replace(/^item-/,"")],current=panelRoot.querySelector(".detail-live");
+  const [record]=await Promise.all([getSingleItemDetail("armor",id),getEquipmentDescriptionTranslations()]),current=panelRoot.querySelector(".detail-live");
   if(!current||!record||!selectedArmor||String(selectedArmor.id||selectedArmor.compoundId)!==id)return;
   current.innerHTML=detailedArmorMarkup(record,item);const scoreControl=current.querySelector(".gear-score-control"),heading=panelRoot.querySelector(".accessory-inspect-heading");if(scoreControl&&heading)heading.appendChild(scoreControl);loadCraftingForItem(item,current);
   const meta=current.closest(".detail-panel")?.querySelector(".detail-header-meta");
@@ -1077,7 +1082,7 @@ async function getAccessoryDetailsCatalog(){
 async function loadAccessoryDetails(item,panelRoot){
  const id=String(item.id||item.compoundId||"");if(!panelRoot)return;
  try{
-  const [all]=await Promise.all([getAccessoryDetailsCatalog(),getEquipmentDescriptionTranslations()]),record=all[id]||all[id.replace(/^item-/,"")],current=panelRoot.querySelector(".detail-live");
+  const [record]=await Promise.all([getSingleItemDetail("accessory",id),getEquipmentDescriptionTranslations()]),current=panelRoot.querySelector(".detail-live");
   if(!record)throw new Error("Ficha individual não encontrada para este acessório.");
   if(current&&selectedAccessory&&String(selectedAccessory.id||selectedAccessory.compoundId)===id){
    current.innerHTML=detailedAccessoryMarkup(record,item);
@@ -2168,13 +2173,13 @@ initBuildPlanner();
 window.ChronoAppSearchAdapter={
  async getRecords(){
   await Promise.all(Object.values(globalSearchLoads));
-  const detailResults=await Promise.allSettled([getItemDetails(),getArmorDetailsCatalog(),getAccessoryDetailsCatalog()]);
-  const [weaponDetails,armorDetails,accessoryDetails]=detailResults.map(result=>result.status==="fulfilled"?result.value:{});
-  detailResults.forEach((result,index)=>{if(result.status==="rejected")console.warn("Busca global: detalhes da categoria "+["Armas","Armaduras","Acessórios"][index]+" indisponíveis.",result.reason)});
+  const indexResults=await Promise.allSettled([getStatIndex("weapon"),getStatIndex("armor"),getStatIndex("accessory")]);
+  const [weaponStats,armorStats,accessoryStats]=indexResults.map(result=>result.status==="fulfilled"?result.value:{});
+  indexResults.forEach((result,index)=>{if(result.status==="rejected")console.warn("Busca global: índice de estatísticas da categoria "+["Armas","Armaduras","Acessórios"][index]+" indisponível.",result.reason)});
   const records=[];
-  weapons.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"weapon",category:"Armas",item,detail:weaponDetails[id]||weaponDetails[String(item.id)]||{}})});
-  armors.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"armor",category:"Armaduras",item,detail:armorDetails[id]||armorDetails[String(item.id)]||{}})});
-  accessories.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"accessory",category:"Acessórios",item,detail:accessoryDetails[id]||accessoryDetails[String(item.id)]||{}})});
+  weapons.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"weapon",category:"Armas",item,detail:{stats:weaponStats[id]||weaponStats[String(item.id)]||[]}})});
+  armors.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"armor",category:"Armaduras",item,detail:{stats:armorStats[id]||armorStats[String(item.id)]||[]}})});
+  accessories.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"accessory",category:"Acessórios",item,detail:{stats:accessoryStats[id]||accessoryStats[String(item.id)]||[]}})});
   materials.forEach(item=>{const id=String(item.id||item.compoundId||"").replace(/^item-/,"");records.push({id,kind:"material",category:"Materiais e Recursos",item,detail:resourceDetails[id]||resourceDetails[String(item.id)]||{}})});
   return records;
  },
