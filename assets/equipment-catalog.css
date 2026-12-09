@@ -62,7 +62,7 @@
   text-align:left;border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent)!important;
   border-left:3px solid var(--rarity)!important;
   border-radius:0!important;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 25%,transparent),rgba(32,27,20,.96) 78%)!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 40%,transparent),rgba(32,27,20,.96) 78%)!important;
   color:#e6e5df;cursor:pointer;box-shadow:none!important;transform:none!important;
   transition:border-color .15s,background .15s;
 }
@@ -135,7 +135,7 @@
   border-left:3px solid var(--rarity)!important;
   background:linear-gradient(
     135deg,
-    color-mix(in srgb,var(--rarity) 25%,transparent),
+    color-mix(in srgb,var(--rarity) 40%,transparent),
     rgba(32,27,20,.96) 78%
   )!important;
   box-shadow:none!important;
@@ -286,7 +286,7 @@
   border-left:3px solid var(--rarity)!important;
   background:linear-gradient(
     135deg,
-    color-mix(in srgb,var(--rarity) 25%,transparent),
+    color-mix(in srgb,var(--rarity) 40%,transparent),
     rgba(32,27,20,.96) 78%
   )!important;
   box-shadow:none!important;
@@ -471,7 +471,7 @@
   border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent)!important;
   border-left:3px solid var(--rarity)!important;
   border-radius:0!important;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 25%,transparent),rgba(32,27,20,.96) 78%)!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 40%,transparent),rgba(32,27,20,.96) 78%)!important;
   box-shadow:none!important;transform:none!important;
 }
 #equipment-view #accessories-view .accessory-list.catalog-grid-view .catalog-card:hover,
