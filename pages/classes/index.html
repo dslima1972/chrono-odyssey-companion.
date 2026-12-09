@@ -120,7 +120,7 @@ let skillsDataset=[],skillsLoadError=false,selectedSkillId=null;
 async function loadSkillsDataset(){
  try{const response=await fetch(SKILLS_DATA_URL);if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();skillsDataset=Array.isArray(data.skills)?data.skills:[];if(!skillsDataset.length)throw new Error("Dataset vazio");skillsLoadError=false;
   try{const translationsResponse=await fetch(SKILL_TRANSLATIONS_URL);if(translationsResponse.ok){const translationsData=await translationsResponse.json();skillTranslations=translationsData.translations||{};}}catch(translationError){console.warn("Não foi possível carregar as traduções; usando descrições originais.",translationError);}
-  try{const animationResponse=await fetch(SKILL_ANIMATIONS_INDEX_URL,{cache:"no-store"});if(animationResponse.ok){const animationData=await animationResponse.json();skillAnimationsIndex=animationData&&animationData.animations&&typeof animationData.animations==="object"?animationData.animations:{ };}}catch(animationError){console.warn("Não foi possível carregar o índice de animações; usando fichas sem GIF.",animationError);}}
+  try{const animationResponse=await fetch(SKILL_ANIMATIONS_INDEX_URL,{cache:"no-cache"});if(animationResponse.ok){const animationData=await animationResponse.json();skillAnimationsIndex=animationData&&animationData.animations&&typeof animationData.animations==="object"?animationData.animations:{ };}}catch(animationError){console.warn("Não foi possível carregar o índice de animações; usando fichas sem GIF.",animationError);}}
  catch(error){skillsLoadError=true;console.error("Não foi possível carregar as habilidades do Questlog:",error);}
  renderPanel();
 }
