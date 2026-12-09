@@ -32,6 +32,10 @@ jobs:
         run: node scripts/build-skill-animation-index.mjs
       - name: Gerar catálogo automático de conjuntos do Provador
         run: node scripts/build-dressing-room-index.mjs
+      - name: Minificar CSS e JS do site
+        run: |
+          npx --yes esbuild@0.25.5 --minify --allow-overwrite assets/*.css || echo "::warning::Minificação de CSS falhou; o site será publicado sem minificar"
+          npx --yes esbuild@0.25.5 --minify --allow-overwrite assets/*.js || echo "::warning::Minificação de JS falhou; o site será publicado sem minificar"
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
       - name: Montar site estático
