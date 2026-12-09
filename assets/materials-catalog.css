@@ -24,7 +24,7 @@
  width:100%;min-width:0;min-height:88px;padding:12px!important;
  text-align:left;border:1px solid color-mix(in srgb,var(--rarity) 55%,transparent)!important;
  border-left:3px solid var(--rarity)!important;border-radius:0!important;
- background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 25%,transparent),rgba(32,27,20,.96) 78%)!important;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--rarity) 40%,transparent),rgba(32,27,20,.96) 78%)!important;
  color:#e6e5df;cursor:pointer;box-shadow:none!important;transform:none!important;
  transition:border-color .15s,background .15s;
 }
@@ -149,7 +149,7 @@
 #materials-view .resource-detail-properties>div,
 #chronotector-view .resource-detail-properties>div{
  display:flex;justify-content:space-between;gap:8px;padding:8px 10px;
- background:color-mix(in srgb,var(--rarity) 5%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--rarity) 18%,transparent);
+ background:color-mix(in srgb,var(--rarity) 12%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--rarity) 18%,transparent);
  font:400 10px/1.4 Inter,system-ui,sans-serif;
 }
 #materials-view .resource-detail-properties span,
