@@ -9,7 +9,7 @@
 .topbar>.header-nav::-webkit-scrollbar{display:none}
 .global-search-label{display:block;margin:0 0 4px 2px;color:var(--gold2);font-size:8px;font-weight:700;letter-spacing:1.7px}
 .global-search-field{height:38px;display:flex;align-items:center;gap:9px;padding:0 10px;background:rgba(17,14,10,.86);border:1px solid rgba(171,165,156,.24);border-bottom-color:rgba(195,163,106,.55);border-radius:3px;transition:border-color .15s,background .15s}
-.global-search-field:focus-within{border-color:var(--gold2);background:#0b151e}
+.global-search-field:focus-within{border-color:var(--gold2);background:#1a160f}
 .global-search-symbol{font-size:21px;line-height:1;color:var(--gold2)}
 .global-search-field input{width:100%;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--text);font:12px Inter,system-ui,sans-serif}
 .global-search-field input::placeholder{color:#959087}
