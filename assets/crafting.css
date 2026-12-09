@@ -1,7 +1,7 @@
 /* Crafting — ingredientes e quantidades nas fichas dos itens */
 .crafting-section{
  margin-top:16px;padding-top:13px;
- border-top:1px solid color-mix(in srgb,var(--rarity,var(--accent,#c4a46b)) 22%,transparent);
+ border-top:1px solid color-mix(in srgb,var(--rarity,var(--accent,#cdb077)) 22%,transparent);
 }
 .crafting-section>h4{
  margin:0 0 9px;color:var(--muted);
@@ -9,7 +9,7 @@
 }
 .crafting-recipe{
  padding:9px 0 11px;
- border-bottom:1px solid color-mix(in srgb,var(--rarity,var(--accent,#c4a46b)) 15%,transparent);
+ border-bottom:1px solid color-mix(in srgb,var(--rarity,var(--accent,#cdb077)) 15%,transparent);
 }
 .crafting-recipe:last-child{border-bottom:0;padding-bottom:0}
 .crafting-recipe-header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -31,8 +31,8 @@
 }
 .crafting-ingredient-image,.crafting-ingredient-placeholder{
  display:flex;align-items:center;justify-content:center;width:32px;height:32px;object-fit:contain;
- border:1px solid color-mix(in srgb,var(--rarity,var(--accent,#c4a46b)) 18%,transparent);
- background:color-mix(in srgb,var(--rarity,var(--accent,#c4a46b)) 5%,transparent);
+ border:1px solid color-mix(in srgb,var(--rarity,var(--accent,#cdb077)) 18%,transparent);
+ background:color-mix(in srgb,var(--rarity,var(--accent,#cdb077)) 5%,transparent);
 }
 .crafting-ingredient-placeholder{color:var(--muted);font-size:14px}
 .crafting-ingredient-name{
