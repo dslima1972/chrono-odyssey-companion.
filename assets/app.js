@@ -37,6 +37,21 @@ document.addEventListener("click",function(event){
  if(key==="build"&&typeof updateBuildLayerStatus==="function")updateBuildLayerStatus();
 },true);
 
+// URLs por seção: cada aba da navegação tem seu endereço (#/equipamentos, #/classes...).
+// Recarregar abre a seção do link e o botão voltar do navegador funciona.
+const TAB_SLUGS={overview:"",classes:"classes",skills:"habilidades",equipment:"equipamentos",materials:"materiais",chronotector:"chronotector","crafting-calculator":"crafting",map:"mapa",build:"build-planner",provador:"provador",about:"sobre"};
+const SLUG_TABS={};Object.keys(TAB_SLUGS).forEach(key=>{SLUG_TABS[TAB_SLUGS[key]]=key});
+function tabFromHash(){const raw=(location.hash||"").replace(/^#\/?/,"").replace(/\/$/,"");if(raw===""||raw==="/")return "overview";return SLUG_TABS[raw]||null;}
+function goToTab(key){const btn=document.querySelector('.header-nav [data-tab="'+key+'"]');if(btn&&!btn.classList.contains("active"))btn.click();}
+document.querySelectorAll(".header-nav [data-tab]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const want="#/"+(TAB_SLUGS[button.dataset.tab]||"");
+  if(location.hash!==want)location.hash=want;
+ });
+});
+window.addEventListener("hashchange",()=>{const key=tabFromHash();if(key)goToTab(key);});
+(function(){const key=tabFromHash();if(key&&key!=="overview")goToTab(key);})();
+
 const CLASS_MAP={
   "Greatsword":"Swordsman","Sword and Shield":"Swordsman","Dual Blades":"Swordsman",
   "Bow":"Ranger","Crossbow":"Ranger","Rapier":"Ranger",
